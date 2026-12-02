@@ -62,7 +62,7 @@ class _MusicPicker extends ConsumerWidget {
                     Expanded(
                       child: Text(
                         id == 'auto' ? s.musicAuto : s.trackName(id),
-                        style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w800, fontSize: 16),
+                        style: AppText.rowLabel,
                       ),
                     ),
                     if (id == current) const Icon(Icons.check_circle_rounded, color: AppColors.emerald),
@@ -96,7 +96,7 @@ class _Settings extends ConsumerWidget {
           Expanded(
             child: Text(
               label,
-              style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w800, fontSize: 16),
+              style: AppText.rowLabel,
             ),
           ),
           Switch.adaptive(value: value, onChanged: onChanged, activeTrackColor: AppColors.emerald),
@@ -114,7 +114,7 @@ class _Settings extends ConsumerWidget {
             Expanded(
               child: Text(
                 label,
-                style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 16),
+                style: AppText.rowLabel.copyWith(color: color),
               ),
             ),
             Icon(d.isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded, color: AppColors.brownSoft),
@@ -155,7 +155,7 @@ class _Settings extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             s.trackName(u.musicTrack),
-                            style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w700, fontSize: 15),
+                            style: AppText.rowLabel,
                           ),
                         ),
                         Icon(d.isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded, color: AppColors.brownSoft),
@@ -172,7 +172,7 @@ class _Settings extends ConsumerWidget {
                   alignment: AlignmentDirectional.centerStart,
                   child: Text(
                     s.dialectLabel,
-                    style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800),
+                    style: AppText.sectionLabel,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -214,24 +214,17 @@ class _Settings extends ConsumerWidget {
                               Text(
                                 s.switchDialectConfirm(target),
                                 textAlign: TextAlign.center,
-                                style: const TextStyle(color: AppColors.brown, fontSize: 16, height: 1.4),
+                                style: AppText.bodyStrong,
                               ),
                               const SizedBox(height: 16),
                               Row(
                                 children: [
                                   Expanded(
-                                    child: GlossyButton(
-                                      label: s.cancel,
-                                      height: 46,
-                                      fontSize: 17,
-                                      color: Colors.grey.shade500,
-                                      deep: Colors.grey.shade700,
-                                      onTap: () => Navigator.pop(ctx, false),
-                                    ),
+                                    child: GlossyButton(label: s.cancel, onTap: () => Navigator.pop(ctx, false), kind: ButtonKind.neutral, size: ButtonSize.small),
                                   ),
                                   const SizedBox(width: 10),
                                   Expanded(
-                                    child: GlossyButton(label: s.yes, height: 46, fontSize: 17, onTap: () => Navigator.pop(ctx, true)),
+                                    child: GlossyButton(label: s.yes, onTap: () => Navigator.pop(ctx, true), kind: ButtonKind.primary, size: ButtonSize.small),
                                   ),
                                 ],
                               ),
@@ -259,7 +252,7 @@ class _Settings extends ConsumerWidget {
                     (ctx) => GamePopup(
                       title: s.credits,
                       onClose: () => Navigator.pop(ctx),
-                      child: Text(s.creditsBody, style: const TextStyle(color: AppColors.brown, fontSize: 15, height: 1.6)),
+                      child: Text(s.creditsBody, style: AppText.body),
                     ),
                   );
                 }),
@@ -273,7 +266,7 @@ class _Settings extends ConsumerWidget {
                         d.isRtl
                             ? 'پەیڤستان هیچ هەژمار و زانیاریی کەسی کۆ ناکاتەوە. پێشکەوتنەکەت تەنها لەسەر ئامێرەکەت پاشەکەوت دەکرێت.'
                             : 'Peyvistan tu hesab û agahiyên kesane berhev nake. Pêşketina te tenê li ser cîhaza te tê tomarkirin.',
-                        style: const TextStyle(color: AppColors.brown, fontSize: 15, height: 1.6),
+                        style: AppText.body,
                       ),
                     ),
                   );
@@ -289,24 +282,17 @@ class _Settings extends ConsumerWidget {
                           Text(
                             s.resetConfirm,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(color: AppColors.brown, fontSize: 16),
+                            style: AppText.bodyStrong,
                           ),
                           const SizedBox(height: 16),
                           Row(
                             children: [
                               Expanded(
-                                child: GlossyButton(label: s.no, height: 46, fontSize: 17, onTap: () => Navigator.pop(ctx, false)),
+                                child: GlossyButton(label: s.no, onTap: () => Navigator.pop(ctx, false), kind: ButtonKind.neutral, size: ButtonSize.small),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: GlossyButton(
-                                  label: s.yes,
-                                  height: 46,
-                                  fontSize: 17,
-                                  color: AppColors.ruby,
-                                  deep: AppColors.rubyDeep,
-                                  onTap: () => Navigator.pop(ctx, true),
-                                ),
+                                child: GlossyButton(label: s.yes, onTap: () => Navigator.pop(ctx, true), kind: ButtonKind.danger, size: ButtonSize.small),
                               ),
                             ],
                           ),
@@ -320,7 +306,7 @@ class _Settings extends ConsumerWidget {
                   }
                 }, color: AppColors.rubyDeep),
                 const SizedBox(height: 8),
-                Text('${s.version} 1.0.0', style: const TextStyle(color: AppColors.brownSoft, fontSize: 12)),
+                Text('${s.version} 1.0.0', style: AppText.caption),
               ],
             ),
           ),

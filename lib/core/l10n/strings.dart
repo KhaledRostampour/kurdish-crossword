@@ -212,6 +212,16 @@ class S {
   String get dailySolved => _s ? 'پەندی ئەمڕۆت دۆزییەوە!' : 'Te gotina îro dît!';
   String get dailyCome => _s ? 'سبەی وەرەوە بۆ پەندێکی نوێ.' : 'Sibê were ji bo gotineke nû.';
 
+  // ---------------------------------------------------------------- life skills
+  String get lifeSkill => _s ? 'توانای ژیان' : 'Jêhatiya jiyanê';
+  String get lifeSkills => _s ? 'تواناکانی ژیان' : 'Jêhatiyên jiyanê';
+  String get whyItMatters => _s ? 'بۆچی گرنگە؟' : 'Çima girîng e?';
+  String get howToPractise => _s ? 'چۆن ڕاهێنانی لەسەر بکەیت' : 'Çawa pê re bixebitî';
+  String get sourceLabel => _s ? 'سەرچاوە' : 'Çavkanî';
+  String shareSkill(String title) => _s
+      ? '«$title»: یەکێک لە تواناکانی ژیان کە هەموومان پێویستمانە 💡 لە یاریی پەیڤستان فێری بووم.\n#پەیڤستان #تواناکانی_ژیان'
+      : '"$title": yek ji jêhatiyên jiyanê ku em hemû hewce dikin 💡 Min di lîstika Peyvistanê de fêr bû.\n#Peyvistan #JêhatiyênJiyanê';
+
   // ---------------------------------------------------------------- proverbs & sharing
   String get proverbTitle => _s ? 'پەندی پێشینان' : 'Gotinên pêşiyan';
   String get proverbClue => _s ? 'ڕێنمایی' : 'Nîşan';
@@ -261,6 +271,10 @@ class S {
 
   // ---------------------------------------------------------------- sponsor
   String get sponsoredBadge => _s ? 'شوێنی ڕیکلام' : 'CIHÊ REKLAMÊ';
+  String get sampleAdBadge => _s ? 'نموونە: ڕیکلامی تۆ لێرە' : 'Mînak: reklama te li vir';
+  String get sampleAdNote => _s
+      ? 'ڕیکلامەکەت بەم شێوەیە بە شاشەی تەواو نیشانی هەزاران یاریکەر دەدرێت: وێنە، دەق و دوگمەکانی خۆت.'
+      : 'Reklama te wiha li ser tevahiya ekranê ji hezaran lîstikvanan re tê nîşandan: wêne, nivîs û bişkokên te.';
   String get sponsorHeadline => _s ? 'شوێنی ڕیکلامەکەت لێرەیە!' : 'Cihê reklama te li vir e!';
   String get sponsorBody => _s
       ? 'بزنس، فرۆشگا یان بۆنەکەت بە هەزاران یاریکەری کورد بناسێنە لە کوردستان و دەرەوەی وڵات.'

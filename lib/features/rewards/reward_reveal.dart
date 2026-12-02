@@ -182,15 +182,11 @@ class _RewardRevealState extends ConsumerState<_RewardReveal> with TickerProvide
                               ),
                             ),
                             const SizedBox(height: 22),
-                            GlossyButton(
-                              label: s.collect,
-                              width: 220,
-                              onTap: () {
+                            GlossyButton(label: s.collect, width: 220, onTap: () {
                                 applyReward(ref, widget.reward);
                                 ref.read(audioProvider).play(Sfx.coin);
                                 Navigator.of(context).pop();
-                              },
-                            ),
+                              }, kind: ButtonKind.primary, size: ButtonSize.large),
                           ],
                         )
                       : Padding(

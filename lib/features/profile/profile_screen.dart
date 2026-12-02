@@ -151,14 +151,14 @@ class ProfileScreen extends ConsumerWidget {
                               Icon(st.$1, color: AppColors.brownSoft),
                               Text(
                                 st.$3,
-                                style: const TextStyle(color: AppColors.brown, fontSize: 20, fontWeight: FontWeight.w900),
+                                style: AppText.cardTitle,
                               ),
                               Text(
                                 st.$2,
                                 textAlign: TextAlign.center,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(color: AppColors.brownSoft, fontSize: 12, fontWeight: FontWeight.w700),
+                                style: AppText.caption,
                               ),
                             ],
                           ),
@@ -247,16 +247,11 @@ class ProfileScreen extends ConsumerWidget {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
               ),
             ),
-            GlossyButton(
-              label: s.save,
-              height: 48,
-              fontSize: 18,
-              onTap: () {
+            GlossyButton(label: s.save, onTap: () {
                 final v = ctrl.text.trim();
                 ref.read(userProvider.notifier).update((u) => u.nickname = v.isEmpty ? null : v);
                 Navigator.pop(ctx);
-              },
-            ),
+              }, kind: ButtonKind.primary, size: ButtonSize.medium),
           ],
         ),
       ),

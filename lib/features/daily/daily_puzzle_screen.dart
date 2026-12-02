@@ -71,12 +71,12 @@ class DailyPuzzleScreen extends ConsumerWidget {
                         const SizedBox(width: 6),
                         Text(
                           s.daysStreak(streak),
-                          style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 18),
+                          style: AppText.cardTitle,
                         ),
                         const Spacer(),
                         Text(
                           '${KurdishText.number(now.year, d)} / ${KurdishText.number(now.month, d)}',
-                          style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800),
+                          style: AppText.sectionLabel,
                         ),
                       ],
                     ),
@@ -145,33 +145,20 @@ class DailyPuzzleScreen extends ConsumerWidget {
                       Text(s.dailySolved, style: AppTheme.title(d, 20)),
                       Text(s.dailyCome, style: const TextStyle(color: Colors.white70)),
                       const SizedBox(height: 12),
-                      GlossyButton(
-                        label: s.seeProverb,
-                        width: 240,
-                        height: 50,
-                        fontSize: 18,
-                        color: AppColors.sky,
-                        deep: AppColors.skyDeep,
-                        onTap: () => _openProverb(context, ref),
-                      ),
+                      GlossyButton(label: s.seeProverb, width: 240, onTap: () => _openProverb(context, ref), kind: ButtonKind.secondary, size: ButtonSize.medium),
                     ],
                   ),
                 )
               else
                 Padding(
                   padding: const EdgeInsets.only(bottom: 30),
-                  child: GlossyButton(
-                    label: s.play,
-                    width: 240,
-                    pulse: true,
-                    trailing: Row(
+                  child: GlossyButton(label: s.play, width: 240, pulse: true, trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const StarIcon(size: 22),
                         Text(' ${KurdishText.number(Economy.proverbReward, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
                       ],
-                    ),
-                    onTap: () async {
+                    ), onTap: () async {
                       await _openProverb(context, ref);
                       final pp = ref.read(userProvider).prog(d);
                       final month = dayKey(DateTime.now()).substring(0, 7);
@@ -184,8 +171,7 @@ class DailyPuzzleScreen extends ConsumerWidget {
                           boxColor: AppColors.gold,
                         );
                       }
-                    },
-                  ),
+                    }, kind: ButtonKind.primary, size: ButtonSize.medium),
                 ),
             ],
           ),
