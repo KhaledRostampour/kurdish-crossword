@@ -34,7 +34,7 @@ class _BonusWords extends ConsumerWidget {
           Text(
             s.bonusDesc,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.brownSoft, fontSize: 14, height: 1.35),
+            style: AppText.body,
           ),
           const SizedBox(height: 10),
           Container(
@@ -51,7 +51,7 @@ class _BonusWords extends ConsumerWidget {
                     child: Text(
                       s.noBonusYet,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.brownSoft),
+                      style: AppText.body,
                     ),
                   )
                 : SingleChildScrollView(
@@ -75,7 +75,7 @@ class _BonusWords extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(
             s.bonusAvailable(words.length, session.level.bonus.length),
-            style: const TextStyle(color: AppColors.brownSoft, fontSize: 13, fontWeight: FontWeight.w700),
+            style: AppText.caption,
           ),
           const SizedBox(height: 10),
           Row(
@@ -106,20 +106,13 @@ class _BonusWords extends ConsumerWidget {
           ),
           if (full) ...[
             const SizedBox(height: 10),
-            GlossyButton(
-              label: '${s.claim}  +${KurdishText.number(Economy.bonusJarReward, d)}',
-              height: 50,
-              fontSize: 19,
-              color: AppColors.gold,
-              deep: AppColors.goldDeep,
-              onTap: () {
+            GlossyButton(label: '${s.claim}  +${KurdishText.number(Economy.bonusJarReward, d)}', onTap: () {
                 ref.read(userProvider.notifier).update((u) {
                   u.prog(d).bonusJar -= Economy.bonusJarTarget;
                   u.stars += Economy.bonusJarReward;
                 });
                 ref.read(audioProvider).play(Sfx.coin);
-              },
-            ),
+              }, kind: ButtonKind.primary, size: ButtonSize.medium),
           ],
         ],
       ),

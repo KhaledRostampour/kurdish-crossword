@@ -211,11 +211,11 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                 children: [
                                   Text(
                                     s.starterPack,
-                                    style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 19),
+                                    style: AppText.cardTitle,
                                   ),
                                   Text(
                                     s.starterPackDesc,
-                                    style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w700),
+                                    style: AppText.sectionLabel,
                                   ),
                                 ],
                               ),
@@ -236,9 +236,9 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                 children: [
                                   Text(
                                     s.removeAdsTitle,
-                                    style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 19),
+                                    style: AppText.cardTitle,
                                   ),
-                                  Text(s.removeAdsDesc, style: const TextStyle(color: AppColors.brownSoft, fontSize: 12.5, height: 1.35)),
+                                  Text(s.removeAdsDesc, style: AppText.caption),
                                 ],
                               ),
                             ),
@@ -359,7 +359,7 @@ class _BundleCard extends StatelessWidget {
         SizedBox(height: 40, child: Center(child: icon)),
         Text(
           count,
-          style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 18),
+          style: AppText.cardTitle,
         ),
         const SizedBox(height: 6),
         _PriceButton(text: price, gem: true, onTap: onTap, compact: true),
@@ -415,14 +415,7 @@ class _PriceButton extends StatelessWidget {
   final bool gem;
   final bool compact;
   @override
-  Widget build(BuildContext context) => GlossyButton(
-    label: text,
-    height: compact ? 38 : 46,
-    fontSize: compact ? 15 : 18,
-    width: compact ? null : 118,
-    trailing: gem ? const GemIcon(size: 20) : null,
-    onTap: onTap,
-  );
+  Widget build(BuildContext context) => GlossyButton(label: text, width: compact ? null : 118, trailing: gem ? const GemIcon(size: 20) : null, onTap: onTap, kind: ButtonKind.purchase, size: compact ? ButtonSize.small : ButtonSize.medium);
 }
 
 class _NoAdsBadge extends StatelessWidget {

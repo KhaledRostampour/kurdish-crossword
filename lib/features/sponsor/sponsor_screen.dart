@@ -11,16 +11,24 @@ import '../../core/widgets/ui_kit.dart';
 import '../../state/providers.dart';
 import 'ad_arbitrator.dart';
 
-/// Direct sponsor slot: shows an active campaign or the "your ad here" placeholder.
+/// Background of the sample ad (an existing place picture, shown full-bleed).
+const _sampleBackground = 'assets/images/phases/phase_11_gali_ali_beg.jpg';
+
+/// Full-screen ad slot: an active campaign, or a sample that shows advertisers how
+/// their ad would look (full-bleed picture, headline, text, their action buttons).
 class SponsorScreen extends ConsumerStatefulWidget {
-  const SponsorScreen({super.key, required this.config});
+  const SponsorScreen({super.key, required this.config, this.closeDelay});
   final SponsorConfig config;
+
+  /// Seconds before the close button appears (defaults to the config's delay; 0 from settings).
+  final int? closeDelay;
+
   @override
   ConsumerState<SponsorScreen> createState() => _SponsorScreenState();
 }
 
 class _SponsorScreenState extends ConsumerState<SponsorScreen> {
-  late int _left = widget.config.closeDelay;
+  late int _left = widget.closeDelay ?? widget.config.closeDelay;
   Timer? _t;
 
   @override
@@ -50,98 +58,124 @@ class _SponsorScreenState extends ConsumerState<SponsorScreen> {
       textDirection: d.textDirection,
       child: Scaffold(
         backgroundColor: AppColors.night,
-        body: SafeArea(
-          child: Stack(children: [
-            const Positioned.fill(child: AmbientParticles(count: 18)),
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: campaign == null ? _SponsorPlaceholder(config: widget.config) : _Campaign(campaign: campaign),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            campaign == null ? _SampleAd(config: widget.config) : _Campaign(campaign: campaign),
+            SafeArea(
+              child: Align(
+                alignment: AlignmentDirectional.topEnd,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: _left > 0
+                      ? Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                          decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(AppRadius.pill)),
+                          child: Text('${s.skip} (${KurdishText.number(_left, d)})', style: AppText.onDarkLabel),
+                        )
+                      : RoundButton(icon: Icons.close_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
+                ),
               ),
             ),
-            PositionedDirectional(
-              top: 8,
-              end: 8,
-              child: _left > 0
-                  ? Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(color: Colors.white12, borderRadius: BorderRadius.circular(16)),
-                      child: Text('${s.skip} (${KurdishText.number(_left, d)})', style: const TextStyle(fontWeight: FontWeight.w800)),
-                    )
-                  : RoundButton(icon: Icons.close_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
-            ),
-          ]),
+          ],
         ),
       ),
     );
   }
 }
 
-class _SponsorPlaceholder extends ConsumerWidget {
-  const _SponsorPlaceholder({required this.config});
+/// Full-bleed picture with a dark gradient so the text and buttons read clearly.
+class _FullBleed extends StatelessWidget {
+  const _FullBleed({required this.background, required this.children});
+  final Widget background;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        background,
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0x33000000), Color(0x11000000), Color(0xCC0B1220), Color(0xF20B1220)],
+              stops: [0, 0.35, 0.68, 1],
+            ),
+          ),
+        ),
+        SafeArea(
+          // Content sits at the bottom; on small screens it scrolls instead of overflowing.
+          child: LayoutBuilder(
+            builder: (context, box) => SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 64, 24, 24),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: box.maxHeight - 88),
+                child: Column(mainAxisAlignment: MainAxisAlignment.end, crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _SampleAd extends ConsumerWidget {
+  const _SampleAd({required this.config});
   final SponsorConfig config;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.cream,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppColors.gold, width: 3),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(21),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const KilimStrip(height: 12),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-            decoration: BoxDecoration(color: AppColors.brown, borderRadius: BorderRadius.circular(10)),
-            child: Text(s.sponsoredBadge, style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
-          ),
-          const SizedBox(height: 16),
-          const SunMark(size: 84),
-          const SizedBox(height: 14),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            child: Text(s.sponsorHeadline, textAlign: TextAlign.center, style: AppTheme.title(d, 26, color: AppColors.brown)),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(22, 10, 22, 18),
-            child: Text(s.sponsorBody, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.brownSoft, fontSize: 16, height: 1.5)),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: GlossyButton(
-              label: s.contactWhatsApp,
-              icon: Icons.chat_rounded,
-              height: 52,
-              fontSize: 18,
-              color: const Color(0xFF25D366),
-              deep: const Color(0xFF128C4A),
-              onTap: () => launchUrl(
-                Uri.parse('https://wa.me/${config.whatsapp.replaceAll('+', '')}?text=${Uri.encodeComponent(s.whatsappPrefill)}'),
-                mode: LaunchMode.externalApplication,
-              ),
+    return _FullBleed(
+      background: Image.asset(_sampleBackground, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.nightSoft)),
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            decoration: BoxDecoration(
+              color: AppColors.gold,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
             ),
+            child: Text(s.sampleAdBadge, style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 13)),
           ),
-          const SizedBox(height: 10),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: GlossyButton(
-              label: s.contactEmail,
-              icon: Icons.mail_rounded,
-              height: 52,
-              fontSize: 18,
-              color: AppColors.sky,
-              deep: AppColors.skyDeep,
-              onTap: () => launchUrl(Uri.parse('mailto:${config.email}?subject=${Uri.encodeComponent('Peyvistan ad inquiry')}')),
-            ),
+        ),
+        const SizedBox(height: 14),
+        Row(
+          children: [
+            const SunMark(size: 44),
+            const SizedBox(width: 12),
+            Expanded(child: Text(s.sponsorHeadline, style: AppTheme.title(d, 28))),
+          ],
+        ),
+        const SizedBox(height: 10),
+        Text(s.sponsorBody, style: AppText.onDarkBody),
+        const SizedBox(height: 8),
+        Text(s.sampleAdNote, style: AppText.onDarkCaption),
+        const SizedBox(height: 22),
+        GlossyButton(
+          label: s.contactWhatsApp,
+          icon: Icons.chat_rounded,
+          size: ButtonSize.large,
+          onTap: () => launchUrl(
+            Uri.parse('https://wa.me/${config.whatsapp.replaceAll('+', '')}?text=${Uri.encodeComponent(s.whatsappPrefill)}'),
+            mode: LaunchMode.externalApplication,
           ),
-          const SizedBox(height: 22),
-        ]),
-      ),
+        ),
+        const SizedBox(height: 12),
+        GlossyButton(
+          label: s.contactEmail,
+          icon: Icons.mail_rounded,
+          kind: ButtonKind.secondary,
+          size: ButtonSize.large,
+          onTap: () => launchUrl(Uri.parse('mailto:${config.email}?subject=${Uri.encodeComponent('Peyvistan ad inquiry')}')),
+        ),
+      ],
     );
   }
 }
@@ -149,68 +183,48 @@ class _SponsorPlaceholder extends ConsumerWidget {
 class _Campaign extends ConsumerWidget {
   const _Campaign({required this.campaign});
   final Map<String, dynamic> campaign;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final d = ref.watch(dialectProvider);
+    final s = ref.watch(stringsProvider);
     String loc(String k) => ((campaign[k] as Map?)?[d.name] as String?) ?? '';
-    return Container(
-      decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(24)),
-      clipBehavior: Clip.antiAlias,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        if (campaign['imageUrl'] != null)
-          AspectRatio(
-            aspectRatio: 16 / 10,
-            child: Image.network(campaign['imageUrl'] as String, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.creamDeep)),
+    final img = campaign['imageUrl'] as String?;
+    return _FullBleed(
+      background: img == null
+          ? const ColoredBox(color: AppColors.nightSoft)
+          : Image.network(img, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.nightSoft)),
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(AppRadius.pill)),
+            child: Text(s.sponsoredBadge, style: AppText.onDarkCaption),
           ),
-        Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(children: [
-            Text(loc('title'), textAlign: TextAlign.center, style: AppTheme.title(d, 24, color: AppColors.brown)),
-            const SizedBox(height: 8),
-            Text(loc('description'), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.brownSoft, fontSize: 16)),
-            const SizedBox(height: 16),
-            GlossyButton(
-              label: loc('ctaText'),
-              height: 52,
-              fontSize: 18,
-              onTap: () => launchUrl(Uri.parse(campaign['actionUrl'] as String), mode: LaunchMode.externalApplication),
-            ),
-          ]),
         ),
-      ]),
+        const SizedBox(height: 12),
+        Text(loc('title'), style: AppTheme.title(d, 28)),
+        const SizedBox(height: 10),
+        Text(loc('description'), style: AppText.onDarkBody),
+        const SizedBox(height: 22),
+        GlossyButton(
+          label: loc('ctaText'),
+          size: ButtonSize.large,
+          onTap: () => launchUrl(Uri.parse(campaign['actionUrl'] as String), mode: LaunchMode.externalApplication),
+        ),
+      ],
     );
   }
 }
 
-/// "Advertise with us" from settings (always available, even when ad-free).
-Future<void> showAdvertiseSheet(BuildContext context) => showGamePopup(context, (ctx) => Consumer(builder: (ctx, ref, _) {
-      final cfg = ref.watch(sponsorConfigProvider).value;
-      if (cfg == null) return const SizedBox();
-      return Directionality(
-        textDirection: ref.watch(dialectProvider).textDirection,
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 380),
-              child: Stack(clipBehavior: Clip.none, children: [
-                _SponsorPlaceholder(config: cfg),
-                PositionedDirectional(
-                  top: 22,
-                  end: 12,
-                  child: Pressable(
-                    onTap: () => Navigator.of(ctx).pop(),
-                    child: Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(color: AppColors.creamDeep.withValues(alpha: 0.8), shape: BoxShape.circle),
-                      child: const Icon(Icons.close_rounded, color: AppColors.brown, size: 22),
-                    ),
-                  ),
-                ),
-              ]),
-            ),
-          ),
-        ),
-      );
-    }));
+/// "Advertise with us" from settings (always available, even when ad-free):
+/// the full-screen sample ad, closable right away.
+Future<void> showAdvertiseSheet(BuildContext context) async {
+  final cfg = await ProviderScope.containerOf(context).read(sponsorConfigProvider.future);
+  if (!context.mounted) return;
+  await Navigator.of(context).push(FadeScaleRoute(child: SponsorScreen(config: _sampleOnly(cfg), closeDelay: 0)));
+}
+
+/// The settings entry always shows the sample, never a running campaign.
+SponsorConfig _sampleOnly(SponsorConfig cfg) => SponsorConfig({...cfg.json, 'activeCampaigns': const []});
