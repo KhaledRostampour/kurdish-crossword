@@ -11,13 +11,20 @@
 | Word dictionaries (`tools/crossword_generator/sources/*.dic/.aff`, corpus frequency lists) | KurdishHunspell, Sina Ahmadi (github.com/sinaahmadi/KurdishHunspell) | CC BY-SA 4.0, credit in the app's Credits screen |
 | KLPT lexicons (`sources/lexicon_*.json`) | Kurdish Language Processing Toolkit, Sina Ahmadi | CC BY-SA 4.0 |
 | Sorani Wikipedia word counts (`sources/ckb_wikipedia_freqs.txt`) | github.com/0xdolan/kww | MIT (`sources/kww_LICENSE`) |
+| Wikipedia word-form counts (`sources/ckb_wikidump_counts.tsv`, `sources/kmr_wikidump_counts.tsv`; counts only, made by `count_corpus.py`) | ckb.wikipedia.org, ku.wikipedia.org dumps (dumps.wikimedia.org) | CC BY-SA 4.0 |
+| Wiktionary lemma headwords (`sources/wiktionary_*_lemmas.tsv`, made by `extract_wiktionary.py`) | ku.wiktionary.org, ckb.wiktionary.org dumps; en.wiktionary via kaikki.org | CC BY-SA 4.0 |
+| Not used | `sources/ckb_hunspell_freq.txt` is kept for reference but not read: it is built partly from the AsoSoft corpus (non-commercial licence) | - |
 | Core word lists, phase texts | Hand-curated for this project | Project-owned, needs native-speaker review |
 
 Regenerate everything:
 
 ```
-python3 tools/crossword_generator/build_dictionary.py  # scored dictionaries (~5 s)
-python3 tools/crossword_generator/generate.py   # 576 levels per dialect (~30 s)
+# optional, only to refresh sources (needs the dumps downloaded first):
+#   python3 tools/crossword_generator/count_corpus.py sorani ckbwiki-...xml.bz2 ckbwiktionary-...xml.bz2
+#   python3 tools/crossword_generator/count_corpus.py kurmanji kuwiki-...xml.bz2
+#   python3 tools/crossword_generator/extract_wiktionary.py --ku kuwiktionary-...xml.bz2 --ckb ckbwiktionary-...xml.bz2 --kaikki-kmr kmr.jsonl --kaikki-ckb ckb.jsonl
+python3 tools/crossword_generator/build_dictionary.py  # scored dictionaries (~2 min, needs pip install spylls)
+python3 tools/crossword_generator/generate.py   # 2,200 Sorani + 3,000 Kurmanji levels and docs/word_review/*.csv (~20 min)
 python3 tools/art/paint.py                      # backgrounds (~60 s)
 python3 tools/art/icon.py                       # icons
 python3 tools/audio/synth.py                    # sfx + music (needs ffmpeg)

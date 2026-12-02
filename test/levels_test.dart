@@ -25,11 +25,25 @@ void main() {
   for (final d in Dialect.values) {
     group('${d.name} levels', () {
       final levels = load(d);
-      test('576 levels numbered in order', () {
-        expect(levels.length, 576);
+      test('thousands of levels numbered in order', () {
+        expect(levels.length, d == Dialect.sorani ? 2400 : 3500);
         for (var i = 0; i < levels.length; i++) {
           expect(levels[i].number, i + 1);
         }
+      });
+      test('phases cover every level exactly once, in order', () {
+        final raw = jsonDecode(File('assets/data/${d.name}/phases.json').readAsStringSync()) as List;
+        var next = 1;
+        for (final p in raw.cast<Map<String, dynamic>>()) {
+          expect(p['levelStart'], next, reason: '${p['id']}');
+          expect((p['levelEnd'] as int) >= (p['levelStart'] as int), isTrue);
+          next = (p['levelEnd'] as int) + 1;
+        }
+        expect(next - 1, levels.length);
+      });
+      test('most grid words are new: many distinct words across the game', () {
+        final distinct = <String>{for (final l in levels) for (final w in l.words) w.word};
+        expect(distinct.length, greaterThan(d == Dialect.sorani ? 9000 : 14000));
       });
       test('difficulty rises: bigger wheels and more words later on', () {
         double avg(Iterable<num> xs) => xs.fold<num>(0, (a, b) => a + b) / xs.length;
