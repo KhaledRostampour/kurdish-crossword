@@ -1,0 +1,722 @@
+[
+  {
+    "id": "phase_01_erbil_citadel",
+    "order": 1,
+    "worldId": "world_01_cities",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/01_erbil_citadel.webp",
+    "accentColorHex": "#D98A2B",
+    "levelStart": 1,
+    "levelEnd": 4,
+    "sorani": {
+      "worldTitle": "شار و قەڵا دێرینەکان",
+      "regionTag": "باشوور • هەولێر",
+      "title": "قەڵای هەولێر",
+      "shortTeaser": "یەکێک لە کۆنترین شارە بەردەوام ئاوەدانەکانی جیهان.",
+      "fullStory": "قەڵای هەولێر لەسەر گردێکی مێژوویی بە بەرزی زیاتر لە ٣٠ مەتر لە ناوەندی شاری هەولێر هەڵکەوتووە. مێژووی نیشتەجێبوونی بەردەوام تێیدا دەگەڕێتەوە بۆ زیاتر لە ٦٠٠٠ ساڵ پێش ئێستا و لە ساڵی ٢٠١٤ لە لیستی کەلەپووری جیهانیی یونسکۆدا تۆمار کرا."
+    },
+    "kurmanji": {
+      "worldTitle": "Bajar û Kelehên Kevnar",
+      "regionTag": "Başûr • Hewlêr",
+      "title": "Keleha Hewlêrê",
+      "shortTeaser": "Yek ji kevintirîn bajarên ku bê navber lê jiyan berdewam kiriye.",
+      "fullStory": "Keleha Hewlêrê li ser girekî dîrokî yê zêdetirî 30 metre bilind li navenda bajarê Hewlêrê cih digire. Dîroka niştecîbûna wê ya bê navber vedigere zêdetirî 6000 sal berê û di sala 2014an de ket lîsteya mîrateya cîhanî ya UNESCOyê."
+    }
+  },
+  {
+    "id": "phase_02_amed_fortress",
+    "order": 2,
+    "worldId": "world_01_cities",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/02_amed_fortress.webp",
+    "accentColorHex": "#8C6239",
+    "levelStart": 5,
+    "levelEnd": 12,
+    "sorani": {
+      "worldTitle": "شار و قەڵا دێرینەکان",
+      "regionTag": "باکوور • ئامەد",
+      "title": "قەڵای ئامەد و باخچەکانی هەوسەل",
+      "shortTeaser": "شوورای بەردی ڕەشی بازاڵت و باخچە سەوزەکانی کەناری دیجلە.",
+      "fullStory": "شوورای مێژوویی ئامەد بە درێژایی زیاتر لە پێنج کیلۆمەتر بە بەردی ڕەشی بازاڵت بنیاد نراوە و چەندین دەروازە و بورجی نەخشێنراوی تێدایە. لە تەنیشتی، باخچەکانی هەوسەل هەزاران ساڵە سەرچاوەی سەوزایی و کشتوکاڵن لە کەناری ڕووباری دیجلە."
+    },
+    "kurmanji": {
+      "worldTitle": "Bajar û Kelehên Kevnar",
+      "regionTag": "Bakur • Amed",
+      "title": "Keleha Amedê û Baxçeyên Hewselê",
+      "shortTeaser": "Sûrên reş ên bazaltê û baxçeyên kesk ên li qeraxa Dîcleyê.",
+      "fullStory": "Sûrên dîrokî yên Amedê bi dirêjahiya zêdetirî pênc kîlometreyan ji kevirên reş ên bazaltê hatine avakirin û xwedî gelek derî û bircên xemilandî ne. Li kêleka wê, Baxçeyên Hewselê bi hezaran salan e li qeraxa çemê Dîcleyê çavkaniya keskahiya bajêr in."
+    }
+  },
+  {
+    "id": "phase_03_hawraman",
+    "order": 3,
+    "worldId": "world_01_cities",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/03_hawraman.webp",
+    "accentColorHex": "#2E7D5B",
+    "levelStart": 13,
+    "levelEnd": 20,
+    "sorani": {
+      "worldTitle": "شار و قەڵا دێرینەکان",
+      "regionTag": "ڕۆژهەڵات و باشوور • هەورامان",
+      "title": "هەورامان",
+      "shortTeaser": "تەلارسازیی پلەپلەی شاخاوی و باخی هەنار و گوێز.",
+      "fullStory": "ناوچەی هەورامان لە نێوان ڕۆژهەڵات و باشووری کوردستاندا بە گوندە بەردینە پلەپلەکانی ناسراوە، کە سەربانی هەر ماڵێک حەوشەی ماڵی سەرووترە. دیمەنی فەرهەنگیی هەورامان بەهۆی هاوسەنگی نێوان مرۆڤ و سروشتی شاخاوی، لە یونسکۆدا تۆمار کراوە."
+    },
+    "kurmanji": {
+      "worldTitle": "Bajar û Kelehên Kevnar",
+      "regionTag": "Rojhilat û Başûr • Hewraman",
+      "title": "Hewraman",
+      "shortTeaser": "Mîmariya pêpelûkî ya çiyayî û baxên hinar û gûzan.",
+      "fullStory": "Herêma Hewramanê li navbera Rojhilat û Başûrê Kurdistanê bi gundên xwe yên kevirî yên pêpelûkî tê nasîn, ku banê her malekê hewşa mala jorîn e. Dîmena çandî ya Hewramanê ji ber ahenga di navbera mirov û xwezaya çiyayî de li UNESCOyê hatiye tomarkirin."
+    }
+  },
+  {
+    "id": "phase_04_amedi",
+    "order": 4,
+    "worldId": "world_01_cities",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/04_amedi.webp",
+    "accentColorHex": "#3B7A9E",
+    "levelStart": 21,
+    "levelEnd": 32,
+    "sorani": {
+      "worldTitle": "شار و قەڵا دێرینەکان",
+      "regionTag": "باشوور • دهۆک",
+      "title": "ئامێدی",
+      "shortTeaser": "شارێکی دێرین لەسەر لووتکەی شاخێکی تەخت لە ناو هەورەکاندا.",
+      "fullStory": "ئامێدی لەسەر بەرزایی شاخێکی سەخت و تەخت هەڵکەوتووە و سەردەمانێک پایتەختی میرنشینی بادینان بووە. بە دەروازە مێژووییەکەی، منارەی کۆن و خوێندنگەی قوبەهان ناسراوە و دیمەنێکی ئەفسووناوی بەسەر دۆڵی سپنەدا هەیە."
+    },
+    "kurmanji": {
+      "worldTitle": "Bajar û Kelehên Kevnar",
+      "regionTag": "Başûr • Dihok",
+      "title": "Amêdî",
+      "shortTeaser": "Bajarekî kevnar li ser bilindahiya çiyayekî rast di nav ewran de.",
+      "fullStory": "Amêdî li ser serê çiyayekî asê û rast hatiye avakirin û demekê paytexta Mîrektiya Badînan bû. Bi Deriyê Bahdînan, minareya xwe ya kevin û Medreseya Qubehan tê nasîn û dîmeneke bêhempa li ser geliyê Sipneyê pêşkêş dike."
+    }
+  },
+  {
+    "id": "phase_05_mardin",
+    "order": 5,
+    "worldId": "world_01_cities",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/05_mardin.webp",
+    "accentColorHex": "#C88D48",
+    "levelStart": 33,
+    "levelEnd": 44,
+    "sorani": {
+      "worldTitle": "شار و قەڵا دێرینەکان",
+      "regionTag": "باکوور • مێردین",
+      "title": "مێردین",
+      "shortTeaser": "شاری بەردی زێڕین کە دەڕوانێت بەسەر دەشتی میزۆپۆتامیادا.",
+      "fullStory": "مێردین بە کۆڵانە بەردینە تەسکەکان و خانووە نەخشێنراوەکانی لە بەردی زەردی هەنگوینی بەناوبانگە. لەسەر لاپاڵی شاخێکەوە دەڕوانێتە سەر دەشتی بەرینی میزۆپۆتامیا و سەدان ساڵە سیمبولی پێکەوەژیانی زمان و ئایینە جیاوازەکانە."
+    },
+    "kurmanji": {
+      "worldTitle": "Bajar û Kelehên Kevnar",
+      "regionTag": "Bakur • Mêrdîn",
+      "title": "Mêrdîn",
+      "shortTeaser": "Bajarê kevirên zêrîn ku li deşta Mezopotamyayê dinêre.",
+      "fullStory": "Mêrdîn bi kuçeyên xwe yên kevirî û avahiyên ji kevirên zer ên neqişandî navdar e. Ji pala çiyayekî li deşta fireh a Mezopotamyayê dinêre û bi sedsalan e bûye sembola jiyana hevbeş a çand, ziman û baweriyên cuda."
+    }
+  },
+  {
+    "id": "phase_06_qamishlo",
+    "order": 6,
+    "worldId": "world_01_cities",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/06_qamishlo.webp",
+    "accentColorHex": "#B5653A",
+    "levelStart": 45,
+    "levelEnd": 56,
+    "sorani": {
+      "worldTitle": "شار و قەڵا دێرینەکان",
+      "regionTag": "ڕۆژئاوا • جزیرە",
+      "title": "قامشلۆ",
+      "shortTeaser": "دڵی فەرهەنگی و ئەدەبیی ڕۆژئاوای کوردستان.",
+      "fullStory": "قامشلۆ گەورەترین شاری جزیرەی ڕۆژئاوای کوردستانە و لە کەناری چەمی جەقجەقدا هەڵکەوتووە. بە بازاڕە زیندووەکانی، کۆڕە ئەدەبییەکان، مۆسیقای کوردی و میواندۆستیی دانیشتووانەکەی ناسراوە و یادگاریی چەندین شاعیری مەزنی تێدایە."
+    },
+    "kurmanji": {
+      "worldTitle": "Bajar û Kelehên Kevnar",
+      "regionTag": "Rojava • Cizîr",
+      "title": "Qamişlo",
+      "shortTeaser": "Dilê çandî û wêjeyî yê Rojavayê Kurdistanê.",
+      "fullStory": "Qamişlo bajarê herî mezin ê herêma Cizîra Rojavayê Kurdistanê ye û li ser çemê Ceqceqê hatiye avakirin. Bi bazarên xwe yên zindî, civatên helbest û muzîka Kurdî û mêvanperweriya xelkê xwe tê nasîn û bîranîna gelek nivîskarên mezin dihewîne."
+    }
+  },
+  {
+    "id": "phase_07_zagros",
+    "order": 7,
+    "worldId": "world_02_nature",
+    "category": "nature",
+    "imageAsset": "assets/images/phases/07_zagros.webp",
+    "accentColorHex": "#2C6E63",
+    "levelStart": 57,
+    "levelEnd": 68,
+    "sorani": {
+      "worldTitle": "سروشتی کوردستان",
+      "regionTag": "کوردستان • زنجیرەچیای زاگرۆس",
+      "title": "چیاکانی زاگرۆس",
+      "shortTeaser": "بڕبڕەی پشتی کوردستان و لانکەی یەکەم کشتوکاڵی مرۆڤایەتی.",
+      "fullStory": "زنجیرەچیای سەرکەشی زاگرۆس بە دارستانە بەڕووە چڕەکان و کانییە سازگارەکانیەوە زیاتر لە ١٥٠٠ کیلۆمەتر درێژ دەبێتەوە. ئەم چیایانە لە سەردەمی بەردینەوە پەناگەی مرۆڤ و سەرچاوەی هەڵقوڵانی ڕووبارە گەورەکانی ناوچەکەن."
+    },
+    "kurmanji": {
+      "worldTitle": "Xwezaya Kurdistanê",
+      "regionTag": "Kurdistan • Çiyayên Zagrosê",
+      "title": "Çiyayên Zagrosê",
+      "shortTeaser": "Stûna pişta Kurdistanê û dergûşa çandiniya yekem a mirovahiyê.",
+      "fullStory": "Zincîreçiyayên bilind ên Zagrosê bi daristanên xwe yên berûyê û kaniyên zelal zêdetirî 1500 kîlometreyan dirêj dibin. Ev çiya ji serdemên kevnar ve warê mirovahiyê û çavkaniya çemên mezin ên herêmê ne."
+    }
+  },
+  {
+    "id": "phase_08_lake_van",
+    "order": 8,
+    "worldId": "world_02_nature",
+    "category": "nature",
+    "imageAsset": "assets/images/phases/08_lake_van.webp",
+    "accentColorHex": "#1F78B4",
+    "levelStart": 69,
+    "levelEnd": 80,
+    "sorani": {
+      "worldTitle": "سروشتی کوردستان",
+      "regionTag": "باکوور • وان",
+      "title": "گۆلی وان و دوورگەی ئاختامار",
+      "shortTeaser": "ئاوێنەی شینی شاخە بەفراوییەکان و گوڵی بادەم لە بەهاردا.",
+      "fullStory": "گۆلی وان گەورەترین دەریاچەی باکووری کوردستانە و بە ئاوە شینە قووڵەکەی و چیا بەفراوییەکانی دەوروبەری دەناسرێتەوە. لە ناوەڕاستیدا دوورگەی ئاختامار هەیە کە لە بەهاردا بە گوڵی سپی و پەمەیی دارە بادەمەکان دەڕازێتەوە."
+    },
+    "kurmanji": {
+      "worldTitle": "Xwezaya Kurdistanê",
+      "regionTag": "Bakur • Wan",
+      "title": "Gola Wanê û Girava Axtamarê",
+      "shortTeaser": "Neynika şîn a çiyayên bi berf û kulîlkên behîvan di biharê de.",
+      "fullStory": "Gola Wanê gola herî mezin a Bakurê Kurdistanê ye û bi ava xwe ya şîn a kûr û çiyayên bilind ên derdorê tê nasîn. Di nav golê de Girava Axtamarê heye ku her biharê bi kulîlkên spî û pembe yên darên behîvan dixemile."
+    }
+  },
+  {
+    "id": "phase_09_ararat",
+    "order": 9,
+    "worldId": "world_02_nature",
+    "category": "nature",
+    "imageAsset": "assets/images/phases/09_ararat.webp",
+    "accentColorHex": "#4B6A88",
+    "levelStart": 81,
+    "levelEnd": 92,
+    "sorani": {
+      "worldTitle": "سروشتی کوردستان",
+      "regionTag": "باکوور • ئاگری",
+      "title": "چیای ئاگری",
+      "shortTeaser": "بەرزترین لووتکەی سپیپۆشی ناوچەکە بە بەرزی ٥١٣٧ مەتر.",
+      "fullStory": "چیای ئاگری بە دوو لووتکەی گەورە و بچووک و کڵاوە بەفرینە هەمیشەییەکەیەوە لە دووریی چەندین کیلۆمەترەوە دەبینرێت. لە ئەفسانە و فۆلکلۆری کوردیدا هێمای شکۆ، خۆڕاگری و گەورەیی سروشتی کوردستانە."
+    },
+    "kurmanji": {
+      "worldTitle": "Xwezaya Kurdistanê",
+      "regionTag": "Bakur • Agirî",
+      "title": "Çiyayê Agirî",
+      "shortTeaser": "Bilindtirîn lûtkeya spîpoş a herêmê bi bilindahiya 5137 metreyan.",
+      "fullStory": "Çiyayê Agirî bi her du lûtkeyên xwe yên mezin û biçûk û berfa xwe ya herdemî ji dûr ve xuya dike. Di efsane, stran û folklora Kurdî de sembola serbilindî, berxwedan û mezinahiya xwezaya Kurdistanê ye."
+    }
+  },
+  {
+    "id": "phase_10_zarivar",
+    "order": 10,
+    "worldId": "world_02_nature",
+    "category": "nature",
+    "imageAsset": "assets/images/phases/10_zarivar.webp",
+    "accentColorHex": "#2A8C82",
+    "levelStart": 93,
+    "levelEnd": 104,
+    "sorani": {
+      "worldTitle": "سروشتی کوردستان",
+      "regionTag": "ڕۆژهەڵات • مەریوان",
+      "title": "گۆلی زرێبار",
+      "shortTeaser": "گەوهەری ئاوی شیرینی مەریوان لە باوەشی چیا سەوزەکاندا.",
+      "fullStory": "گۆلی زرێبار لە ڕۆژئاوای شاری مەریوان هەڵکەوتووە و بەهۆی ئەوەی ئاوەکەی لە کانییەکانی بنی گۆلەکەوە هەڵدەقوڵێت، بە یەکێک لە ناوازەترین دەریاچە ئاو شیرینەکان دادەنرێت. لانکەی چەندین جۆر باڵندەی کۆچەری و نیلووفەڕی ئاوییە."
+    },
+    "kurmanji": {
+      "worldTitle": "Xwezaya Kurdistanê",
+      "regionTag": "Rojhilat • Merîwan",
+      "title": "Gola Zrêbarê",
+      "shortTeaser": "Cewhera ava şîrîn a Merîwanê di hembêza çiyayên kesk de.",
+      "fullStory": "Gola Zrêbarê li rojavayê bajarê Merîwanê cih digire û ji ber ku ava wê ji kaniyên binê golê dertê, yek ji golên herî taybet ên ava şîrîn e. Warê gelek cureyên çûkên koçber û kulîlkên avî ye."
+    }
+  },
+  {
+    "id": "phase_11_gali_ali_beg",
+    "order": 11,
+    "worldId": "world_02_nature",
+    "category": "nature",
+    "imageAsset": "assets/images/phases/11_gali_ali_beg.webp",
+    "accentColorHex": "#2684A5",
+    "levelStart": 105,
+    "levelEnd": 116,
+    "sorani": {
+      "worldTitle": "سروشتی کوردستان",
+      "regionTag": "باشوور • سۆران",
+      "title": "تاڤگەی گەلی عەلی بەگ",
+      "shortTeaser": "دۆڵێکی قووڵ و تاڤگەیەکی سارد لە نێوان چیا سەرکەشەکانی کۆڕەک و برادۆست.",
+      "fullStory": "گەلی عەلی بەگ یەکێکە لە بەناوبانگترین سەیرانگە و تاڤگەکانی باشووری کوردستان کە بە درێژایی ١٢ کیلۆمەتر بە نێوان چیای کۆڕەک و برادۆستدا تێدەپەڕێت. دەنگی خوڕەی ئاو و هەوای فێنکی لە هاویندا هەزاران گەشتیار بۆ لای خۆی ڕادەکێشێت."
+    },
+    "kurmanji": {
+      "worldTitle": "Xwezaya Kurdistanê",
+      "regionTag": "Başûr • Soran",
+      "title": "Sûlava Geliyê Elî Begê",
+      "shortTeaser": "Geliyekî kûr û sûlaveke hênik di navbera çiyayên Korek û Biradostê de.",
+      "fullStory": "Geliyê Elî Begê yek ji sûlav û seyrangehên herî navdar ên Başûrê Kurdistanê ye ku 12 kîlometreyan di navbera çiyayên Korek û Biradostê re derbas dibe. Dengê avê û hewaya wê ya hênik di havînê de bi hezaran geştyaran dikişîne."
+    }
+  },
+  {
+    "id": "phase_12_afrin",
+    "order": 12,
+    "worldId": "world_02_nature",
+    "category": "nature",
+    "imageAsset": "assets/images/phases/12_afrin.webp",
+    "accentColorHex": "#5C8A3D",
+    "levelStart": 117,
+    "levelEnd": 128,
+    "sorani": {
+      "worldTitle": "سروشتی کوردستان",
+      "regionTag": "ڕۆژئاوا • چیای کورمێنج",
+      "title": "باخەکانی زەیتوونی عەفرین",
+      "shortTeaser": "گردە سەوزەکانی دار زەیتوون و بۆنی سابوونی خۆماڵیی غار.",
+      "fullStory": "ناوچەی عەفرین و چیای کورمێنج بە ملیۆنان داری زەیتوون ناسراون کە تەمەنی هەندێکیان دەگاتە سەدان ساڵ. لە وەرزی پاییزدا ڕنینەوەی زەیتوون دەبێتە جەژنێکی خێزانی و گۆرانیی فۆلکلۆری لە ناو باخەکاندا دەنگ دەداتەوە."
+    },
+    "kurmanji": {
+      "worldTitle": "Xwezaya Kurdistanê",
+      "regionTag": "Rojava • Çiyayê Kurmênc",
+      "title": "Baxên Zeytûnan ên Efrînê",
+      "shortTeaser": "Girên kesk ên darên zeytûnê û bêhna sabûna xwezayî ya xarê.",
+      "fullStory": "Herêma Efrînê û Çiyayê Kurmênc bi bi mîlyonan darên xwe yên zeytûnan navdar in ku temenê hinekan digihîje sedsalan. Di payîzê de çinîna zeytûnan dibe şahiyeke malbatî û stranên folklorî li nav baxan deng vedidin."
+    }
+  },
+  {
+    "id": "phase_13_sulaymaniyah",
+    "order": 13,
+    "worldId": "world_03_heritage",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/13_sulaymaniyah.webp",
+    "accentColorHex": "#9E5A3C",
+    "levelStart": 129,
+    "levelEnd": 140,
+    "sorani": {
+      "worldTitle": "دڵی مێژوو و شارستانیەت",
+      "regionTag": "باشوور • سلێمانی",
+      "title": "سلێمانی و چیای گۆیژە",
+      "shortTeaser": "پایتەختی ڕۆشنبیری، چایخانەی شەعب و مەڵبەندی شیعر و ڕۆژنامەگەری.",
+      "fullStory": "شاری سلێمانی لە ساڵی ١٧٨٤ لەلایەن ئیبراهیم پاشای بابانەوە لە بناری چیای ئەزمەڕ و گۆیژەدا بنیاد نرا. هەر لە سەرەتاوە بووە مەڵبەندی گەشەکردنی ئەدەبی کوردی، مۆسیقا، کتێبخانە و بیری نوێخوازی."
+    },
+    "kurmanji": {
+      "worldTitle": "Dilê Dîrok û Şaristaniyê",
+      "regionTag": "Başûr • Silêmanî",
+      "title": "Silêmanî û Çiyayê Goyjeyê",
+      "shortTeaser": "Paytexta çandê, çayxaneyên dîrokî û navenda helbest û rojnamegeriyê.",
+      "fullStory": "Bajarê Silêmaniyê di sala 1784an de ji aliyê Îbrahîm Paşayê Baban ve li quntara çiyayên Ezmer û Goyjeyê hate avakirin. Ji destpêkê ve bû navenda geşbûna wêjeya Kurdî, muzîk, pirtûkxane û ramana nûjen."
+    }
+  },
+  {
+    "id": "phase_14_hasankeyf",
+    "order": 14,
+    "worldId": "world_03_heritage",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/14_hasankeyf.webp",
+    "accentColorHex": "#A67B5B",
+    "levelStart": 141,
+    "levelEnd": 152,
+    "sorani": {
+      "worldTitle": "دڵی مێژوو و شارستانیەت",
+      "regionTag": "باکوور • ئێلح (باتمان)",
+      "title": "حەسەنکێف (هەسکیف)",
+      "shortTeaser": "ئەشکەوتە تاشراوەکان و یادگاری ١٢ هەزار ساڵەی کەناری دیجلە.",
+      "fullStory": "حەسەنکێف بە هەزاران ئەشکەوتی دەستکردی ناو تاشەبەردەکان، پردە مێژووییەکەی سەر دیجلە و قەڵا سەرکەشەکەیەوە یەکێک لە کۆنترین ناوەندە مێژووییەکانی میزۆپۆتامیای سەروو بووە و مێژووی زیاتر لە دە شارستانیەت دەگێڕێتەوە."
+    },
+    "kurmanji": {
+      "worldTitle": "Dilê Dîrok û Şaristaniyê",
+      "regionTag": "Bakur • Êlih",
+      "title": "Heskîf",
+      "shortTeaser": "Şikeftên kevirî û bîranîna 12 hezar salî ya li ser çemê Dîcleyê.",
+      "fullStory": "Heskîf bi bi hezaran şikeftên xwe yên di nav zinaran de, pira xwe ya dîrokî ya li ser Dîcleyê û keleha xwe ya bilind yek ji navendên herî kevnar ên Mezopotamyaya Jorîn e û şopên zêdetirî deh şaristaniyan hildigire."
+    }
+  },
+  {
+    "id": "phase_15_sanandaj",
+    "order": 15,
+    "worldId": "world_03_heritage",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/15_sanandaj.webp",
+    "accentColorHex": "#7D4E57",
+    "levelStart": 153,
+    "levelEnd": 164,
+    "sorani": {
+      "worldTitle": "دڵی مێژوو و شارستانیەت",
+      "regionTag": "ڕۆژهەڵات • سنە",
+      "title": "سنە و چیای ئاویەر",
+      "shortTeaser": "شاری دەف و مۆسیقا، کۆشکی خەسرەوئاوا و دۆستایەتی.",
+      "fullStory": "سنە پایتەختی مێژوویی میرنشینی ئەردەڵان بووە و بە شاری داهێنەری مۆسیقا لە لایەن یونسکۆوە ناسێنراوە. کۆشکی خەسرەوئاوا، بازاڕی مێژوویی سنە و پارکی دارستانی ئاویەر لە دیارترین هێما جوانەکانی ئەم شارەن."
+    },
+    "kurmanji": {
+      "worldTitle": "Dilê Dîrok û Şaristaniyê",
+      "regionTag": "Rojhilat • Sine",
+      "title": "Sine û Çiyayê Awyerê",
+      "shortTeaser": "Bajarê def û muzîkê, Koşka Xesrewava û dilgermiyê.",
+      "fullStory": "Sine paytexta dîrokî ya Mîrektiya Erdelanê bû û ji aliyê UNESCOyê ve wekî bajarê dahêner ê muzîkê hatiye naskirin. Koşka Xesrewava, bazara kevnar a Sineyê û çiyayê Awyerê ji nîşanên herî bedew ên vî bajarî ne."
+    }
+  },
+  {
+    "id": "phase_16_mahabad",
+    "order": 16,
+    "worldId": "world_03_heritage",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/16_mahabad.webp",
+    "accentColorHex": "#3E6B48",
+    "levelStart": 165,
+    "levelEnd": 176,
+    "sorani": {
+      "worldTitle": "دڵی مێژوو و شارستانیەت",
+      "regionTag": "ڕۆژهەڵات • موکریان",
+      "title": "مەهاباد",
+      "shortTeaser": "مەڵبەندی ئەدەبی موکریان، چوارچرا و هونەری ڕەسەن.",
+      "fullStory": "شاری مەهاباد لە ناوچەی موکریان بە مێژووە دەوڵەمەندەکەی، گۆڕەپانی چوارچرا و بەنداوی جوانەکەی دەناسرێتەوە. ئەم شارە لانکەی چەندین شاعیر، وەرگێڕ و هونەرمەندی گەورەی وەک هەژار، هێمن و محەمەد ماملێ بووە."
+    },
+    "kurmanji": {
+      "worldTitle": "Dilê Dîrok û Şaristaniyê",
+      "regionTag": "Rojhilat • Mukriyan",
+      "title": "Mehabad",
+      "shortTeaser": "Navenda wêjeya Mukriyanê, Çarçira û hunera resen.",
+      "fullStory": "Bajarê Mehabadê li herêma Mukriyanê bi dîroka xwe ya dewlemend, Meydana Çarçirayê û bendava xwe ya bedew tê nasîn. Ev bajar warê gelek helbestvan, wergêr û hunermendên mezin ên wekî Hejar, Hêmin û Mihemed Mamlê bûye."
+    }
+  },
+  {
+    "id": "phase_17_akre",
+    "order": 17,
+    "worldId": "world_03_heritage",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/17_akre.webp",
+    "accentColorHex": "#D96B27",
+    "levelStart": 177,
+    "levelEnd": 188,
+    "sorani": {
+      "worldTitle": "دڵی مێژوو و شارستانیەت",
+      "regionTag": "باشوور • ئاکرێ",
+      "title": "ئاکرێ",
+      "shortTeaser": "پایتەختی مەشخەڵانی نەورۆز و خانووە هەڵواسراوەکانی بناری شاخ.",
+      "fullStory": "شاری دێرینی ئاکرێ لەسەر لاپاڵی چیا وەک قەڵایەکی سپی دەدرەوشێتەوە و بە باخە هەنجیر و هەنارەکانی ناسراوە. هەموو ساڵێک لە ئێوارەی نەورۆزدا، هەزاران گەنج بە مەشخەڵی ئاگرەوە سەردەکەونە سەر چیاکانی و دیمەنێکی جیهانی دروست دەکەن."
+    },
+    "kurmanji": {
+      "worldTitle": "Dilê Dîrok û Şaristaniyê",
+      "regionTag": "Başûr • Akrê",
+      "title": "Akrê",
+      "shortTeaser": "Paytexta meşaleyên Newrozê û xaniyên li pala çiyê.",
+      "fullStory": "Bajarê kevnar ê Akrê li pala çiyê mîna keleheke spî dibiriqe û bi baxên xwe yên hêjîr û hinaran navdar e. Her sal êvara Newrozê bi hezaran ciwan bi meşaleyên agir hildikişin ser çiyayên wê û dîmeneke cîhanî diafirînin."
+    }
+  },
+  {
+    "id": "phase_18_nemrut",
+    "order": 18,
+    "worldId": "world_03_heritage",
+    "category": "landmark",
+    "imageAsset": "assets/images/phases/18_nemrut.webp",
+    "accentColorHex": "#B36A3E",
+    "levelStart": 189,
+    "levelEnd": 200,
+    "sorani": {
+      "worldTitle": "دڵی مێژوو و شارستانیەت",
+      "regionTag": "باکوور • سەمسوور (ئادیامان)",
+      "title": "چیای نەمروود",
+      "shortTeaser": "پەیکەرە زەبەلاحەکان لە بەرزایی ٢١٣٤ مەتردا لە کاتی خۆرهەڵاتن.",
+      "fullStory": "لەسەر لووتکەی چیای نەمروود، پەیکەرە بەردینە مەزنەکانی شانشینی کۆماجین زیاتر لە دوو هەزار ساڵە بەرەو ئاسمان و خۆرهەڵاتن دەڕوانن. ئەم شوێنەوارە جیهانییەی یونسکۆ بە جوانترین دیمەنی خۆرهەڵاتن و خۆرئاوابوون ناسراوە."
+    },
+    "kurmanji": {
+      "worldTitle": "Dilê Dîrok û Şaristaniyê",
+      "regionTag": "Bakur • Semsûr",
+      "title": "Çiyayê Nemrûdê",
+      "shortTeaser": "Peykerên mezin li bilindahiya 2134 metreyan di hilatina rojê de.",
+      "fullStory": "Li ser lûtkeya Çiyayê Nemrûdê, peykerên kevirî yên mezin ên Şahnişîna Komagenê zêdetirî du hezar sal in li rojhilatinê dinêrin. Ev şûnwarê mîrateya UNESCOyê bi dîmenên xwe yên bêhempa yên hilatin û avabûna rojê navdar e."
+    }
+  },
+  {
+    "id": "phase_19_ehmede_xani",
+    "order": 19,
+    "worldId": "world_04_poets",
+    "category": "poet",
+    "imageAsset": "assets/images/phases/19_ehmede_xani.webp",
+    "accentColorHex": "#7A542E",
+    "levelStart": 201,
+    "levelEnd": 212,
+    "sorani": {
+      "worldTitle": "ئەستێرەکانی ئەدەبی کوردی",
+      "regionTag": "کوردستان • ١٦٥٠ – ١٧٠٧",
+      "title": "ئەحمەدی خانی",
+      "shortTeaser": "فەیلەسووف، شاعیر و دانەری یەکەم فەرهەنگی شیعری بۆ منداڵان.",
+      "fullStory": "ئەحمەدی خانی یەکێکە لە مەزنترین بیرمەند و شاعیرانی کورد کە لە شاری بایەزید ژیاوە. جگە لە شاکاری «مەم و زین»، فەرهەنگی «نۆبارا بچووکان»ی بە شیعر نووسی بۆ ئەوەی منداڵانی کورد بە زمانی دایکی خۆیان بخوێنن و فێر بن."
+    },
+    "kurmanji": {
+      "worldTitle": "Stêrkên Wêjeya Kurdî",
+      "regionTag": "Kurdistan • 1650 – 1707",
+      "title": "Ehmedê Xanî",
+      "shortTeaser": "Feylesof, helbestvan û nivîskarê yekem ferhenga helbestî ji bo zarokan.",
+      "fullStory": "Ehmedê Xanî yek ji mezintirîn ramangêr û helbestvanên Kurd e ku li Bazîdê jiyaye. Ji bilî şahesera «Mem û Zîn», wî ferhenga «Nûbara Biçûkan» bi helbestî nivîsand da ku zarokên Kurd bi zimanê xwe yê dayikê bixwînin û fêr bibin."
+    }
+  },
+  {
+    "id": "phase_20_melaye_ciziri",
+    "order": 20,
+    "worldId": "world_04_poets",
+    "category": "poet",
+    "imageAsset": "assets/images/phases/20_melaye_ciziri.webp",
+    "accentColorHex": "#5E4B8B",
+    "levelStart": 213,
+    "levelEnd": 224,
+    "sorani": {
+      "worldTitle": "ئەستێرەکانی ئەدەبی کوردی",
+      "regionTag": "کوردستان • ١٥٧٠ – ١٦٤٠",
+      "title": "مەلای جزیری",
+      "shortTeaser": "پێشەنگی شیعری کلاسیک و عیرفانیی کوردی لە جزیرەی بۆتان.",
+      "fullStory": "شێخ ئەحمەد ناسراو بە مەلای جزیری لە جزیرەی بۆتان ژیاوە و دیوانە مەزنەکەی بە لوتکەی زمانەوانی، عەشق و عیرفان لە شیعری کلاسیکی کوردیدا دادەنرێت. شیعرەکانی تا ئەمڕۆش بە ئاوازی ڕەسەنی کوردی دەوترێنەوە."
+    },
+    "kurmanji": {
+      "worldTitle": "Stêrkên Wêjeya Kurdî",
+      "regionTag": "Kurdistan • 1570 – 1640",
+      "title": "Melayê Cizîrî",
+      "shortTeaser": "Pêşengê helbesta klasîk û îrfanî ya Kurdî li Cizîra Botan.",
+      "fullStory": "Şêx Ehmed ê bi navê Melayê Cizîrî li Cizîra Botan jiyaye û dîwana wî ya mezin lûtkeya ziman, evîn û îrfanê di helbesta klasîk a Kurdî de ye. Helbestên wî heta îro jî bi awazên resen ên Kurdî tên xwendin û gotin."
+    }
+  },
+  {
+    "id": "phase_21_nali",
+    "order": 21,
+    "worldId": "world_04_poets",
+    "category": "poet",
+    "imageAsset": "assets/images/phases/21_nali.webp",
+    "accentColorHex": "#33658A",
+    "levelStart": 225,
+    "levelEnd": 236,
+    "sorani": {
+      "worldTitle": "ئەستێرەکانی ئەدەبی کوردی",
+      "regionTag": "کوردستان • ١٨٠٠ – ١٨٧٧",
+      "title": "نالی",
+      "shortTeaser": "دامەزرێنەری قوتابخانەی شیعری بابان و ئەندازیاری زمانی سۆرانی.",
+      "fullStory": "مەلا خدر کوڕی ئەحمەدی شاوەیسی میکایلی ناسراو بە «نالی» لە شارەزوور لەدایک بووە. نالی زمانی کوردیی ناوەندی گەیاندە لوتکەی بەرزی شیعری و نامە شیعرییە بەناوبانگەکەی بۆ سالم و یادکردنی سلێمانی لە شاکارەکانی ئەدەبی کوردییە."
+    },
+    "kurmanji": {
+      "worldTitle": "Stêrkên Wêjeya Kurdî",
+      "regionTag": "Kurdistan • 1800 – 1877",
+      "title": "Nalî",
+      "shortTeaser": "Damezrînerê dibistana helbesta Babanê û hostayê zimanê Soranî.",
+      "fullStory": "Mela Xidirê Şaweysê Mîkayîlî ku bi navê «Nalî» tê nasîn li Şarezûrê ji dayik bûye. Nalî zimanê Kurdiya Navendî gihand asteke bilind a wêjeyî û nameya wî ya helbestî ya ji bo Salim û bîranîna Silêmaniyê yek ji şaheserên wêjeya Kurdî ye."
+    }
+  },
+  {
+    "id": "phase_22_cegerxwin",
+    "order": 22,
+    "worldId": "world_04_poets",
+    "category": "poet",
+    "imageAsset": "assets/images/phases/22_cegerxwin.webp",
+    "accentColorHex": "#A8383B",
+    "levelStart": 237,
+    "levelEnd": 248,
+    "sorani": {
+      "worldTitle": "ئەستێرەکانی ئەدەبی کوردی",
+      "regionTag": "کوردستان • ١٩٠٣ – ١٩٨٤",
+      "title": "جگەرخوێن",
+      "shortTeaser": "دەنگی هیوا، زانست و نیشتمانپەروەری لە شیعری هاوچەرخدا.",
+      "fullStory": "شێخمووس حەسەن ناسراو بە جگەرخوێن هەشت دیوانی شیعری، فەرهەنگ و ڕێزمانی کوردیی نووسیوە. شیعرە پڕ لە سۆز و وزەکانی بۆ خوێندن، یەکڕیزی و جوانیی کوردستان بوونەتە هەوێنی دەیان گۆرانیی نەمری کوردی."
+    },
+    "kurmanji": {
+      "worldTitle": "Stêrkên Wêjeya Kurdî",
+      "regionTag": "Kurdistan • 1903 – 1984",
+      "title": "Cegerxwîn",
+      "shortTeaser": "Dengê hêvî, zanist û welatparêziyê di helbesta hemdem de.",
+      "fullStory": "Şêxmûs Hesen ê bi nasnavê Cegerxwîn heşt dîwanên helbestan, ferheng û rêzimana Kurdî nivîsandine. Helbestên wî yên tijî coş ji bo xwendin, yekîtî û bedewiya Kurdistanê bûne çavkaniya bi dehan stranên nemir ên Kurdî."
+    }
+  },
+  {
+    "id": "phase_23_sherko_bekas",
+    "order": 23,
+    "worldId": "world_04_poets",
+    "category": "poet",
+    "imageAsset": "assets/images/phases/23_sherko_bekas.webp",
+    "accentColorHex": "#2F5D62",
+    "levelStart": 249,
+    "levelEnd": 260,
+    "sorani": {
+      "worldTitle": "ئەستێرەکانی ئەدەبی کوردی",
+      "regionTag": "کوردستان • ١٩٤٠ – ٢٠١٣",
+      "title": "شێرکۆ بێکەس",
+      "shortTeaser": "ئیمپراتۆری شیعری نوێی کوردی و خاوەنی خەڵاتی توخۆلسکی.",
+      "fullStory": "شێرکۆ بێکەس یەکێکە لە دیارترین شاعیرە نوێخوازەکانی کورد کە زیاتر لە ٤٠ دیوانی شیعری بڵاو کردووەتەوە و بەرهەمەکانی بۆ زیاتر لە ١٥ زمان وەرگێڕدراون. بە شیعرەکانی دەربارەی ئازادی، سروشت و مرۆڤدۆستی ناسراوە."
+    },
+    "kurmanji": {
+      "worldTitle": "Stêrkên Wêjeya Kurdî",
+      "regionTag": "Kurdistan • 1940 – 2013",
+      "title": "Şêrko Bêkes",
+      "shortTeaser": "Împaratorê helbesta nûjen a Kurdî û xwediyê Xelata Tucholsky.",
+      "fullStory": "Şêrko Bêkes yek ji helbestvanên herî navdar ên nûjen ên Kurd e ku zêdetirî 40 pirtûkên helbestan weşandine û berhemên wî ji bo zêdetirî 15 zimanan hatine wergerandin. Bi helbestên xwe yên li ser azadî, xweza û mirovahiyê tê nasîn."
+    }
+  },
+  {
+    "id": "phase_24_mesture_erdelan",
+    "order": 24,
+    "worldId": "world_04_poets",
+    "category": "poet",
+    "imageAsset": "assets/images/phases/24_mesture_erdelan.webp",
+    "accentColorHex": "#8F4F6E",
+    "levelStart": 261,
+    "levelEnd": 272,
+    "sorani": {
+      "worldTitle": "ئەستێرەکانی ئەدەبی کوردی",
+      "regionTag": "کوردستان • ١٨٠٥ – ١٨٤٨",
+      "title": "مەستوورەی ئەردەڵان",
+      "shortTeaser": "یەکەم ژنە مێژوونووسی ڕۆژهەڵاتی ناوەڕاست و شاعیرێکی بلیمەت.",
+      "fullStory": "ماهشەرەف خانمی کوردستانی ناسراو بە مەستوورەی ئەردەڵان لە سنە لەدایک بووە و لە تەمەنێکی کورتدا دیوانی شیعر و کتێبی «مێژووی ئەردەڵان»ی نووسی. وەک یەکێک لە ژنە پێشەنگەکانی زانست و ئەدەب لە مێژووی کوردستاندا دەناسرێت."
+    },
+    "kurmanji": {
+      "worldTitle": "Stêrkên Wêjeya Kurdî",
+      "regionTag": "Kurdistan • 1805 – 1848",
+      "title": "Mestûre Erdelan",
+      "shortTeaser": "Yekem dîroknasa jin a Rojhilata Navîn û helbestvaneke jêhatî.",
+      "fullStory": "Mahşeref Xanîma Kurdistanî ya bi navê Mestûre Erdelan li Sineyê ji dayik bûye û di temenekî kurt de dîwana helbestan û pirtûka «Dîroka Erdelanê» nivîsand. Wekî yek ji jinên pêşeng ên zanist û wêjeyê di dîroka Kurdistanê de tê nasîn."
+    }
+  },
+  {
+    "id": "phase_25_mem_u_zin",
+    "order": 25,
+    "worldId": "world_05_culture",
+    "category": "book",
+    "imageAsset": "assets/images/phases/25_mem_u_zin.webp",
+    "accentColorHex": "#993D52",
+    "levelStart": 273,
+    "levelEnd": 284,
+    "sorani": {
+      "worldTitle": "شاکار و کەلەپووری زیندوو",
+      "regionTag": "ئەدەبی کلاسیک • ١٦٩٢",
+      "title": "مەم و زین",
+      "shortTeaser": "داستانی نەمری ئەڤین، وەفاداری و فەلسەفەی ئەحمەدی خانی.",
+      "fullStory": "داستانی «مەم و زین» بە زیاتر لە ٢٦٠٠ بەیتە شیعر لە لایەن ئەحمەدی خانییەوە نووسراوەتەوە و بە شاکاری نیشتمانیی ئەدەبی کوردی دادەنرێت. چیرۆکی ئەڤینی پاک و ڕۆحیی مەم و زین لە جەژنی نەورۆزدا دەست پێ دەکات و بووەتە هێمای کەلتووری کوردی."
+    },
+    "kurmanji": {
+      "worldTitle": "Şaheser û Çanda Zindî",
+      "regionTag": "Wêjeya Klasîk • 1692",
+      "title": "Mem û Zîn",
+      "shortTeaser": "Destana nemir a evîn, wefadarî û felsefeya Ehmedê Xanî.",
+      "fullStory": "Destana «Mem û Zîn» bi zêdetirî 2600 malikên helbestî ji aliyê Ehmedê Xanî ve hatiye nivîsandin û şahesera neteweyî ya wêjeya Kurdî ye. Çîroka evîna paqij a Mem û Zîn di cejna Newrozê de dest pê dike û bûye sembola çanda Kurdî."
+    }
+  },
+  {
+    "id": "phase_26_sharafnama",
+    "order": 26,
+    "worldId": "world_05_culture",
+    "category": "book",
+    "imageAsset": "assets/images/phases/26_sharafnama.webp",
+    "accentColorHex": "#6B4F3B",
+    "levelStart": 285,
+    "levelEnd": 296,
+    "sorani": {
+      "worldTitle": "شاکار و کەلەپووری زیندوو",
+      "regionTag": "مێژوو • ١٥٩٧",
+      "title": "شەرەفنامە",
+      "shortTeaser": "یەکەم سەرچاوەی گشتگیری مێژووی میرنشینە کوردییەکان.",
+      "fullStory": "کتێبی «شەرەفنامە» لە ساڵی ١٥٩٧ لە لایەن میر شەرەفخانی بەدلیسییەوە تەواو کراوە. ئەم شاکارە مێژووییە باسی جوگرافیا، دابونەریت و مێژووی میرنشینە کوردییەکان دەکات و بە بناغەی مێژوونووسینی کورد دادەنرێت."
+    },
+    "kurmanji": {
+      "worldTitle": "Şaheser û Çanda Zindî",
+      "regionTag": "Dîrok • 1597",
+      "title": "Şerefname",
+      "shortTeaser": "Yekem çavkaniya berfireh a dîroka mîrektiyên Kurdan.",
+      "fullStory": "Pirtûka «Şerefname» di sala 1597an de ji aliyê Mîr Şerefxanê Bedlîsî ve hatiye temamkirin. Ev berhema girîng behsa erdnîgarî, kevneşopî û dîroka mîrektiyên Kurdan dike û wekî bingeha dîroknivîsiya Kurdî tê pejirandin."
+    }
+  },
+  {
+    "id": "phase_27_newroz",
+    "order": 27,
+    "worldId": "world_05_culture",
+    "category": "culture",
+    "imageAsset": "assets/images/phases/27_newroz.webp",
+    "accentColorHex": "#E05A2B",
+    "levelStart": 297,
+    "levelEnd": 308,
+    "sorani": {
+      "worldTitle": "شاکار و کەلەپووری زیندوو",
+      "regionTag": "جەژنی نیشتمانی • ٢١ی ئازار",
+      "title": "جەژنی نەورۆز",
+      "shortTeaser": "سەری ساڵی کوردی، ئاگری سەرکەوتن و هاتنی بەهار.",
+      "fullStory": "نەورۆز واتە «ڕۆژی نوێ»، جەژنی نەتەوەیی کورد و سەرەتای بەهارە کە لە ٢١ی ئازاردا بە داگیرساندنی ئاگر، پۆشینی جلی ڕەنگاوڕەنگی کوردی و هەڵپەڕکێ لە ناو سروشتدا پیرۆز دەکرێت و هێمای نوێبوونەوە و هیوایە."
+    },
+    "kurmanji": {
+      "worldTitle": "Şaheser û Çanda Zindî",
+      "regionTag": "Cejna Neteweyî • 21ê Adarê",
+      "title": "Cejna Newrozê",
+      "shortTeaser": "Sersala Kurdî, agirê azadiyê û hatina biharê.",
+      "fullStory": "Newroz tê wateya «Roja Nû», cejna neteweyî ya Kurdan û destpêka biharê ye ku di 21ê Adarê de bi vêxistina agir, lixwekirina cilên rengîn ên Kurdî û govendê di nav xwezayê de tê pîrozkirin û sembola nûbûn û hêviyê ye."
+    }
+  },
+  {
+    "id": "phase_28_dengbej",
+    "order": 28,
+    "worldId": "world_05_culture",
+    "category": "culture",
+    "imageAsset": "assets/images/phases/28_dengbej.webp",
+    "accentColorHex": "#7F5A3B",
+    "levelStart": 309,
+    "levelEnd": 320,
+    "sorani": {
+      "worldTitle": "شاکار و کەلەپووری زیندوو",
+      "regionTag": "کەلەپووری زارەکی • کوردستان",
+      "title": "هونەری دەنگبێژی",
+      "shortTeaser": "کتێبخانەی زیندووی مێژوو، داستان و سۆزی کوردی لە ڕێگەی دەنگەوە.",
+      "fullStory": "دەنگبێژەکان لە دیوەخان و کۆڕە کوردەوارییەکاندا بێ ئامێری مۆسیقا و تەنها بە هێزی دەنگ و وشە، داستانەکانی ئەڤین، قارەمانێتی و مێژووی نەوەکانیان پاراستووە. دیوانە دەنگبێژییەکان یادەوەری زیندووی زمانی کوردین."
+    },
+    "kurmanji": {
+      "worldTitle": "Şaheser û Çanda Zindî",
+      "regionTag": "Kelepora Devkî • Kurdistan",
+      "title": "Hunera Dengbêjiyê",
+      "shortTeaser": "Pirtûkxaneya zindî ya dîrok, destan û hestên Kurdî bi rêya deng.",
+      "fullStory": "Dengbêjan di dîwan û civatên Kurdan de bê amûrên muzîkê, tenê bi hêza deng û peyvên xwe destanên evîn, mêrxasî û bîranînên gelê xwe parastine. Kilamên dengbêjan hafizeya zindî ya ziman û çanda Kurdî ne."
+    }
+  },
+  {
+    "id": "phase_29_tenbur_daf",
+    "order": 29,
+    "worldId": "world_05_culture",
+    "category": "culture",
+    "imageAsset": "assets/images/phases/29_tenbur_daf.webp",
+    "accentColorHex": "#B87A2E",
+    "levelStart": 321,
+    "levelEnd": 336,
+    "sorani": {
+      "worldTitle": "شاکار و کەلەپووری زیندوو",
+      "regionTag": "مۆسیقای ڕەسەن • کوردستان",
+      "title": "تەمبوور، دەف و بلوێر",
+      "shortTeaser": "ئامێرە ڕەسەنەکانی ڕۆح و ئارامی لە مۆسیقای کوردیدا.",
+      "fullStory": "تەمبووری دار توو، دەفی پڕ لە ڕیتم و بلوێری شوانانە هەزاران ساڵە هاوڕێی شادی، خەم و تێڕامانی خەڵکی کوردستانن. ئەم ئامێرە دێرینانە مەقام و ئاوازی تایبەتیان بۆ هەموو ناوچە جیاوازەکانی کوردستان هەیە."
+    },
+    "kurmanji": {
+      "worldTitle": "Şaheser û Çanda Zindî",
+      "regionTag": "Muzîka Resen • Kurdistan",
+      "title": "Tenbûr, Def û Bilûr",
+      "shortTeaser": "Amûrên resen ên giyan û aramiyê di muzîka Kurdî de.",
+      "fullStory": "Tenbûra ji dara tûyê, defa bi rîtm û bilûra şivanan bi hezaran salan e hevalên şahî, xem û ramanên gelê Kurdistanê ne. Ev amûrên kevnar xwedî meqam û awazên taybet in ku her herêmeke Kurdistanê dixemilînin."
+    }
+  },
+  {
+    "id": "phase_30_govend_attire",
+    "order": 30,
+    "worldId": "world_05_culture",
+    "category": "culture",
+    "imageAsset": "assets/images/phases/30_govend_attire.webp",
+    "accentColorHex": "#1F8A70",
+    "levelStart": 337,
+    "levelEnd": 360,
+    "sorani": {
+      "worldTitle": "شاکار و کەلەپووری زیندوو",
+      "regionTag": "نەریتی زیندوو • کوردستان",
+      "title": "هەڵپەڕکێ و جلوبەرگی کوردی",
+      "shortTeaser": "ڕەنگینی سروشت لە جلوبەرگ و یەکڕیزیی دەست لە ناو دەستدا.",
+      "fullStory": "جلوبەرگی کوردی بە ڕەنگە گەشەکانی لە سروشتی بەهاری کوردستانەوە وەرگیراوە و هەر ناوچەیەک شێوازی تایبەتی خۆی هەیە. هەڵپەڕکێ یان گۆڤەندیش بە گرتنی دەستی یەکتر و هاوئاهەنگیی هەنگاوەکان، هێمای شادی، یەکگرتوویی و ژیاندۆستییە."
+    },
+    "kurmanji": {
+      "worldTitle": "Şaheser û Çanda Zindî",
+      "regionTag": "Kevneşopiya Zindî • Kurdistan",
+      "title": "Govend û Cilûbergên Kurdî",
+      "shortTeaser": "Rengîniya xwezayê di cilan de û yekîtiya dest bi dest.",
+      "fullStory": "Cilûbergên Kurdî bi rengên xwe yên geş ji xwezaya bihara Kurdistanê hatine wergirtin û her herêm xwedî şêwaza xwe ya taybet e. Govend jî bi girtina destên hev û ahenga gavan, sembola şahî, yekîtî û hezkirina jiyanê ye."
+    }
+  }
+]

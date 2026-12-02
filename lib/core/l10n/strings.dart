@@ -1,0 +1,263 @@
+import 'dialect.dart';
+import 'kurdish_text.dart';
+
+/// All UI copy in Sorani (ckb) and Kurmanji (kmr).
+class S {
+  const S(this.dialect);
+  final Dialect dialect;
+
+  bool get _s => dialect == Dialect.sorani;
+  String n(num v) => KurdishText.number(v, dialect);
+
+  // ---------------------------------------------------------------- brand
+  String get appName => _s ? 'پەیڤستان' : 'Peyvistan';
+  String get tagline => _s ? 'گەشتێک بەناو وشە و کوردستاندا' : 'Rêwîtiyek di nav peyv û Kurdistanê de';
+  static const chooseDialectBilingual = 'زاراوەکەت هەڵبژێرە  •  Zaravayê xwe hilbijêre';
+  static const switchLaterBilingual =
+      'دەتوانیت هەر کاتێک لە ڕێکخستنەکان زاراوە بگۆڕیت، پێشکەوتنی هەردووکیان جیا پاشەکەوت دەکرێت.\nTu dikarî her dem di mîhengan de zaravayê biguherînî; pêşketina her duyan cuda tê tomarkirin.';
+  String get loading => _s ? 'ئامادەکردن…' : 'Tê amadekirin…';
+
+  // ---------------------------------------------------------------- common
+  String get close => _s ? 'داخستن' : 'Bigire';
+  String get cancel => _s ? 'هەڵوەشاندنەوە' : 'Betal bike';
+  String get ok => _s ? 'باشە' : 'Baş e';
+  String get gotIt => _s ? 'تێگەیشتم' : 'Fêm kir';
+  String get yes => _s ? 'بەڵێ' : 'Erê';
+  String get no => _s ? 'نەخێر' : 'Na';
+  String get collect => _s ? 'وەرگرتن' : 'Wergire';
+  String get claim => _s ? 'وەرگرتن' : 'Wergire';
+  String get tapToClaim => _s ? 'دەست لێدە بۆ وەرگرتن' : 'Ji bo wergirtinê bitikîne';
+  String get letsGo => _s ? 'با بڕۆین!' : 'Em biçin!';
+  String get continueText => _s ? 'بەردەوامبە' : 'Berdewam bike';
+  String get stars => _s ? 'ئەستێرە' : 'Stêrk';
+  String get gems => _s ? 'گەوهەر' : 'Gewher';
+  String get free => _s ? 'بێبەرامبەر' : 'Belaş';
+  String get comingSoon => _s ? 'بەم زووانە' : 'Di nêz de';
+  String get testModeNote =>
+      _s ? 'دۆخی تاقیکردنەوە: هیچ پارەیەک وەرناگیرێت.' : 'Moda ceribandinê: tu pere nayê girtin.';
+
+  // ---------------------------------------------------------------- home / journey
+  String get level => _s ? 'ئاست' : 'Ast';
+  String levelN(int v) => _s ? 'ئاستی ${n(v)}' : 'ASTA ${n(v)}';
+  String levelShort(int v) => _s ? 'ئاستی ${n(v)}' : 'Asta ${n(v)}';
+  String levelsRange(int a, int b) => _s ? 'ئاستەکانی ${n(a)} – ${n(b)}' : 'Ast ${n(a)} – ${n(b)}';
+  String get journey => _s ? 'گەشت' : 'Rêwîtî';
+  String get journeyTitle => _s ? 'گەشتی کوردستان' : 'Rêwîtiya Kurdistanê';
+  String get journeySubtitle =>
+      _s ? 'شوێنەوار، سروشت، شاعیر و کەلەپووری کوردی' : 'Şûnwar, xweza, helbestvan û kelepora kurdî';
+  String get locked => _s ? 'داخراوە' : 'Girtî';
+  String get completed => _s ? 'تەواو بوو' : 'Temam bû';
+  String get current => _s ? 'ئێستا' : 'Niha';
+  String get postcards => _s ? 'کارتپۆستاڵەکان' : 'Kartpostal';
+  String get postcardAlbum => _s ? 'ئەلبوومی کارتپۆستاڵ' : 'Albûma kartpostalan';
+  String postcardCount(int a, int b) => _s ? '${n(a)} لە ${n(b)}' : '${n(a)} ji ${n(b)}';
+  String get chestProgress => _s ? 'سندووقی دیاری' : 'Sindoqa diyariyê';
+  String get dailyPuzzle => _s ? 'مەتەڵی ڕۆژانە' : 'Xaçepirsa rojane';
+  String get noAds => _s ? 'بێ ڕیکلام' : 'Bê reklam';
+  String get info => _s ? 'زانیاری' : 'Agahî';
+  String get profile => _s ? 'پرۆفایل' : 'Profîl';
+  String get store => _s ? 'فرۆشگا' : 'Firoşgeh';
+  String get settings => _s ? 'ڕێکخستنەکان' : 'Mîheng';
+  String get home => _s ? 'سەرەکی' : 'Sereke';
+
+  // ---------------------------------------------------------------- tutorial
+  String tutSwipe(String word) =>
+      _s ? 'پیتەکانی وشەی «$word» ڕابکێشە.' : 'Tîpên peyva «$word» bi tiliya xwe bikişîne.';
+  String get tutSwipeAny =>
+      _s ? 'پیتەکان بە یەکەوە ببەستە بۆ دروستکردنی وشە.' : 'Tîpan bi hev ve girê bide û peyvan çêke.';
+  String get tutExtra =>
+      _s ? 'وشەیەکی زیادەت دۆزییەوە! وشە زیادەکان لێرە کۆ دەبنەوە.' : 'Te peyveke zêde dît! Peyvên zêde li vir tên berhevkirin.';
+  String get tutShuffle =>
+      _s ? 'دوگمەی تێکەڵکردن یارمەتیت دەدات وشە زووتر بدۆزیتەوە.' : 'Bişkoka tevlihevkirinê alîkariya te dike ku peyvan zûtir bibînî.';
+  String get tutHint =>
+      _s ? 'ئەگەر گیرت خوارد، گڵۆپ پیتێک ئاشکرا دەکات.' : 'Heke tu asê bimînî, ronahî tîpekê eşkere dike.';
+  String get tutHammer =>
+      _s ? 'چەکوش هەر پیتێک کە بتەوێت ئاشکرای دەکات.' : 'Çakûç her tîpa ku tu bixwazî eşkere dike.';
+  String get tutTapTile => _s ? 'بۆ ئاشکراکردنی پیت، دەست لە خانەیەک بدە.' : 'Ji bo eşkerekirina tîpê, li çargoşeyekê bixe.';
+  String get tutBird =>
+      _s ? 'بولبولە زێڕینەکە بگرە! وشەی ئەو خانەیە بدۆزەرەوە.' : 'Bilbila zêrîn bigire! Peyva wê çargoşeyê bibîne.';
+
+  // ---------------------------------------------------------------- gameplay
+  String get shuffle => _s ? 'تێکەڵکردن' : 'Tevlihev';
+  String get hint => _s ? 'گڵۆپ' : 'Ronahî';
+  String get hammer => _s ? 'چەکوش' : 'Çakûç';
+  String get rocket => _s ? 'مووشەک' : 'Roket';
+  String get targetBanner =>
+      _s ? 'لە هەر خانەیەکی بەتاڵ بدە بۆ ئاشکراکردنی پیتەکەی' : 'Li her çargoşeyeke vala bixe da ku tîpa wê derkeve';
+  String get notEnoughStars => _s ? 'ئەستێرەی پێویستت نییە!' : 'Stêrkên te têrê nakin!';
+  String get notEnoughGems => _s ? 'گەوهەری پێویستت نییە!' : 'Gewherên te têrê nakin!';
+  String get alreadyFound => _s ? 'پێشتر دۆزراوەتەوە' : 'Berê hat dîtin';
+  String get rocketLocked => _s ? 'لە ئاستی ١٠ دەکرێتەوە' : 'Li asta 10an vedibe';
+  String get watchAdStars => _s ? 'ڤیدیۆ ببینە  +٢٥' : 'Vîdyoyê temaşe bike  +25';
+
+  // ---------------------------------------------------------------- bonus words
+  String get bonusTitle => _s ? 'وشە زیادەکان' : 'Peyvên zêde';
+  String get bonusSubtitle => _s ? 'وشەی دروست کە لەم ئاستەدا نین' : 'Peyvên rast ên ku di vê astê de nînin';
+  String get bonusDesc => _s
+      ? 'هەر وشەیەکی دروستی کوردی کە لە خشتەکەدا نییە بدۆزەرەوە. هەر ١٠ وشە = +٢٠ ئەستێرە!'
+      : 'Her peyveke kurdî ya rast a ku di tabloyê de tune bibîne. Her 10 peyv = +20 stêrk!';
+  String get noBonusYet => _s ? 'هێشتا هیچ وشەیەکی زیادەت نەدۆزیوەتەوە' : 'Hêj te tu peyveke zêde nedîtiye';
+  String bonusAvailable(int found, int total) =>
+      _s ? '${n(found)} لە ${n(total)} وشەی شاراوە' : '${n(found)} ji ${n(total)} peyvên veşartî';
+
+  // ---------------------------------------------------------------- level complete
+  List<String> get praise => _s
+      ? const ['نایابە!', 'ئافەرین!', 'بژیت!', 'زۆر باشە!', 'دەستخۆش!', 'سەرکەوتوو بیت!']
+      : const ['Bêhempa!', 'Aferîn!', 'Bijî!', 'Gelek baş e!', 'Destxweş!', 'Serkeftî be!'];
+  String get levelComplete => _s ? 'ئاستەکە تەواو بوو!' : 'Ast temam bû!';
+  String get nextLevel => _s ? 'ئاستی داهاتوو' : 'Asta din';
+  String get doubleReward => _s ? 'دوو هێندە (ڤیدیۆ)' : '2× (Vîdyo)';
+  String get reward => _s ? 'خەڵات' : 'Xelat';
+
+  // ---------------------------------------------------------------- phases
+  String get startJourney => _s ? 'دەست پێ بکە' : 'Dest pê bike';
+  String get phaseComplete => _s ? 'قۆناغەکە تەواو بوو!' : 'Beş temam bû!';
+  String get newPostcard => _s ? 'کارتپۆستاڵێکی نوێ!' : 'Kartpostaleke nû!';
+  String get readStory => _s ? 'چیرۆکەکە بخوێنەوە' : 'Çîrokê bixwîne';
+  String get aboutThis => _s ? 'دەربارەی ئەم شوێنە' : 'Derbarê vê derê de';
+  String get share => _s ? 'هاوبەشکردن' : 'Parve bike';
+  String shareText(String title) => _s
+      ? 'من لە یاری پەیڤستان گەیشتمە «$title»! وشە کوردییەکان بدۆزەرەوە و کوردستان بناسە.'
+      : 'Ez di lîstika Peyvistanê de gihîştim «$title»! Peyvên kurdî bibîne û Kurdistanê nas bike.';
+  String category(String c) {
+    switch (c) {
+      case 'landmark':
+        return _s ? 'شوێنەواری مێژوویی' : 'Şûnwarê dîrokî';
+      case 'nature':
+        return _s ? 'سروشتی کوردستان' : 'Xwezaya Kurdistanê';
+      case 'poet':
+        return _s ? 'شاعیر و ئەدیب' : 'Helbestvan û edîb';
+      case 'book':
+        return _s ? 'شاکاری ئەدەبی' : 'Berhema klasîk';
+      case 'culture':
+        return _s ? 'کەلەپوور و نەریت' : 'Çand û kevneşopî';
+      default:
+        return 'Kurdistan';
+    }
+  }
+
+  // ---------------------------------------------------------------- rewards / gifts
+  String get welcomeGift => _s ? 'دیاریی بەخێرهاتن' : 'Diyariya bi xêr hatinê';
+  String get welcomeGiftDesc => _s
+      ? 'ئەستێرە و گەوهەر یارمەتیت دەدەن گڵۆپ، چەکوش و زۆر شتی تر بەکاربهێنیت. خۆشی ببینە!'
+      : 'Stêrk û gewher alîkariya te dikin ku ronahî, çakûç û gelek tiştên din bi kar bînî. Kêfa xwe bike!';
+  String get chestTitle => _s ? 'سندووقی دیاری' : 'Sindoqa diyariyê';
+  String get mysteryBox => _s ? 'سندووقی نهێنی' : 'Sindoqa veşartî';
+  String get birdCaught =>
+      _s ? 'بولبولە زێڕینەکەت گرت و بوو بە سندووقێکی نهێنی!' : 'Te bilbila zêrîn girt û bû sindoqeke veşartî!';
+  String get openNow => _s ? 'ئێستا بیکەرەوە' : 'Niha veke';
+  String opensIn(String t) => _s ? 'دەکرێتەوە لە: $t' : 'Vedibe di: $t';
+  String get open => _s ? 'کردنەوە' : 'Veke';
+
+  // ---------------------------------------------------------------- store
+  String get storeTitle => _s ? 'فرۆشگا' : 'Firoşgeh';
+  String get specialOffer => _s ? 'پێشکەشی تایبەتی' : 'Pêşkêşiya taybet';
+  String get boosterBundle => _s ? 'پاکێجی یارمەتی' : 'Pakêta alîkariyê';
+  String get explorerBundle => _s ? 'پاکێجی گەشتیار' : 'Pakêta gerokê';
+  String get scholarBundle => _s ? 'پاکێجی زانا' : 'Pakêta zanyar';
+  String get buyMoreSaveMore => _s ? 'زیاتر بکڕە، کەمتر بدە' : 'Zêdetir bikire, kêmtir bide';
+  String get starPacks => _s ? 'ئەستێرەکان' : 'Stêrk';
+  String get gemPacks => _s ? 'گەوهەرەکان' : 'Gewher';
+  String get extras => _s ? 'زیادەکان' : 'Zêde';
+  String get mostPopular => _s ? 'باوترین' : 'Herî populer';
+  String get bestValue => _s ? 'باشترین نرخ' : 'Nirxa herî baş';
+  String get removeAdsTitle => _s ? 'لابردنی ڕیکلام' : 'Reklaman rake';
+  String get removeAdsDesc => _s
+      ? 'بۆ هەمیشە ڕیکلامەکانی نێوان ئاستەکان و پەنجەرەی ڕیکلام لاببە. ڤیدیۆی خەڵاتدار هەر بە ئارەزووی خۆتە.'
+      : 'Reklamên di navbera astan de û paceyên reklamê her û her rake. Vîdyoyên xelatdar bi dilê te ne.';
+  String get continueWithAds => _s ? 'بەردەوامبوون لەگەڵ ڕیکلام' : 'Bi reklaman berdewam bike';
+  String get starterPack => _s ? 'پاکێجی دەستپێک' : 'Pakêta destpêkê';
+  String get starterPackDesc => _s ? 'لابردنی ڕیکلام + ٣٠٠ ئەستێرە' : 'Reklaman rake + 300 stêrk';
+  String get freeStars => _s ? 'ئەستێرەی بێبەرامبەر' : 'Stêrkên belaş';
+  String get watchVideo => _s ? 'ڤیدیۆیەکی کورت ببینە' : 'Vîdyoyeke kurt temaşe bike';
+  String get restorePurchases => _s ? 'گەڕاندنەوەی کڕینەکان' : 'Kirînan vegerîne';
+  String get purchaseSuccess => _s ? 'کڕینەکە سەرکەوتوو بوو!' : 'Kirîn bi serkeftî pêk hat!';
+  String get restoreDone => _s ? 'کڕینەکانت گەڕێندرانەوە.' : 'Kirînên te hatin vegerandin.';
+  String get adFreeActive => _s ? 'یارییەکەت بێ ڕیکلامە ✓' : 'Lîstika te bê reklam e ✓';
+  String get endsIn => _s ? 'کۆتایی دێت لە' : 'Diqede di';
+  String get confirmPurchase => _s ? 'دڵنیایت لەم کڕینە؟' : 'Tu ji vê kirînê piştrast î?';
+  String get buy => _s ? 'کڕین' : 'Bikire';
+
+  // ---------------------------------------------------------------- settings
+  String get soundEffects => _s ? 'دەنگەکان' : 'Deng';
+  String get music => _s ? 'مۆسیقا' : 'Muzîk';
+  String get haptics => _s ? 'لەرینەوە' : 'Lerizîn';
+  String get dailyReminder => _s ? 'بیرخستنەوەی ڕۆژانە' : 'Bîranîna rojane';
+  String get dialectLabel => _s ? 'زاراوە' : 'Zarava';
+  String switchDialectConfirm(Dialect target) => _s
+      ? 'بگۆڕدرێت بۆ ${target.nativeName}؟ پێشکەوتنی سۆرانییەکەت پارێزراو دەمێنێت.'
+      : 'Biguhere ser ${target.nativeName}? Pêşketina te ya Kurmancî parastî dimîne.';
+  String get advertiseWithUs => _s ? 'ڕیکلام لەگەڵ ئێمە' : 'Bi me re reklam bike';
+  String get credits => _s ? 'سەرچاوەکان و دەربارە' : 'Çavkanî û derbarê me';
+  String get privacy => _s ? 'سیاسەتی تایبەتمەندی' : 'Polîtîkaya nepeniyê';
+  String get rateUs => _s ? 'هەڵسەنگاندن' : 'Nirxandin';
+  String get version => _s ? 'وەشان' : 'Guherto';
+  String get resetProgress => _s ? 'سڕینەوەی پێشکەوتن' : 'Pêşketinê jê bibe';
+  String get resetConfirm => _s
+      ? 'هەموو پێشکەوتنی ئەم زاراوەیە دەسڕدرێتەوە. دڵنیایت؟'
+      : 'Hemû pêşketina vê zaravayê dê were jêbirin. Tu piştrast î?';
+  String get creditsBody => _s
+      ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nوێنە، مۆسیقا و دەنگەکان: دروستکراوی تایبەتی پەیڤستان.'
+      : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nFont: Vazirmatn û Nunito (SIL OFL).\nWêne, muzîk û deng: bi taybetî ji bo Peyvistanê hatine çêkirin.';
+
+  // ---------------------------------------------------------------- profile
+  String get nickname => _s ? 'نازناو' : 'Nasnav';
+  String get defaultNickname => _s ? 'گەشتیار' : 'Gerok';
+  String get chooseAvatar => _s ? 'وێنۆچکە هەڵبژێرە' : 'Avatarê hilbijêre';
+  String get statLevels => _s ? 'ئاست' : 'Ast';
+  String get statWords => _s ? 'وشە' : 'Peyv';
+  String get statPostcards => _s ? 'کارتپۆستاڵ' : 'Kartpostal';
+  String get statBonus => _s ? 'وشەی زیادە' : 'Peyvên zêde';
+  String get statBirds => _s ? 'بولبولی زێڕین' : 'Bilbilên zêrîn';
+  String get statStreak => _s ? 'ڕۆژی بەدوایەک' : 'Rojên li pey hev';
+  String get achievements => _s ? 'دەستکەوتەکان' : 'Destkeft';
+  String get unlocksAt => _s ? 'دەکرێتەوە لە' : 'Vedibe li';
+  String get save => _s ? 'پاشەکەوت' : 'Tomar bike';
+
+  // ---------------------------------------------------------------- daily puzzle
+  String get dailyLocked =>
+      _s ? 'بگە ئاستی ٥ بۆ کردنەوەی مەتەڵی ڕۆژانە' : 'Bigihîje asta 5an da ku xaçepirsa rojane vebe';
+  String get dailySolved => _s ? 'مەتەڵی ئەمڕۆ چارەسەر کرا!' : 'Xaçepirsa îro hat çareserkirin!';
+  String get dailyCome => _s ? 'سبەی وەرەوە بۆ مەتەڵێکی نوێ.' : 'Sibê were ji bo xaçepirseke nû.';
+  String get play => _s ? 'یاری بکە' : 'Bilîze';
+  String daysStreak(int d) => _s ? '${n(d)} ڕۆژ' : '${n(d)} roj';
+  String get monthlyTrophies => _s ? 'خەڵاتەکانی مانگ' : 'Xelatên mehê';
+  List<String> get weekdaysShort =>
+      _s ? const ['د', 'س', 'چ', 'پ', 'ھ', 'ش', 'ی'] : const ['Dş', 'Sş', 'Çş', 'Pş', 'În', 'Ş', 'Yş'];
+
+  // ---------------------------------------------------------------- daily event
+  String eventName(int weekday) {
+    // DateTime.weekday: 1 = Monday ... 7 = Sunday
+    const sor = ['دووشەممەی دڵخۆش', 'سێشەممەی گوڵاڵە', 'چوارشەممەی سوور', 'پێنجشەممەی بولبول', 'هەینیی زێڕین', 'شەممەی نەورۆز', 'یەکشەممەی چیا'];
+    const kmr = ['Duşema Dilxweş', 'Sêşema Gulalan', 'Çarşema Sor', 'Pêncşema Bilbilan', 'Îna Zêrîn', 'Şemiya Newrozê', 'Yekşema Çiyayan'];
+    return (_s ? sor : kmr)[(weekday - 1) % 7];
+  }
+
+  String get eventDesc => _s
+      ? 'ئەمڕۆ ئاست تەواو بکە و دیاری جوان وەربگرە!'
+      : 'Îro astan temam bike û diyariyên xweşik bistîne!';
+  String eventGoal(int k) => _s ? '${n(k)} ئاست تەواو بکە' : '${n(k)} astan temam bike';
+  String get eventDone => _s ? 'ئەرکەکەت تەواو کرد، بەردەوامبە بۆ خەڵاتی زیاتر!' : 'Te erk temam kir, ji bo xelatên zêdetir berdewam bike!';
+  String get collectPrize => _s ? 'دەتوانیت خەڵاتەکەت وەربگریت!' : 'Tu dikarî xelata xwe bistînî!';
+
+  // ---------------------------------------------------------------- rate
+  String get rateTitle => _s ? 'چێژ لە پەیڤستان دەبینیت؟' : 'Tu ji Peyvistanê hez dikî?';
+  String get rate => _s ? 'هەڵسەنگاندن' : 'Binirxîne';
+  String get later => _s ? 'دواتر' : 'Paşê';
+  String get thanks => _s ? 'زۆر سوپاس!' : 'Gelek spas!';
+
+  // ---------------------------------------------------------------- sponsor
+  String get sponsoredBadge => _s ? 'شوێنی ڕیکلام' : 'CIHÊ REKLAMÊ';
+  String get sponsorHeadline => _s ? 'شوێنی ڕیکلامەکەت لێرەیە!' : 'Cihê reklama te li vir e!';
+  String get sponsorBody => _s
+      ? 'بزنس، فرۆشگا یان بۆنەکەت بە هەزاران یاریکەری کورد بناسێنە لە کوردستان و دەرەوەی وڵات.'
+      : 'Karsazî, firoşgeh an çalakiya xwe bi hezaran lîstikvanên kurd li Kurdistanê û diyasporayê bide nasîn.';
+  String get contactWhatsApp => _s ? 'پەیوەندی لە واتسئەپ' : 'Têkilî bi WhatsAppê';
+  String get contactEmail => _s ? 'ناردنی ئیمەیڵ' : 'E-nameyê bişîne';
+  String get skip => _s ? 'پەڕاندن' : 'Derbas bike';
+  String get whatsappPrefill => _s
+      ? 'سڵاو، دەمەوێت زانیاری وەربگرم دەربارەی دانانی ڕیکلام لە یاری پەیڤستان.'
+      : 'Silav, ez dixwazim derbarê danîna reklamê di lîstika Peyvistanê de agahî bistînim.';
+  String get adBreak => _s ? 'ڕیکلام' : 'Reklam';
+  String get adPlaceholder => _s ? 'ڕیکلامێکی تاقیکاری…' : 'Reklameke ceribandinê…';
+}

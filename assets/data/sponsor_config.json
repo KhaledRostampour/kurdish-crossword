@@ -1,0 +1,11 @@
+{
+  "enabled": true,
+  "cadenceLevels": 6,
+  "minLevel": 5,
+  "cooldownSeconds": 90,
+  "adMobEvery": 3,
+  "closeButtonDelaySeconds": 2,
+  "whatsappNumber": "+9647500000000",
+  "contactEmail": "ads@peyvistan.app",
+  "activeCampaigns": []
+}
