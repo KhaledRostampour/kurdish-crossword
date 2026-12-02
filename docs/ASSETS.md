@@ -14,6 +14,7 @@
 | Wikipedia word-form counts (`sources/ckb_wikidump_counts.tsv`, `sources/kmr_wikidump_counts.tsv`; counts only, made by `count_corpus.py`) | ckb.wikipedia.org, ku.wikipedia.org dumps (dumps.wikimedia.org) | CC BY-SA 4.0 |
 | Wiktionary lemma headwords (`sources/wiktionary_*_lemmas.tsv`, made by `extract_wiktionary.py`) | ku.wiktionary.org, ckb.wiktionary.org dumps; en.wiktionary via kaikki.org | CC BY-SA 4.0 |
 | Not used | `sources/ckb_hunspell_freq.txt` is kept for reference but not read: it is built partly from the AsoSoft corpus (non-commercial licence) | - |
+| Kurmanji proverbs (`tools/proverbs/sources/kmr_wiktionary_proverbs.tsv`: proverb, meaning, page URL; made by `tools/proverbs/extract_kmr_proverbs.py`) | ku.wiktionary.org (Gotinên pêşiyan pages), Wiktionary contributors | CC BY-SA 4.0: credit Wiktionary and link the page (URL kept per row); derived content stays CC BY-SA |
 | Core word lists, phase texts | Hand-curated for this project | Project-owned, needs native-speaker review |
 
 Regenerate everything:
