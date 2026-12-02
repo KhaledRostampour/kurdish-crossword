@@ -25,10 +25,26 @@ void main() {
   for (final d in Dialect.values) {
     group('${d.name} levels', () {
       final levels = load(d);
-      test('360 levels numbered in order', () {
-        expect(levels.length, 360);
+      test('576 levels numbered in order', () {
+        expect(levels.length, 576);
         for (var i = 0; i < levels.length; i++) {
           expect(levels[i].number, i + 1);
+        }
+      });
+      test('difficulty rises: bigger wheels and more words later on', () {
+        double avg(Iterable<num> xs) => xs.fold<num>(0, (a, b) => a + b) / xs.length;
+        final early = levels.take(100), late = levels.skip(levels.length - 100);
+        expect(avg(late.map((l) => l.letters.length)), greaterThan(avg(early.map((l) => l.letters.length)) + 1.5));
+        expect(avg(late.map((l) => l.words.length)), greaterThan(avg(early.map((l) => l.words.length)) + 2));
+      });
+      test('no grid word repeats within 100 levels', () {
+        final last = <String, int>{};
+        for (final l in levels) {
+          for (final w in l.words) {
+            final prev = last[w.word];
+            expect(prev == null || l.number - prev >= 100, isTrue, reason: '${w.word} at ${l.number} and $prev');
+            last[w.word] = l.number;
+          }
         }
       });
       test('every grid is consistent, in bounds and spellable from the wheel', () {

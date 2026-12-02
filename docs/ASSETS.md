@@ -8,14 +8,21 @@
 | Music loops (`assets/audio/bgm/*.mp3`) | Synthesized by `tools/audio/synth.py` (maqam Kurd and Hijaz, tembûr-style plucks over a drone) | Project-owned |
 | Vazirmatn font | github.com/rastikerdar/vazirmatn | SIL OFL 1.1 (`assets/fonts/OFL.txt`) |
 | Nunito font | github.com/googlefonts/nunito | SIL OFL 1.1 |
-| Bonus-word lexicons (`tools/crossword_generator/lexicon/`) | KurdishHunspell, Sina Ahmadi | CC BY-SA 4.0, credit in the app's Credits screen |
+| Word dictionaries (`tools/crossword_generator/sources/*.dic/.aff`, corpus frequency lists) | KurdishHunspell, Sina Ahmadi (github.com/sinaahmadi/KurdishHunspell) | CC BY-SA 4.0, credit in the app's Credits screen |
+| KLPT lexicons (`sources/lexicon_*.json`) | Kurdish Language Processing Toolkit, Sina Ahmadi | CC BY-SA 4.0 |
+| Sorani Wikipedia word counts (`sources/ckb_wikipedia_freqs.txt`) | github.com/0xdolan/kww | MIT (`sources/kww_LICENSE`) |
 | Core word lists, phase texts | Hand-curated for this project | Project-owned, needs native-speaker review |
 
 Regenerate everything:
 
 ```
-python3 tools/crossword_generator/generate.py   # levels (~30 s)
+python3 tools/crossword_generator/build_dictionary.py  # scored dictionaries (~5 s)
+python3 tools/crossword_generator/generate.py   # 576 levels per dialect (~30 s)
 python3 tools/art/paint.py                      # backgrounds (~60 s)
 python3 tools/art/icon.py                       # icons
 python3 tools/audio/synth.py                    # sfx + music (needs ffmpeg)
 ```
+
+## Removing a word
+
+Add it (one per line) to `tools/crossword_generator/wordlists/<dialect>_block.txt`, then rerun `generate.py`.

@@ -406,7 +406,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   void _useHint() {
     if (_s.complete || _outcome != null) return;
     final u = ref.read(userProvider);
-    if (!_pay(tokens: u.hints, cost: Economy.hintCost, useToken: () => ref.read(userProvider.notifier).update((u) => u.hints -= 1))) return;
+    if (!_pay(tokens: u.hints, cost: Economy.hintCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.hints -= 1))) return;
     final (cell, results) = _s.revealRandom();
     if (cell == null) return;
     audio.play(Sfx.hint);
@@ -421,7 +421,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       return;
     }
     final u = ref.read(userProvider);
-    if (u.hammers <= 0 && u.stars < Economy.hammerCost) {
+    if (u.hammers <= 0 && u.stars < Economy.hammerCost(_level.number)) {
       showToast(context, s.notEnoughStars, color: const Color(0xE6B02A22));
       showStore(context);
       return;
@@ -432,7 +432,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   void _onTapCell(Cell c) {
     if (!_targetMode || _s.filled.contains(c)) return;
     final u = ref.read(userProvider);
-    if (!_pay(tokens: u.hammers, cost: Economy.hammerCost, useToken: () => ref.read(userProvider.notifier).update((u) => u.hammers -= 1))) {
+    if (!_pay(tokens: u.hammers, cost: Economy.hammerCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.hammers -= 1))) {
       setState(() => _targetMode = false);
       return;
     }
@@ -451,7 +451,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       return;
     }
     final u = ref.read(userProvider);
-    if (!_pay(tokens: u.rockets, cost: Economy.rocketCost, useToken: () => ref.read(userProvider.notifier).update((u) => u.rockets -= 1))) return;
+    if (!_pay(tokens: u.rockets, cost: Economy.rocketCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.rockets -= 1))) return;
     final (cells, results) = _s.revealMany(3);
     audio.play(Sfx.whoosh);
     _sparkle(cells.toSet());
@@ -692,7 +692,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
             glow: _targetMode,
             badge: u.hammers > 0 ? KurdishText.number(u.hammers, d) : null,
             badgeColor: AppColors.emerald,
-            bottomTag: u.hammers > 0 ? null : PriceTag(text: KurdishText.number(Economy.hammerCost, d)),
+            bottomTag: u.hammers > 0 ? null : PriceTag(text: KurdishText.number(Economy.hammerCost(_level.number), d)),
             onTap: _useHammer,
           ),
         ),
@@ -732,7 +732,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
             size: btn,
             badge: u.hints > 0 ? KurdishText.number(u.hints, d) : null,
             badgeColor: AppColors.emerald,
-            bottomTag: u.hints > 0 ? null : PriceTag(text: KurdishText.number(Economy.hintCost, d)),
+            bottomTag: u.hints > 0 ? null : PriceTag(text: KurdishText.number(Economy.hintCost(_level.number), d)),
             onTap: _useHint,
           ),
         ),
@@ -747,7 +747,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
               size: btn,
               badge: u.rockets > 0 ? KurdishText.number(u.rockets, d) : null,
               badgeColor: AppColors.emerald,
-              bottomTag: u.rockets > 0 || !rocketUnlocked ? null : PriceTag(text: KurdishText.number(Economy.rocketCost, d)),
+              bottomTag: u.rockets > 0 || !rocketUnlocked ? null : PriceTag(text: KurdishText.number(Economy.rocketCost(_level.number), d)),
               onTap: _useRocket,
             ),
           ),

@@ -23,7 +23,8 @@ class GameSession extends ChangeNotifier {
     : _rnd = Random(seed ?? DateTime.now().millisecondsSinceEpoch) {
     if (saved != null && saved.n == level.number) {
       found.addAll(saved.solved.where((w) => level.wordFor(w) != null));
-      revealed.addAll(saved.revealed.map(Cell.parse));
+      // level packs can change between versions: keep only cells that still exist
+      revealed.addAll(saved.revealed.map(Cell.parse).where(level.solution.containsKey));
       bonusFound.addAll(saved.bonus);
       bird = saved.birdCell == null ? null : Cell.parse(saved.birdCell!);
     } else if (allowBird && level.number >= 6 && _rnd.nextDouble() < 0.55) {

@@ -9,9 +9,12 @@ import 'game_session.dart';
 /// Economy constants (spec Part 1 §3.3).
 class Economy {
   static const startStars = 100;
-  static const hintCost = 25;
-  static const hammerCost = 40;
-  static const rocketCost = 90;
+  // Boosters get pricier as puzzles get harder (every 120 levels), so later
+  // levels ask for more stars and more care with helps.
+  static int _step(int level) => ((level - 1) ~/ 120).clamp(0, 4);
+  static int hintCost(int level) => 25 + 5 * _step(level);
+  static int hammerCost(int level) => 40 + 8 * _step(level);
+  static int rocketCost(int level) => 90 + 15 * _step(level);
   static const rocketUnlockLevel = 10;
   static const bonusJarTarget = 10;
   static const bonusJarReward = 20;
