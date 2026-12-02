@@ -26,7 +26,7 @@ void main() {
     group('${d.name} levels', () {
       final levels = load(d);
       test('thousands of levels numbered in order', () {
-        expect(levels.length, d == Dialect.sorani ? 2400 : 3500);
+        expect(levels.length, d == Dialect.sorani ? 3000 : 4500);
         for (var i = 0; i < levels.length; i++) {
           expect(levels[i].number, i + 1);
         }

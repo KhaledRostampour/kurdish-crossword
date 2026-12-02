@@ -33,9 +33,10 @@ BLOCK_FILES = {"sorani": "wordlists/sorani_block.txt", "kurmanji": "wordlists/ku
 
 # ---------------------------------------------------------------- difficulty
 # Levels per dialect: sized so most of the dictionary appears in some grid.
-LEVEL_COUNTS = {"sorani": 2400, "kurmanji": 3500}
+# Long words mostly enter a grid as their own wheel, so coverage needs many big-wheel levels.
+LEVEL_COUNTS = {"sorani": 3000, "kurmanji": 4500}
 FIRST_PHASE_LEN = 9  # early phases are short (quick sense of progress); later ones grow
-REPEAT_GAP = 120  # a grid word is not reused within this many levels (tests require >= 100)
+REPEAT_GAP = 100  # a grid word is never reused within this many levels (hard rule; tested)
 def max_uses(w: str) -> int:
     """A grid word appears in at most this many levels (unless nothing else fits): short words
     are needed often to link grids, longer ones should mostly appear once or twice."""
@@ -78,7 +79,7 @@ def spec_for(level: int, total: int, rng: random.Random) -> dict:
     elif level <= 40:
         wheel, words, maxdim = (4 if rng.random() < 0.25 else 5), (4, 6), 7
     else:
-        wheel = min(8, pick(5.0 + 3.1 * p ** 0.75))  # 5 letters -> 8 letters
+        wheel = min(8, pick(5.0 + 3.1 * p ** 0.6))  # 5 letters -> 8 letters
         lo = round(5 + 5.5 * p ** 0.8)  # 5 words -> ~10-13 words
         words = (lo, min(13, lo + 3))
         maxdim = min(10, round(8 + 2.5 * p ** 0.5))
@@ -352,7 +353,7 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
         while best is None and relax < 8:
             # if the pool runs dry, loosen rarity cap, freshness and word count step by step
             cap = min(1.0, qmax + 0.07 * relax)
-            min_fresh = 0.55 if relax < 3 else max(0.0, 0.2 - 0.05 * (relax - 3))
+            min_fresh = 0.55  # hard rule: never reuse a grid word within REPEAT_GAP levels
             need = max(3, lo_words - relax // 2)
             for n in (sp["wheel"], sp["wheel"] - 1, sp["wheel"] + 1):
                 seeds = by_len.get(n, [])
