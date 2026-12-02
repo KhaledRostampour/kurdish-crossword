@@ -89,6 +89,7 @@ class UserData {
       ..adFree = j['adFree'] as bool? ?? false
       ..sfx = j['sfx'] as bool? ?? true
       ..music = j['music'] as bool? ?? true
+      ..musicTrack = j['musicTrack'] as String? ?? 'auto'
       ..haptics = j['haptics'] as bool? ?? true
       ..reminder = j['reminder'] as bool? ?? false
       ..nickname = j['nickname'] as String?
@@ -121,6 +122,8 @@ class UserData {
   bool adFree = false;
   bool sfx = true;
   bool music = true;
+  /// Background music: 'auto' (follows the place's category) or a track id from AudioService.tracks.
+  String musicTrack = 'auto';
   bool haptics = true;
   bool reminder = false;
   String? nickname;
@@ -155,6 +158,7 @@ class UserData {
     'adFree': adFree,
     'sfx': sfx,
     'music': music,
+    'musicTrack': musicTrack,
     'haptics': haptics,
     'reminder': reminder,
     'nickname': nickname,

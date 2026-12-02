@@ -8,6 +8,7 @@ import '../../core/audio/audio_service.dart';
 import '../../core/l10n/dialect.dart';
 import '../../core/l10n/kurdish_text.dart';
 import '../../core/l10n/strings.dart';
+import '../../core/share/screen_share.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
@@ -71,6 +72,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
 
   String _preview = '';
   PreviewMood _mood = PreviewMood.typing;
+  final _capture = GlobalKey<ShareCaptureState>();
   int _tick = 0;
   bool _targetMode = false;
   final Set<Cell> _hidden = {};
@@ -86,6 +88,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   bool _dailyDone = false;
   String? _coach;
   VoidCallback? _coachAction;
+
   /// What the current tip talks about, in stack coordinates (null: no spotlight).
   Rect? Function()? _coachTarget;
   List<int>? _demo;
@@ -121,7 +124,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeTutorial());
     final phase = widget.content.phaseForLevel(_level.number);
-    audio.switchTrack(phase.order);
+    audio.playForPhase(phase.category, phase.order);
   }
 
   @override
@@ -297,9 +300,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       final from = _toStack(_pillKey);
       final newCells = pw.cells.where((c) => !_hidden.contains(c)).toList();
       _hidden.addAll(newCells);
-      _launchFlights([
-        for (var i = 0; i < pw.cells.length; i++) _Flight(pw.glyphs[i], from, _cellRect(pw.cells[i]), i * 0.08, _accent),
-      ], () {
+      _launchFlights([for (var i = 0; i < pw.cells.length; i++) _Flight(pw.glyphs[i], from, _cellRect(pw.cells[i]), i * 0.08, _accent)], () {
         setState(() => _hidden.removeAll(newCells));
       });
     }
@@ -354,7 +355,10 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
 
   void _launchFlights(List<_Flight> flights, VoidCallback onDone) {
     _flightC?.dispose();
-    final c = AnimationController(vsync: this, duration: Duration(milliseconds: 420 + 45 * flights.length));
+    final c = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 420 + 45 * flights.length),
+    );
     _flightC = c;
     setState(() {
       _flights
@@ -451,7 +455,9 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       return;
     }
     final u = ref.read(userProvider);
-    if (!_pay(tokens: u.rockets, cost: Economy.rocketCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.rockets -= 1))) return;
+    if (!_pay(tokens: u.rockets, cost: Economy.rocketCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.rockets -= 1))) {
+      return;
+    }
     final (cells, results) = _s.revealMany(3);
     audio.play(Sfx.whoosh);
     _sparkle(cells.toSet());
@@ -508,7 +514,11 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     await runAdBreakIfDue(context, ref);
     if (!mounted) return;
     if (o.phaseDone) {
-      await nav.push(FadeScaleRoute(child: PhaseCompleteScreen(phase: o.phase, content: widget.content)));
+      await nav.push(
+        FadeScaleRoute(
+          child: PhaseCompleteScreen(phase: o.phase, content: widget.content),
+        ),
+      );
       if (!mounted) return;
     }
     if (o.allDone) {
@@ -534,77 +544,92 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     final str = ref.watch(stringsProvider);
     final phase = widget.content.phaseForLevel(_level.number);
     final accent = phase.accent;
-    final solvedCells = <Cell>{for (final w in _level.words) if (_s.found.contains(w.word)) ...w.cells};
+    final solvedCells = <Cell>{
+      for (final w in _level.words)
+        if (_s.found.contains(w.word)) ...w.cells,
+    };
     final jar = u.prog(d).bonusJar;
     final mq = MediaQuery.of(context);
 
     return Directionality(
       textDirection: d.textDirection,
       child: Scaffold(
-        body: Stack(key: _stackKey, children: [
-          Positioned.fill(child: PhaseBackdrop(asset: phase.imageAsset, dim: 0.5, blur: 7, accent: accent)),
-          SafeArea(
-            child: Column(children: [
-              _topBar(u.stars, u.gems, str),
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  widget.daily ? str.dailyPuzzle : '${phase.title}  •  ${str.levelShort(_level.number)}',
-                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: Colors.white70),
-                ),
+        body: ShareCapture(
+          key: _capture,
+          brand: str.shareBrand,
+          child: Stack(
+            key: _stackKey,
+            children: [
+              Positioned.fill(
+                child: PhaseBackdrop(asset: phase.imageAsset, dim: 0.5, blur: 7, accent: accent),
               ),
-              Expanded(
-                flex: 52,
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
-                  child: KeyedSubtree(
-                    key: _gridKey,
-                    child: CrosswordGrid(
-                      level: _level,
-                      dialect: d,
-                      filled: _s.filled,
-                      solvedCells: solvedCells,
-                      hidden: _hidden,
-                      accent: accent,
-                      bird: _s.bird,
-                      starCells: _level.starCells.toSet().difference(_s.claimedStars),
-                      targetMode: _targetMode,
-                      onTapCell: _onTapCell,
-                      flash: _flash,
-                      pulse: _pulse,
+              SafeArea(
+                child: Column(
+                  children: [
+                    _topBar(u.stars, u.gems, str),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        widget.daily ? str.dailyPuzzle : '${phase.title}  •  ${str.levelShort(_level.number)}',
+                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: Colors.white70),
+                      ),
                     ),
-                  ),
+                    Expanded(
+                      flex: 52,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+                        child: KeyedSubtree(
+                          key: _gridKey,
+                          child: CrosswordGrid(
+                            level: _level,
+                            dialect: d,
+                            filled: _s.filled,
+                            solvedCells: solvedCells,
+                            hidden: _hidden,
+                            accent: accent,
+                            bird: _s.bird,
+                            starCells: _level.starCells.toSet().difference(_s.claimedStars),
+                            targetMode: _targetMode,
+                            onTapCell: _onTapCell,
+                            flash: _flash,
+                            pulse: _pulse,
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      height: 48,
+                      child: Center(
+                        child: KeyedSubtree(
+                          key: _pillKey,
+                          child: WordPreview(text: _preview, mood: _mood, dialect: d, accent: accent, tick: _tick),
+                        ),
+                      ),
+                    ),
+                    Expanded(flex: 48, child: _wheelArea(u, str, accent, jar, mq.size)),
+                  ],
                 ),
               ),
-              SizedBox(
-                height: 48,
-                child: Center(
-                  child: KeyedSubtree(
-                    key: _pillKey,
-                    child: WordPreview(text: _preview, mood: _mood, dialect: d, accent: accent, tick: _tick),
-                  ),
-                ),
-              ),
-              Expanded(flex: 48, child: _wheelArea(u, str, accent, jar, mq.size)),
-            ]),
-          ),
-          if (_targetMode) _targetBanner(str),
-          if (_coach != null) ..._coachLayer(mq.size, str),
+              if (_targetMode) _targetBanner(str),
+              if (_coach != null) ..._coachLayer(mq.size, str),
 
-          // flying letters
-          for (final f in _flights) _flightWidget(f),
-          for (final f in _stars) _starWidget(f),
-          if (_outcome != null)
-            Positioned.fill(
-              child: LevelCompleteView(
-                outcome: _outcome!,
-                content: widget.content,
-                onNext: _next,
-                onHome: () => Navigator.of(context).pop(),
-              ),
-            ),
-          if (_dailyDone) Positioned.fill(child: DailyCompleteView(onHome: () => Navigator.of(context).pop())),
-        ]),
+              // flying letters
+              for (final f in _flights) _flightWidget(f),
+              for (final f in _stars) _starWidget(f),
+              if (_outcome != null)
+                Positioned.fill(
+                  child: LevelCompleteView(
+                    outcome: _outcome!,
+                    content: widget.content,
+                    onNext: _next,
+                    onHome: () => Navigator.of(context).pop(),
+                    onShare: widget.daily ? null : () => _shareScreen(str.shareLevelDone(_outcome!.level)),
+                  ),
+                ),
+              if (_dailyDone) Positioned.fill(child: DailyCompleteView(onHome: () => Navigator.of(context).pop())),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -615,7 +640,14 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     final card = CoachCard(text: _coach!, onGotIt: _coachAction, gotItLabel: str.gotIt);
     final target = _coachTarget?.call();
     if (target == null) {
-      return [Positioned(left: 16, right: 16, top: screen.height * 0.36, child: Center(child: card))];
+      return [
+        Positioned(
+          left: 16,
+          right: 16,
+          top: screen.height * 0.36,
+          child: Center(child: card),
+        ),
+      ];
     }
     final below = target.center.dy < screen.height * 0.45; // target near the top: card goes under it
     const arrowGap = 64.0;
@@ -638,123 +670,135 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     ];
   }
 
+  /// Shares a picture of the whole screen with a Kurdish caption (also copied).
+  Future<void> _shareScreen(String caption) async {
+    audio.play(Sfx.tap);
+    final ok = await _capture.currentState?.share(caption) ?? false;
+    if (ok && mounted) showToast(context, ref.read(stringsProvider).captionCopied);
+  }
+
   Widget _topBar(int stars, int gems, S str) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-      child: Row(children: [
-        RoundButton(icon: Icons.home_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
-        CurrencyPill(value: stars, gem: false, pillKey: _starPillKey, onTap: () => showStore(context)),
-        const SizedBox(width: 6),
-        CurrencyPill(value: gems, gem: true, onTap: () => showStore(context)),
-        const Spacer(),
-        RoundButton(
-          icon: Icons.museum_rounded,
-          size: 40,
-          onTap: () => showCulturalInfo(context, widget.content.phaseForLevel(_level.number)),
-        ),
-        RoundButton(icon: Icons.settings_rounded, size: 40, onTap: () => showSettingsSheet(context)),
-      ]),
+      child: Row(
+        children: [
+          RoundButton(icon: Icons.home_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
+          CurrencyPill(value: stars, gem: false, pillKey: _starPillKey, onTap: () => showStore(context)),
+          const SizedBox(width: 6),
+          CurrencyPill(value: gems, gem: true, onTap: () => showStore(context)),
+          const Spacer(),
+          if (!widget.daily)
+            RoundButton(icon: Icons.ios_share_rounded, size: 40, onTap: _outcome != null ? null : () => _shareScreen(str.shareStuckLevel(_level.number))),
+          RoundButton(icon: Icons.museum_rounded, size: 40, onTap: () => showCulturalInfo(context, widget.content.phaseForLevel(_level.number))),
+          RoundButton(icon: Icons.settings_rounded, size: 40, onTap: () => showSettingsSheet(context)),
+        ],
+      ),
     );
   }
 
   Widget _wheelArea(dynamic u, S str, Color accent, int jar, Size screen) {
-    return LayoutBuilder(builder: (context, box) {
-      // Booster buttons sit in the side gutters, never on the wheel itself, so a
-      // swipe across the letters can't brush them.
-      const btn = 50.0;
-      const gutter = btn + 12 + 10; // button box width + edge margin + gap to wheel
-      final wheel = math.min(math.min(box.maxWidth - 2 * gutter, box.maxHeight * 0.94), 330.0);
-      final rocketUnlocked = widget.daily || _level.number >= Economy.rocketUnlockLevel;
-      return SizedBox(
-        width: box.maxWidth,
-        height: box.maxHeight,
-        child: Stack(alignment: Alignment.center, children: [
-        LetterWheel(
-          key: _wheelKey,
-          letters: _level.letters,
-          dialect: d,
-          size: wheel,
-          accent: accent,
-          enabled: !_targetMode && _outcome == null,
-          onChanged: _onChanged,
-          onSubmit: _onSubmit,
-          onShuffle: _shuffle,
-          demo: _demo,
-        ),
-        // start side (left in LTR, right in RTL): hammer + bonus jar
-        PositionedDirectional(
-          start: 4,
-          top: box.maxHeight * 0.04,
-          child: RoundButton(
-            key: _hammerKey,
-            icon: Icons.hardware_rounded,
-            size: btn,
-            glow: _targetMode,
-            badge: u.hammers > 0 ? KurdishText.number(u.hammers, d) : null,
-            badgeColor: AppColors.emerald,
-            bottomTag: u.hammers > 0 ? null : PriceTag(text: KurdishText.number(Economy.hammerCost(_level.number), d)),
-            onTap: _useHammer,
-          ),
-        ),
-        PositionedDirectional(
-          start: 4,
-          bottom: box.maxHeight * 0.04,
-          child: AnimatedBuilder(
-            animation: _jarBounce,
-            builder: (_, child) {
-              final t = _jarBounce.value;
-              final sq = math.sin(t * math.pi * 2) * (1 - t) * 0.18;
-              return Transform.scale(scaleX: 1 + sq, scaleY: 1 - sq, child: child);
-            },
-            child: KeyedSubtree(
-              key: _jarKey,
-              child: RoundButton(
-                icon: Icons.savings_rounded,
-                iconColor: const Color(0xFFD9B8FF),
-                size: btn,
-                glow: jar >= Economy.bonusJarTarget,
-                badge: _s.bonusFound.isEmpty ? null : KurdishText.number(_s.bonusFound.length, d),
-                badgeColor: AppColors.purple,
-                bottomTag: _JarProgress(value: jar, max: Economy.bonusJarTarget),
-                onTap: () => showBonusWords(context, _s),
+    return LayoutBuilder(
+      builder: (context, box) {
+        // Booster buttons sit in the side gutters, never on the wheel itself, so a
+        // swipe across the letters can't brush them.
+        const btn = 50.0;
+        const gutter = btn + 12 + 10; // button box width + edge margin + gap to wheel
+        final wheel = math.min(math.min(box.maxWidth - 2 * gutter, box.maxHeight * 0.94), 330.0);
+        final rocketUnlocked = widget.daily || _level.number >= Economy.rocketUnlockLevel;
+        return SizedBox(
+          width: box.maxWidth,
+          height: box.maxHeight,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              LetterWheel(
+                key: _wheelKey,
+                letters: _level.letters,
+                dialect: d,
+                size: wheel,
+                accent: accent,
+                enabled: !_targetMode && _outcome == null,
+                onChanged: _onChanged,
+                onSubmit: _onSubmit,
+                onShuffle: _shuffle,
+                demo: _demo,
               ),
-            ),
+              // start side (left in LTR, right in RTL): hammer + bonus jar
+              PositionedDirectional(
+                start: 4,
+                top: box.maxHeight * 0.04,
+                child: RoundButton(
+                  key: _hammerKey,
+                  icon: Icons.hardware_rounded,
+                  size: btn,
+                  glow: _targetMode,
+                  badge: u.hammers > 0 ? KurdishText.number(u.hammers, d) : null,
+                  badgeColor: AppColors.emerald,
+                  bottomTag: u.hammers > 0 ? null : PriceTag(text: KurdishText.number(Economy.hammerCost(_level.number), d)),
+                  onTap: _useHammer,
+                ),
+              ),
+              PositionedDirectional(
+                start: 4,
+                bottom: box.maxHeight * 0.04,
+                child: AnimatedBuilder(
+                  animation: _jarBounce,
+                  builder: (_, child) {
+                    final t = _jarBounce.value;
+                    final sq = math.sin(t * math.pi * 2) * (1 - t) * 0.18;
+                    return Transform.scale(scaleX: 1 + sq, scaleY: 1 - sq, child: child);
+                  },
+                  child: KeyedSubtree(
+                    key: _jarKey,
+                    child: RoundButton(
+                      icon: Icons.savings_rounded,
+                      iconColor: const Color(0xFFD9B8FF),
+                      size: btn,
+                      glow: jar >= Economy.bonusJarTarget,
+                      badge: _s.bonusFound.isEmpty ? null : KurdishText.number(_s.bonusFound.length, d),
+                      badgeColor: AppColors.purple,
+                      bottomTag: _JarProgress(value: jar, max: Economy.bonusJarTarget),
+                      onTap: () => showBonusWords(context, _s),
+                    ),
+                  ),
+                ),
+              ),
+              // end side: hint + rocket
+              PositionedDirectional(
+                end: 4,
+                top: box.maxHeight * 0.04,
+                child: RoundButton(
+                  key: _hintKey,
+                  icon: Icons.lightbulb_rounded,
+                  iconColor: const Color(0xFFFFE07A),
+                  size: btn,
+                  badge: u.hints > 0 ? KurdishText.number(u.hints, d) : null,
+                  badgeColor: AppColors.emerald,
+                  bottomTag: u.hints > 0 ? null : PriceTag(text: KurdishText.number(Economy.hintCost(_level.number), d)),
+                  onTap: _useHint,
+                ),
+              ),
+              PositionedDirectional(
+                end: 4,
+                bottom: box.maxHeight * 0.04,
+                child: Opacity(
+                  opacity: rocketUnlocked ? 1 : 0.45,
+                  child: RoundButton(
+                    icon: rocketUnlocked ? Icons.rocket_launch_rounded : Icons.lock_rounded,
+                    iconColor: const Color(0xFFFF8A7A),
+                    size: btn,
+                    badge: u.rockets > 0 ? KurdishText.number(u.rockets, d) : null,
+                    badgeColor: AppColors.emerald,
+                    bottomTag: u.rockets > 0 || !rocketUnlocked ? null : PriceTag(text: KurdishText.number(Economy.rocketCost(_level.number), d)),
+                    onTap: _useRocket,
+                  ),
+                ),
+              ),
+            ],
           ),
-        ),
-        // end side: hint + rocket
-        PositionedDirectional(
-          end: 4,
-          top: box.maxHeight * 0.04,
-          child: RoundButton(
-            key: _hintKey,
-            icon: Icons.lightbulb_rounded,
-            iconColor: const Color(0xFFFFE07A),
-            size: btn,
-            badge: u.hints > 0 ? KurdishText.number(u.hints, d) : null,
-            badgeColor: AppColors.emerald,
-            bottomTag: u.hints > 0 ? null : PriceTag(text: KurdishText.number(Economy.hintCost(_level.number), d)),
-            onTap: _useHint,
-          ),
-        ),
-        PositionedDirectional(
-          end: 4,
-          bottom: box.maxHeight * 0.04,
-          child: Opacity(
-            opacity: rocketUnlocked ? 1 : 0.45,
-            child: RoundButton(
-              icon: rocketUnlocked ? Icons.rocket_launch_rounded : Icons.lock_rounded,
-              iconColor: const Color(0xFFFF8A7A),
-              size: btn,
-              badge: u.rockets > 0 ? KurdishText.number(u.rockets, d) : null,
-              badgeColor: AppColors.emerald,
-              bottomTag: u.rockets > 0 || !rocketUnlocked ? null : PriceTag(text: KurdishText.number(Economy.rocketCost(_level.number), d)),
-              onTap: _useRocket,
-            ),
-          ),
-        ),
-      ]),
-      );
-    });
+        );
+      },
+    );
   }
 
   Widget _targetBanner(S str) {
@@ -768,15 +812,22 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
           color: Color(0xF2101828),
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
-        child: Row(children: [
-          const Icon(Icons.gavel_rounded, color: AppColors.gold),
-          const SizedBox(width: 10),
-          Expanded(child: Text(str.targetBanner, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
-          TextButton(
-            onPressed: () => setState(() => _targetMode = false),
-            child: Text(str.cancel, style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w900)),
-          ),
-        ]),
+        child: Row(
+          children: [
+            const Icon(Icons.gavel_rounded, color: AppColors.gold),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(str.targetBanner, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+            ),
+            TextButton(
+              onPressed: () => setState(() => _targetMode = false),
+              child: Text(
+                str.cancel,
+                style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w900),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -809,7 +860,11 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
               boxShadow: [BoxShadow(color: f.color.withValues(alpha: 0.6), blurRadius: 10)],
             ),
             alignment: Alignment.center,
-            child: Text(f.glyph, textDirection: d.textDirection, style: AppTheme.tile(d, size * 0.55, color: Colors.white)),
+            child: Text(
+              f.glyph,
+              textDirection: d.textDirection,
+              style: AppTheme.tile(d, size * 0.55, color: Colors.white),
+            ),
           ),
         ),
       ),
@@ -845,11 +900,7 @@ class _SpotlightPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final hole = RRect.fromRectAndRadius(target.inflate(8), Radius.circular(math.min(target.width, target.height) / 2 + 8));
-    final dim = Path.combine(
-      PathOperation.difference,
-      Path()..addRect(Offset.zero & size),
-      Path()..addRRect(hole),
-    );
+    final dim = Path.combine(PathOperation.difference, Path()..addRect(Offset.zero & size), Path()..addRRect(hole));
     canvas.drawPath(dim, Paint()..color = const Color(0x99000000));
 
     // pulsing gold ring
@@ -903,10 +954,7 @@ class _JarProgress extends StatelessWidget {
         child: FractionallySizedBox(
           widthFactor: f,
           child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: f >= 1 ? AppColors.gold : AppColors.purple,
-              borderRadius: BorderRadius.circular(5),
-            ),
+            decoration: BoxDecoration(color: f >= 1 ? AppColors.gold : AppColors.purple, borderRadius: BorderRadius.circular(5)),
           ),
         ),
       ),

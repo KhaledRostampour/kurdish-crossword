@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/audio/audio_service.dart';
 import '../../core/l10n/dialect.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/ui_kit.dart';
@@ -10,6 +11,70 @@ import '../sponsor/sponsor_screen.dart';
 import '../store/purchase_service.dart';
 
 Future<void> showSettingsSheet(BuildContext context) => showGamePopup(context, (_) => const _Settings());
+
+/// Pick 'auto' (music follows the place) or one fixed track; the choice plays at once.
+Future<void> showMusicPicker(BuildContext context) => showGamePopup(context, (_) => const _MusicPicker());
+
+class _MusicPicker extends ConsumerWidget {
+  const _MusicPicker();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(stringsProvider);
+    final d = ref.watch(dialectProvider);
+    final current = ref.watch(userProvider.select((u) => u.musicTrack));
+    final audio = ref.read(audioProvider);
+    const icons = {
+      'auto': Icons.auto_awesome_rounded,
+      'ambient_1': Icons.fort_rounded,
+      'ambient_2': Icons.route_rounded,
+      'mountain': Icons.landscape_rounded,
+      'meadow': Icons.grass_rounded,
+      'govend': Icons.celebration_rounded,
+      'festival': Icons.festival_rounded,
+      'poet': Icons.history_edu_rounded,
+    };
+    return Directionality(
+      textDirection: d.textDirection,
+      child: GamePopup(
+        title: s.musicPick,
+        onClose: () => Navigator.of(context).pop(),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final id in ['auto', ...AudioService.tracks])
+              Pressable(
+                onTap: () {
+                  ref.read(userProvider.notifier).update((u) => u.musicTrack = id);
+                  audio.setMusicChoice(id);
+                },
+                child: Container(
+                  margin: const EdgeInsets.symmetric(vertical: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                  decoration: BoxDecoration(
+                    color: id == current ? AppColors.emerald.withValues(alpha: 0.16) : Colors.transparent,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: id == current ? AppColors.emerald : AppColors.creamDeep, width: 1.5),
+                  ),
+                  child: Row(children: [
+                    Icon(icons[id], color: id == current ? AppColors.emeraldDeep : AppColors.brownSoft),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        id == 'auto' ? s.musicAuto : s.trackName(id),
+                        style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w800, fontSize: 16),
+                      ),
+                    ),
+                    if (id == current) const Icon(Icons.check_circle_rounded, color: AppColors.emerald),
+                  ]),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 class _Settings extends ConsumerWidget {
   const _Settings();
@@ -77,6 +142,26 @@ class _Settings extends ConsumerWidget {
                   audio.setMusic(v);
                   n.update((u) => u.music = v);
                 }),
+                if (u.music)
+                  Pressable(
+                    onTap: () => showMusicPicker(context),
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 4),
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(color: AppColors.creamDeep.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(12)),
+                      child: Row(children: [
+                        const Icon(Icons.queue_music_rounded, color: AppColors.brownSoft, size: 20),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            s.trackName(u.musicTrack),
+                            style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w700, fontSize: 15),
+                          ),
+                        ),
+                        Icon(d.isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded, color: AppColors.brownSoft),
+                      ]),
+                    ),
+                  ),
                 toggle(Icons.vibration_rounded, s.haptics, u.haptics, (v) {
                   audio.hapticsEnabled = v;
                   n.update((u) => u.haptics = v);

@@ -51,7 +51,7 @@ class S {
   String get postcardAlbum => _s ? 'ئەلبوومی کارتپۆستاڵ' : 'Albûma kartpostalan';
   String postcardCount(int a, int b) => _s ? '${n(a)} لە ${n(b)}' : '${n(a)} ji ${n(b)}';
   String get chestProgress => _s ? 'سندووقی دیاری' : 'Sindoqa diyariyê';
-  String get dailyPuzzle => _s ? 'مەتەڵی ڕۆژانە' : 'Xaçepirsa rojane';
+  String get dailyPuzzle => _s ? 'پەندی ڕۆژ' : 'Gotina rojê';
   String get noAds => _s ? 'بێ ڕیکلام' : 'Bê reklam';
   String get info => _s ? 'زانیاری' : 'Agahî';
   String get profile => _s ? 'پرۆفایل' : 'Profîl';
@@ -208,9 +208,33 @@ class S {
   String get save => _s ? 'پاشەکەوت' : 'Tomar bike';
 
   // ---------------------------------------------------------------- daily puzzle
-  String get dailyLocked => _s ? 'بگە ئاستی ٥ بۆ کردنەوەی مەتەڵی ڕۆژانە' : 'Bigihîje asta 5an da ku xaçepirsa rojane vebe';
-  String get dailySolved => _s ? 'مەتەڵی ئەمڕۆ چارەسەر کرا!' : 'Xaçepirsa îro hat çareserkirin!';
-  String get dailyCome => _s ? 'سبەی وەرەوە بۆ مەتەڵێکی نوێ.' : 'Sibê were ji bo xaçepirseke nû.';
+  String get dailyLocked => _s ? 'بگە ئاستی ٥ بۆ کردنەوەی پەندی ڕۆژ' : 'Bigihîje asta 5an da ku gotina rojê vebe';
+  String get dailySolved => _s ? 'پەندی ئەمڕۆت دۆزییەوە!' : 'Te gotina îro dît!';
+  String get dailyCome => _s ? 'سبەی وەرەوە بۆ پەندێکی نوێ.' : 'Sibê were ji bo gotineke nû.';
+
+  // ---------------------------------------------------------------- proverbs & sharing
+  String get proverbTitle => _s ? 'پەندی پێشینان' : 'Gotinên pêşiyan';
+  String get proverbClue => _s ? 'ڕێنمایی' : 'Nîşan';
+  String get proverbHowTo => _s
+      ? 'پیتەکان بەیەکەوە ببەستە بۆ دۆزینەوەی وشەکانی پەندەکە. دەست لە هەر وشەیەک بدە بۆ هەڵبژاردنی.'
+      : 'Tîpan bi hev ve girê bide da ku peyvên gotinê bibînî. Ji bo hilbijartinê li peyvekê bixe.';
+  String get proverbSolved => _s ? 'ئافەرین! پەندەکەت دۆزییەوە' : 'Aferîn! Te gotin dît';
+  String get seeProverb => _s ? 'پەندی ئەمڕۆ ببینە' : 'Gotina îro bibîne';
+  String get askFriends => _s ? 'پرسیار لە هاوڕێکانت بکە' : 'Ji hevalan bipirse';
+  String get captionCopied => _s ? 'نووسینەکە کۆپی کرا، دەتوانیت لە پۆستەکەتدا دایبنێیت' : 'Nivîs hat kopîkirin, tu dikarî di posta xwe de bi kar bînî';
+  String get shareBrand => _s ? 'پەیڤستان • یاری وشەی کوردی' : 'Peyvistan • Lîstika peyvên kurdî';
+  String shareStuckLevel(int level) => _s
+      ? 'لە ئاستی ${n(level)}ی یاریی پەیڤستان گیرم خواردووە! 🤔 دەتوانیت یارمەتیم بدەیت؟ کام وشەیە؟\n#پەیڤستان #کوردی #وشەی_کوردی'
+      : 'Ez di asta ${n(level)}an a lîstika Peyvistanê de asê mam! 🤔 Tu dikarî alîkariya min bikî? Kîjan peyv e?\n#Peyvistan #Kurdî #PeyvênKurdî';
+  String shareLevelDone(int level) => _s
+      ? 'ئاستی ${n(level)}ی پەیڤستانم تەواو کرد! 🎉 تۆش دەتوانیت؟\n#پەیڤستان #کوردی'
+      : 'Min asta ${n(level)}an a Peyvistanê qedand! 🎉 Tu jî dikarî?\n#Peyvistan #Kurdî';
+  String get shareStuckProverb => _s
+      ? 'ئەم پەندە کوردییە چییە؟ 🤔 یارمەتیم بدە بیدۆزمەوە!\n#پەندی_پێشینان #پەیڤستان #کوردی'
+      : 'Ev gotina pêşiyan çi ye? 🤔 Alîkariya min bike ku bibînim!\n#GotinênPêşiyan #Peyvistan #Kurdî';
+  String shareSolvedProverb(String text) => _s
+      ? 'پەندی ئەمڕۆم دۆزییەوە: «$text» 🎉 تۆش تاقی بکەرەوە!\n#پەندی_پێشینان #پەیڤستان'
+      : 'Min gotina îro dît: «$text» 🎉 Tu jî biceribîne!\n#GotinênPêşiyan #Peyvistan';
   String get play => _s ? 'یاری بکە' : 'Bilîze';
   String daysStreak(int d) => _s ? '${n(d)} ڕۆژ' : '${n(d)} roj';
   String get monthlyTrophies => _s ? 'خەڵاتەکانی مانگ' : 'Xelatên mehê';
@@ -249,4 +273,28 @@ class S {
       : 'Silav, ez dixwazim derbarê danîna reklamê di lîstika Peyvistanê de agahî bistînim.';
   String get adBreak => _s ? 'ڕیکلام' : 'Reklam';
   String get adPlaceholder => _s ? 'ڕیکلامێکی تاقیکاری…' : 'Reklameke ceribandinê…';
+
+  // ---- music
+  String get musicPick => _s ? 'هەڵبژاردنی مۆسیقا' : 'Muzîkê hilbijêre';
+  String get musicAuto => _s ? 'خۆکار (بەپێی شوێن)' : 'Xweber (li gorî cih)';
+  String trackName(String id) {
+    switch (id) {
+      case 'ambient_1':
+        return _s ? 'قەڵا' : 'Keleh';
+      case 'ambient_2':
+        return _s ? 'کاروان' : 'Karwan';
+      case 'mountain':
+        return _s ? 'چیا' : 'Çiya';
+      case 'meadow':
+        return _s ? 'مێرگ' : 'Mêrg';
+      case 'govend':
+        return _s ? 'گۆڤەند' : 'Govend';
+      case 'festival':
+        return _s ? 'جەژن' : 'Cejn';
+      case 'poet':
+        return _s ? 'شیعر' : 'Helbest';
+      default:
+        return musicAuto;
+    }
+  }
 }

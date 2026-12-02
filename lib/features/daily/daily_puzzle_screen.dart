@@ -7,8 +7,9 @@ import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../data/content_repository.dart';
 import '../../state/providers.dart';
-import '../gameplay/gameplay_screen.dart';
 import '../gameplay/level_flow.dart';
+import '../proverbs/proverb.dart';
+import '../proverbs/proverb_screen.dart';
 import '../rewards/reward_reveal.dart';
 
 /// Monthly calendar of daily puzzles with streak trophies (7 / 14 / 25 days).
@@ -143,6 +144,16 @@ class DailyPuzzleScreen extends ConsumerWidget {
                     children: [
                       Text(s.dailySolved, style: AppTheme.title(d, 20)),
                       Text(s.dailyCome, style: const TextStyle(color: Colors.white70)),
+                      const SizedBox(height: 12),
+                      GlossyButton(
+                        label: s.seeProverb,
+                        width: 240,
+                        height: 50,
+                        fontSize: 18,
+                        color: AppColors.sky,
+                        deep: AppColors.skyDeep,
+                        onTap: () => _openProverb(context, ref),
+                      ),
                     ],
                   ),
                 )
@@ -157,11 +168,11 @@ class DailyPuzzleScreen extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         const StarIcon(size: 22),
-                        Text(' ${KurdishText.number(Economy.dailyReward, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+                        Text(' ${KurdishText.number(Economy.proverbReward, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
                       ],
                     ),
                     onTap: () async {
-                      await Navigator.of(context).push(FadeScaleRoute(child: GameplayScreen(content: content, levelNumber: 1, daily: true)));
+                      await _openProverb(context, ref);
                       final pp = ref.read(userProvider).prog(d);
                       final month = dayKey(DateTime.now()).substring(0, 7);
                       final count = pp.dailyDates.where((k) => k.startsWith(month)).length;
@@ -182,6 +193,13 @@ class DailyPuzzleScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+Future<void> _openProverb(BuildContext context, WidgetRef ref) async {
+  final d = ref.read(dialectProvider);
+  final all = await ref.read(proverbsProvider(d).future);
+  if (!context.mounted || all.isEmpty) return;
+  await Navigator.of(context).push(FadeScaleRoute(child: ProverbScreen(proverb: proverbOfDay(all, DateTime.now()))));
 }
 
 class _DayCell extends ConsumerWidget {
