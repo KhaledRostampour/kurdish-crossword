@@ -3,25 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../data/models.dart';
 import '../../state/providers.dart';
-import 'phase_screens.dart';
 
-/// Full-screen story card for a phase (landmark / poet / book / tradition):
-/// title on top, one big postcard in the middle, short text, one clear action.
+/// Slide-up story card for a phase (landmark / poet / book / tradition).
 Future<void> showCulturalInfo(BuildContext context, Phase phase) {
-  return showGeneralDialog(
+  return showModalBottomSheet(
     context: context,
-    barrierDismissible: true,
-    barrierLabel: 'info',
-    barrierColor: const Color(0xF0070B14),
-    transitionDuration: const Duration(milliseconds: 380),
-    pageBuilder: (_, __, ___) => _CulturalInfo(phase: phase),
-    transitionBuilder: (_, a, __, child) {
-      final c = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-      return FadeTransition(opacity: c, child: child);
-    },
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => _CulturalInfo(phase: phase),
   );
 }
 
@@ -30,36 +23,9 @@ Future<void> showCulturalInfo(BuildContext context, Phase phase) {
 class _CulturalInfo extends ConsumerWidget {
   const _CulturalInfo({required this.phase});
   final Phase phase;
-  @override
-  ConsumerState<_CulturalInfo> createState() => _CulturalInfoState();
-}
-
-class _CulturalInfoState extends ConsumerState<_CulturalInfo> with SingleTickerProviderStateMixin {
-  late final AnimationController _in = AnimationController(vsync: this, duration: const Duration(milliseconds: 700))..forward();
 
   @override
-  void dispose() {
-    _in.dispose();
-    super.dispose();
-  }
-
-  Widget _stage(double from, Widget child) {
-    final a = CurvedAnimation(
-      parent: _in,
-      curve: Interval(from, (from + 0.5).clamp(0, 1), curve: Curves.easeOutBack),
-    );
-    return AnimatedBuilder(
-      animation: a,
-      builder: (_, c) => Opacity(
-        opacity: a.value.clamp(0.0, 1.0),
-        child: Transform.translate(offset: Offset(0, 24 * (1 - a.value)), child: c),
-      ),
-      child: child,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
     final mq = MediaQuery.of(context);
@@ -152,8 +118,7 @@ class _CulturalInfoState extends ConsumerState<_CulturalInfo> with SingleTickerP
                       onTap: () => SharePlus.instance.share(ShareParams(text: s.shareText(phase.title))),
                     ),
                   ),
-                  const SizedBox(height: 18),
-                ],
+                ]),
               ),
             ),
           ]),

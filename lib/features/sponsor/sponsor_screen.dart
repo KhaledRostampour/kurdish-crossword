@@ -51,28 +51,26 @@ class _SponsorScreenState extends ConsumerState<SponsorScreen> {
       child: Scaffold(
         backgroundColor: AppColors.night,
         body: SafeArea(
-          child: Stack(
-            children: [
-              const Positioned.fill(child: AmbientParticles(count: 18)),
-              Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: campaign == null ? _SponsorPlaceholder(config: widget.config) : _Campaign(campaign: campaign),
-                ),
+          child: Stack(children: [
+            const Positioned.fill(child: AmbientParticles(count: 18)),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: campaign == null ? _SponsorPlaceholder(config: widget.config) : _Campaign(campaign: campaign),
               ),
-              PositionedDirectional(
-                top: 8,
-                end: 8,
-                child: _left > 0
-                    ? Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(color: Colors.white12, borderRadius: BorderRadius.circular(16)),
-                        child: Text('${s.skip} (${KurdishText.number(_left, d)})', style: const TextStyle(fontWeight: FontWeight.w800)),
-                      )
-                    : RoundButton(icon: Icons.close_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
-              ),
-            ],
-          ),
+            ),
+            PositionedDirectional(
+              top: 8,
+              end: 8,
+              child: _left > 0
+                  ? Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(color: Colors.white12, borderRadius: BorderRadius.circular(16)),
+                      child: Text('${s.skip} (${KurdishText.number(_left, d)})', style: const TextStyle(fontWeight: FontWeight.w800)),
+                    )
+                  : RoundButton(icon: Icons.close_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
+            ),
+          ]),
         ),
       ),
     );
@@ -94,69 +92,55 @@ class _SponsorPlaceholder extends ConsumerWidget {
       ),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(21),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const KilimStrip(height: 12),
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-              decoration: BoxDecoration(color: AppColors.brown, borderRadius: BorderRadius.circular(10)),
-              child: Text(
-                s.sponsoredBadge,
-                style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w900, fontSize: 13, letterSpacing: 0.5),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const KilimStrip(height: 12),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            decoration: BoxDecoration(color: AppColors.brown, borderRadius: BorderRadius.circular(10)),
+            child: Text(s.sponsoredBadge, style: const TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1)),
+          ),
+          const SizedBox(height: 16),
+          const SunMark(size: 84),
+          const SizedBox(height: 14),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Text(s.sponsorHeadline, textAlign: TextAlign.center, style: AppTheme.title(d, 26, color: AppColors.brown)),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 10, 22, 18),
+            child: Text(s.sponsorBody, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.brownSoft, fontSize: 16, height: 1.5)),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            child: GlossyButton(
+              label: s.contactWhatsApp,
+              icon: Icons.chat_rounded,
+              height: 52,
+              fontSize: 18,
+              color: const Color(0xFF25D366),
+              deep: const Color(0xFF128C4A),
+              onTap: () => launchUrl(
+                Uri.parse('https://wa.me/${config.whatsapp.replaceAll('+', '')}?text=${Uri.encodeComponent(s.whatsappPrefill)}'),
+                mode: LaunchMode.externalApplication,
               ),
             ),
-            const SizedBox(height: 16),
-            const SunMark(size: 84),
-            const SizedBox(height: 14),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: Text(
-                s.sponsorHeadline,
-                textAlign: TextAlign.center,
-                style: AppTheme.title(d, 26, color: AppColors.brown),
-              ),
+          ),
+          const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 22),
+            child: GlossyButton(
+              label: s.contactEmail,
+              icon: Icons.mail_rounded,
+              height: 52,
+              fontSize: 18,
+              color: AppColors.sky,
+              deep: AppColors.skyDeep,
+              onTap: () => launchUrl(Uri.parse('mailto:${config.email}?subject=${Uri.encodeComponent('Peyvistan ad inquiry')}')),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(22, 10, 22, 18),
-              child: Text(
-                s.sponsorBody,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.brownSoft, fontSize: 16, height: 1.5),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 22),
-              child: GlossyButton(
-                label: s.contactWhatsApp,
-                icon: Icons.chat_rounded,
-                height: 52,
-                fontSize: 18,
-                color: const Color(0xFF25D366),
-                deep: const Color(0xFF128C4A),
-                onTap: () => launchUrl(
-                  Uri.parse('https://wa.me/${config.whatsapp.replaceAll('+', '')}?text=${Uri.encodeComponent(s.whatsappPrefill)}'),
-                  mode: LaunchMode.externalApplication,
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 22),
-              child: GlossyButton(
-                label: s.contactEmail,
-                icon: Icons.mail_rounded,
-                height: 52,
-                fontSize: 18,
-                color: AppColors.sky,
-                deep: AppColors.skyDeep,
-                onTap: () => launchUrl(Uri.parse('mailto:${config.email}?subject=${Uri.encodeComponent('Peyvistan ad inquiry')}')),
-              ),
-            ),
-            const SizedBox(height: 22),
-          ],
-        ),
+          ),
+          const SizedBox(height: 22),
+        ]),
       ),
     );
   }
@@ -172,54 +156,34 @@ class _Campaign extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(24)),
       clipBehavior: Clip.antiAlias,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (campaign['imageUrl'] != null)
-            AspectRatio(
-              aspectRatio: 16 / 10,
-              child: Image.network(
-                campaign['imageUrl'] as String,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.creamDeep),
-              ),
-            ),
-          Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              children: [
-                Text(
-                  loc('title'),
-                  textAlign: TextAlign.center,
-                  style: AppTheme.title(d, 24, color: AppColors.brown),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  loc('description'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: AppColors.brownSoft, fontSize: 16),
-                ),
-                const SizedBox(height: 16),
-                GlossyButton(
-                  label: loc('ctaText'),
-                  height: 52,
-                  fontSize: 18,
-                  onTap: () => launchUrl(Uri.parse(campaign['actionUrl'] as String), mode: LaunchMode.externalApplication),
-                ),
-              ],
-            ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        if (campaign['imageUrl'] != null)
+          AspectRatio(
+            aspectRatio: 16 / 10,
+            child: Image.network(campaign['imageUrl'] as String, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.creamDeep)),
           ),
-        ],
-      ),
+        Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(children: [
+            Text(loc('title'), textAlign: TextAlign.center, style: AppTheme.title(d, 24, color: AppColors.brown)),
+            const SizedBox(height: 8),
+            Text(loc('description'), textAlign: TextAlign.center, style: const TextStyle(color: AppColors.brownSoft, fontSize: 16)),
+            const SizedBox(height: 16),
+            GlossyButton(
+              label: loc('ctaText'),
+              height: 52,
+              fontSize: 18,
+              onTap: () => launchUrl(Uri.parse(campaign['actionUrl'] as String), mode: LaunchMode.externalApplication),
+            ),
+          ]),
+        ),
+      ]),
     );
   }
 }
 
 /// "Advertise with us" from settings (always available, even when ad-free).
-Future<void> showAdvertiseSheet(BuildContext context) => showGamePopup(
-  context,
-  (ctx) => Consumer(
-    builder: (ctx, ref, _) {
+Future<void> showAdvertiseSheet(BuildContext context) => showGamePopup(context, (ctx) => Consumer(builder: (ctx, ref, _) {
       final cfg = ref.watch(sponsorConfigProvider).value;
       if (cfg == null) return const SizedBox();
       return Directionality(
@@ -249,6 +213,4 @@ Future<void> showAdvertiseSheet(BuildContext context) => showGamePopup(
           ),
         ),
       );
-    },
-  ),
-);
+    }));

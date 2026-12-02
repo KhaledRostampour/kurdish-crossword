@@ -39,7 +39,11 @@ class _PressableState extends ConsumerState<Pressable> {
               widget.onTap!();
             }
           : null,
-      child: AnimatedScale(scale: _down ? widget.scale : 1, duration: const Duration(milliseconds: 80), child: widget.child),
+      child: AnimatedScale(
+        scale: _down ? widget.scale : 1,
+        duration: const Duration(milliseconds: 80),
+        child: widget.child,
+      ),
     );
   }
 }
@@ -107,7 +111,11 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(widget.height),
-          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color.lerp(color, Colors.white, 0.28)!, color]),
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color.lerp(color, Colors.white, 0.28)!, color],
+          ),
         ),
         child: Stack(
           children: [
@@ -117,7 +125,10 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
               top: 4,
               height: widget.height * 0.32,
               child: DecoratedBox(
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(widget.height), color: Colors.white.withValues(alpha: 0.22)),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(widget.height),
+                  color: Colors.white.withValues(alpha: 0.22),
+                ),
               ),
             ),
             Center(
@@ -127,7 +138,10 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
                   mainAxisSize: MainAxisSize.min,
                   textDirection: dir,
                   children: [
-                    if (widget.icon != null) ...[Icon(widget.icon, color: Colors.white, size: widget.fontSize * 1.1), const SizedBox(width: 8)],
+                    if (widget.icon != null) ...[
+                      Icon(widget.icon, color: Colors.white, size: widget.fontSize * 1.1),
+                      const SizedBox(width: 8),
+                    ],
                     Flexible(
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
@@ -211,10 +225,7 @@ class RoundButton extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: const Color(0x55101828),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: glow ? 0.9 : 0.35),
-                        width: glow ? 2.5 : 1.5,
-                      ),
+                      border: Border.all(color: Colors.white.withValues(alpha: glow ? 0.9 : 0.35), width: glow ? 2.5 : 1.5),
                       gradient: RadialGradient(
                         colors: [Colors.white.withValues(alpha: 0.18), Colors.black.withValues(alpha: 0.25)],
                         center: const Alignment(-0.3, -0.5),
@@ -238,11 +249,9 @@ class RoundButton extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                     border: Border.all(color: Colors.white, width: 1.5),
                   ),
-                  child: Text(
-                    badge!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white, height: 1.2),
-                  ),
+                  child: Text(badge!,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: Colors.white, height: 1.2)),
                 ),
               ),
             if (dot)
@@ -252,11 +261,7 @@ class RoundButton extends StatelessWidget {
                 child: Container(
                   width: 12,
                   height: 12,
-                  decoration: BoxDecoration(
-                    color: AppColors.ruby,
-                    shape: BoxShape.circle,
-                    border: Border.all(color: Colors.white, width: 1.5),
-                  ),
+                  decoration: BoxDecoration(color: AppColors.ruby, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5)),
                 ),
               ),
             if (bottomTag != null) Positioned(bottom: 0, child: bottomTag!),
@@ -274,20 +279,14 @@ class PriceTag extends StatelessWidget {
   final bool gem;
   @override
   Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
-    decoration: BoxDecoration(color: const Color(0xCC0F1724), borderRadius: BorderRadius.circular(10)),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        gem ? const GemIcon(size: 12) : const StarIcon(size: 12),
-        const SizedBox(width: 3),
-        Text(
-          text,
-          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white),
-        ),
-      ],
-    ),
-  );
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+        decoration: BoxDecoration(color: const Color(0xCC0F1724), borderRadius: BorderRadius.circular(10)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          gem ? const GemIcon(size: 12) : const StarIcon(size: 12),
+          const SizedBox(width: 3),
+          Text(text, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: Colors.white)),
+        ]),
+      );
 }
 
 /// Animated rolling number.
@@ -297,17 +296,15 @@ class RollingNumber extends StatelessWidget {
   final TextStyle style;
   @override
   Widget build(BuildContext context) {
-    return Consumer(
-      builder: (context, ref, _) {
-        final d = ref.watch(dialectProvider);
-        return TweenAnimationBuilder<double>(
-          tween: Tween(end: value.toDouble()),
-          duration: const Duration(milliseconds: 700),
-          curve: Curves.easeOutCubic,
-          builder: (_, v, __) => Text(KurdishText.number(v.round(), d), style: style),
-        );
-      },
-    );
+    return Consumer(builder: (context, ref, _) {
+      final d = ref.watch(dialectProvider);
+      return TweenAnimationBuilder<double>(
+        tween: Tween(end: value.toDouble()),
+        duration: const Duration(milliseconds: 700),
+        curve: Curves.easeOutCubic,
+        builder: (_, v, __) => Text(KurdishText.number(v.round(), d), style: style),
+      );
+    });
   }
 }
 
@@ -332,26 +329,20 @@ class CurrencyPill extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            gem ? const GemIcon(size: 26) : const StarIcon(size: 26),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          gem ? const GemIcon(size: 26) : const StarIcon(size: 26),
+          const SizedBox(width: 6),
+          RollingNumber(value: value, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white)),
+          if (onTap != null) ...[
             const SizedBox(width: 6),
-            RollingNumber(
-              value: value,
-              style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 16, color: Colors.white),
+            Container(
+              width: 20,
+              height: 20,
+              decoration: const BoxDecoration(color: AppColors.emerald, shape: BoxShape.circle),
+              child: const Icon(Icons.add_rounded, size: 16, color: Colors.white),
             ),
-            if (onTap != null) ...[
-              const SizedBox(width: 6),
-              Container(
-                width: 20,
-                height: 20,
-                decoration: const BoxDecoration(color: AppColors.emerald, shape: BoxShape.circle),
-                child: const Icon(Icons.add_rounded, size: 16, color: Colors.white),
-              ),
-            ],
           ],
-        ),
+        ]),
       ),
     );
   }
@@ -370,64 +361,58 @@ class FancyProgress extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final f = max == 0 ? 0.0 : (value / max).clamp(0.0, 1.0);
-    return Consumer(
-      builder: (context, ref, _) {
-        final d = ref.watch(dialectProvider);
-        return SizedBox(
-          width: width + 30,
-          height: 46,
-          child: Stack(
-            clipBehavior: Clip.none,
-            alignment: AlignmentDirectional.centerStart,
-            children: [
-              Container(
-                width: width,
-                height: 24,
-                decoration: BoxDecoration(
-                  color: const Color(0xAA0B1220),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.5), width: 1.5),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TweenAnimationBuilder<double>(
-                      tween: Tween(end: f),
-                      duration: const Duration(milliseconds: 900),
-                      curve: Curves.easeOutCubic,
-                      builder: (_, v, __) => FractionallySizedBox(
-                        widthFactor: v,
-                        heightFactor: 1,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [Color.lerp(color, Colors.white, 0.35)!, color],
-                            ),
-                          ),
+    return Consumer(builder: (context, ref, _) {
+      final d = ref.watch(dialectProvider);
+      return SizedBox(
+        width: width + 30,
+        height: 46,
+        child: Stack(clipBehavior: Clip.none, alignment: AlignmentDirectional.centerStart, children: [
+          Container(
+            width: width,
+            height: 24,
+            decoration: BoxDecoration(
+              color: const Color(0xAA0B1220),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.5), width: 1.5),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: f),
+                  duration: const Duration(milliseconds: 900),
+                  curve: Curves.easeOutCubic,
+                  builder: (_, v, __) => FractionallySizedBox(
+                    widthFactor: v,
+                    heightFactor: 1,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color.lerp(color, Colors.white, 0.35)!, color],
                         ),
                       ),
                     ),
                   ),
                 ),
               ),
-              SizedBox(
-                width: width,
-                child: Center(
-                  child: Text(
-                    label ?? '${KurdishText.number(value, d)}/${KurdishText.number(max, d)}',
-                    style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: Colors.white, shadows: [Shadow(blurRadius: 3)]),
-                  ),
-                ),
-              ),
-              if (trailing != null) PositionedDirectional(start: width - 16, top: -4, child: trailing!),
-            ],
+            ),
           ),
-        );
-      },
-    );
+          SizedBox(
+            width: width,
+            child: Center(
+              child: Text(
+                label ?? '${KurdishText.number(value, d)}/${KurdishText.number(max, d)}',
+                style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: Colors.white, shadows: [Shadow(blurRadius: 3)]),
+              ),
+            ),
+          ),
+          if (trailing != null) PositionedDirectional(start: width - 16, top: -4, child: trailing!),
+        ]),
+      );
+    });
   }
 }
 
@@ -456,38 +441,31 @@ class GamePopup extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(19),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const KilimStrip(height: 9),
-                if (header != null) header!,
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 32),
-                      Expanded(
-                        child: Text(
-                          title,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.brown),
-                        ),
-                      ),
-                      SizedBox(
-                        width: 32,
-                        child: onClose == null
-                            ? null
-                            : Pressable(
-                                onTap: onClose,
-                                child: const Icon(Icons.close_rounded, color: AppColors.brownSoft, size: 28),
-                              ),
-                      ),
-                    ],
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const KilimStrip(height: 9),
+              if (header != null) header!,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                child: Row(children: [
+                  const SizedBox(width: 32),
+                  Expanded(
+                    child: Text(title,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.brown)),
                   ),
-                ),
-                Padding(padding: const EdgeInsets.fromLTRB(18, 4, 18, 18), child: child),
-              ],
-            ),
+                  SizedBox(
+                    width: 32,
+                    child: onClose == null
+                        ? null
+                        : Pressable(
+                            onTap: onClose,
+                            child: const Icon(Icons.close_rounded, color: AppColors.brownSoft, size: 28),
+                          ),
+                  ),
+                ]),
+              ),
+              Padding(padding: const EdgeInsets.fromLTRB(18, 4, 18, 18), child: child),
+            ]),
           ),
         ),
       ),
@@ -507,10 +485,7 @@ Future<T?> showGamePopup<T>(BuildContext context, WidgetBuilder builder, {bool d
     pageBuilder: (ctx, _, __) => Material(type: MaterialType.transparency, child: builder(ctx)),
     transitionBuilder: (_, a, __, child) {
       final c = CurvedAnimation(parent: a, curve: Curves.easeOutBack, reverseCurve: Curves.easeIn);
-      return FadeTransition(
-        opacity: a,
-        child: ScaleTransition(scale: Tween(begin: 0.85, end: 1.0).animate(c), child: child),
-      );
+      return FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.85, end: 1.0).animate(c), child: child));
     },
   );
 }
@@ -532,34 +507,24 @@ class CoachCard extends StatelessWidget {
         border: Border.all(color: AppColors.gold, width: 2),
         boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 16, offset: Offset(0, 6))],
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: AppColors.brown, fontSize: 17, fontWeight: FontWeight.w700, height: 1.35),
-          ),
-          if (onGotIt != null) ...[
-            const SizedBox(height: 10),
-            Pressable(
-              onTap: onGotIt,
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 6),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFCE7A6),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppColors.goldDeep, width: 1.5),
-                ),
-                child: Text(
-                  gotItLabel ?? 'OK',
-                  style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 17),
-                ),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Text(text, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.brown, fontSize: 17, fontWeight: FontWeight.w700, height: 1.35)),
+        if (onGotIt != null) ...[
+          const SizedBox(height: 10),
+          Pressable(
+            onTap: onGotIt,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 6),
+              decoration: BoxDecoration(
+                color: const Color(0xFFFCE7A6),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.goldDeep, width: 1.5),
               ),
+              child: Text(gotItLabel ?? 'OK', style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 17)),
             ),
-          ],
+          ),
         ],
-      ),
+      ]),
     );
   }
 }
@@ -604,41 +569,44 @@ class _PhaseBackdropState extends State<PhaseBackdrop> with SingleTickerProvider
         ),
       ),
     );
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 700),
-          child: AnimatedBuilder(
-            key: ValueKey(widget.asset),
-            animation: _c,
-            builder: (_, child) {
-              final t = Curves.easeInOut.transform(_c.value);
-              return Transform.scale(scale: 1.0 + 0.06 * t, alignment: Alignment(0.2 - 0.4 * t, 0.1), child: child);
-            },
-            child: ImageFiltered(
-              enabled: widget.blur > 0,
-              imageFilter: ImageFilter.blur(sigmaX: widget.blur, sigmaY: widget.blur, tileMode: TileMode.clamp),
-              child: Image.asset(widget.asset, fit: BoxFit.cover, width: double.infinity, height: double.infinity, errorBuilder: (_, __, ___) => fallback),
+    return Stack(fit: StackFit.expand, children: [
+      AnimatedSwitcher(
+        duration: const Duration(milliseconds: 700),
+        child: AnimatedBuilder(
+          key: ValueKey(widget.asset),
+          animation: _c,
+          builder: (_, child) {
+            final t = Curves.easeInOut.transform(_c.value);
+            return Transform.scale(scale: 1.0 + 0.06 * t, alignment: Alignment(0.2 - 0.4 * t, 0.1), child: child);
+          },
+          child: ImageFiltered(
+            enabled: widget.blur > 0,
+            imageFilter: ImageFilter.blur(sigmaX: widget.blur, sigmaY: widget.blur, tileMode: TileMode.clamp),
+            child: Image.asset(
+              widget.asset,
+              fit: BoxFit.cover,
+              width: double.infinity,
+              height: double.infinity,
+              errorBuilder: (_, __, ___) => fallback,
             ),
           ),
         ),
-        if (widget.dim > 0)
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.black.withValues(alpha: widget.dim * 0.9),
-                  Colors.black.withValues(alpha: widget.dim * 0.35),
-                  Colors.black.withValues(alpha: widget.dim),
-                ],
-              ),
+      ),
+      if (widget.dim > 0)
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.black.withValues(alpha: widget.dim * 0.9),
+                Colors.black.withValues(alpha: widget.dim * 0.35),
+                Colors.black.withValues(alpha: widget.dim),
+              ],
             ),
           ),
-      ],
-    );
+        ),
+    ]);
   }
 }
 
@@ -664,11 +632,11 @@ class _AmbientParticlesState extends State<AmbientParticles> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
-    child: AnimatedBuilder(
-      animation: _c,
-      builder: (_, __) => CustomPaint(size: Size.infinite, painter: _MotesPainter(_p, _c.value, widget.color)),
-    ),
-  );
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (_, __) => CustomPaint(size: Size.infinite, painter: _MotesPainter(_p, _c.value, widget.color)),
+        ),
+      );
 }
 
 class _MotesPainter extends CustomPainter {
@@ -709,21 +677,14 @@ void showToast(BuildContext context, String text, {Color color = const Color(0xE
         child: TweenAnimationBuilder<double>(
           tween: Tween(begin: 0, end: 1),
           duration: const Duration(milliseconds: 260),
-          builder: (_, v, child) => Opacity(
-            opacity: v,
-            child: Transform.translate(offset: Offset(0, -12 * (1 - v)), child: child),
-          ),
+          builder: (_, v, child) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, -12 * (1 - v)), child: child)),
           child: Center(
             child: Material(
               color: Colors.transparent,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                 decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(16)),
-                child: Text(
-                  text,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16),
-                ),
+                child: Text(text, textAlign: TextAlign.center, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
               ),
             ),
           ),

@@ -50,12 +50,6 @@ class AudioService {
   bool _paused = false;
   int _track = 0;
 
-  /// SFX never request audio focus, so they layer on top of the music.
-  static final _sfxContext = AudioContext(
-    android: const AudioContextAndroid(contentType: AndroidContentType.sonification, usageType: AndroidUsageType.game, audioFocus: AndroidAudioFocus.none),
-    iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient, options: const {AVAudioSessionOptions.mixWithOthers}),
-  );
-
   static String _file(Sfx s) {
     switch (s) {
       case Sfx.letter1:
@@ -74,15 +68,6 @@ class AudioService {
   }
 
   Future<void> init() async {
-    try {
-      // Mix all our players together: without this, every SFX requests Android
-      // audio focus and the background music stops.
-      if (!kIsWeb) {
-        await AudioPlayer.global.setAudioContext(AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build());
-      }
-    } catch (e) {
-      debugPrint('Audio context failed: $e');
-    }
     try {
       AudioCache.instance.prefix = 'assets/';
       await AudioCache.instance.loadAll([for (final s in Sfx.values) _file(s)]);
