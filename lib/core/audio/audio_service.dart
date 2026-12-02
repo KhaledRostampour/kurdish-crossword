@@ -39,6 +39,7 @@ class AudioService {
   AudioService();
 
   static const _poolSize = 4;
+  static final _sfxContext = AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build();
   final Map<Sfx, List<AudioPlayer>> _pool = {};
   final Map<Sfx, int> _next = {};
   AudioPlayer? _bgm;
@@ -90,7 +91,7 @@ class AudioService {
     }
   }
 
-  void play(Sfx s, {double volume = 0.7}) {
+  void play(Sfx s, {double volume = 0.55}) {
     if (!sfxEnabled) return;
     unawaited(_play(s, volume));
   }
@@ -103,10 +104,9 @@ class AudioService {
       if (list.length <= i) {
         final p = AudioPlayer();
         await p.setReleaseMode(ReleaseMode.stop);
-        if (!kIsWeb) {
-          await p.setAudioContext(_sfxContext);
-          await p.setPlayerMode(PlayerMode.lowLatency);
-        }
+        // Sound effects must not take audio focus: on Android that silences the music.
+        await p.setAudioContext(_sfxContext);
+        if (!kIsWeb) await p.setPlayerMode(PlayerMode.lowLatency);
         list.add(p);
       }
       final p = list[i];
@@ -116,7 +116,7 @@ class AudioService {
   }
 
   /// Ascending pentatonic note for the n-th selected wheel letter (1-based).
-  void letterNote(int n) => play(Sfx.values[Sfx.letter1.index + (n - 1).clamp(0, 7)], volume: 0.35);
+  void letterNote(int n) => play(Sfx.values[Sfx.letter1.index + (n - 1).clamp(0, 7)], volume: 0.3);
 
   void haptic([HapticKind kind = HapticKind.selection]) {
     if (!hapticsEnabled || kIsWeb) return;
@@ -138,7 +138,7 @@ class AudioService {
     try {
       _bgm ??= AudioPlayer();
       await _bgm!.setReleaseMode(ReleaseMode.loop);
-      await _bgm!.play(AssetSource('audio/bgm/ambient_${_track + 1}.mp3'), volume: 0.45);
+      await _bgm!.play(AssetSource('audio/bgm/ambient_${_track + 1}.mp3'), volume: 0.4);
     } catch (e) {
       _bgmStarted = false;
     }

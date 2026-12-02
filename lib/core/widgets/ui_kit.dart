@@ -502,6 +502,8 @@ Future<T?> showGamePopup<T>(BuildContext context, WidgetBuilder builder, {bool d
     barrierLabel: 'popup',
     barrierColor: const Color(0xB3000000),
     transitionDuration: const Duration(milliseconds: 320),
+    // A Material ancestor gives popup text the app's text style; without it Flutter
+    // falls back to its red, yellow-underlined "missing Material" debug style.
     pageBuilder: (ctx, _, __) => Material(type: MaterialType.transparency, child: builder(ctx)),
     transitionBuilder: (_, a, __, child) {
       final c = CurvedAnimation(parent: a, curve: Curves.easeOutBack, reverseCurve: Curves.easeIn);

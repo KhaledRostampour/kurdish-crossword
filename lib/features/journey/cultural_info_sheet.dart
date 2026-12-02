@@ -25,7 +25,9 @@ Future<void> showCulturalInfo(BuildContext context, Phase phase) {
   );
 }
 
-class _CulturalInfo extends ConsumerStatefulWidget {
+/// Postcard-style layout: a framed picture with nothing drawn over it, then the
+/// title, tags and story on the cream paper below, so every part reads clearly.
+class _CulturalInfo extends ConsumerWidget {
   const _CulturalInfo({required this.phase});
   final Phase phase;
   @override
@@ -60,108 +62,155 @@ class _CulturalInfoState extends ConsumerState<_CulturalInfo> with SingleTickerP
   Widget build(BuildContext context) {
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
-    final phase = widget.phase;
-    final size = MediaQuery.of(context).size;
-    final cardW = (size.width * 0.5).clamp(150.0, 260.0);
-
+    final mq = MediaQuery.of(context);
+    final h = mq.size.height;
     return Directionality(
       textDirection: d.textDirection,
-      child: Material(
-        type: MaterialType.transparency,
-        child: SafeArea(
-          child: Stack(
-            children: [
-              Column(
-                children: [
-                  const SizedBox(height: 20),
-                  _stage(
-                    0.0,
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 56),
-                      child: Text(phase.title, textAlign: TextAlign.center, style: AppTheme.title(d, 28)),
+      child: Container(
+        constraints: BoxConstraints(maxHeight: h * 0.9),
+        decoration: const BoxDecoration(
+          color: AppColors.cream,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        ),
+        child: ClipRRect(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const KilimStrip(height: 9),
+            // header row: grab handle + close
+            SizedBox(
+              height: 44,
+              child: Stack(alignment: Alignment.center, children: [
+                Container(
+                  width: 44,
+                  height: 5,
+                  decoration: BoxDecoration(color: AppColors.creamDeep, borderRadius: BorderRadius.circular(3)),
+                ),
+                PositionedDirectional(
+                  end: 10,
+                  child: Pressable(
+                    onTap: () => Navigator.of(context).pop(),
+                    child: Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(color: AppColors.creamDeep.withValues(alpha: 0.7), shape: BoxShape.circle),
+                      child: const Icon(Icons.close_rounded, color: AppColors.brown, size: 22),
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  _stage(
-                    0.05,
-                    Text(
-                      phase.regionTag,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w800, fontSize: 14, letterSpacing: 0.5),
-                    ),
+                ),
+              ]),
+            ),
+            Flexible(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + mq.padding.bottom),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  _Postcard(phase: phase, height: h * 0.27),
+                  const SizedBox(height: 18),
+                  Text(
+                    phase.title,
+                    textAlign: TextAlign.center,
+                    style: AppTheme.title(d, 26, color: AppColors.brown),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _Tag(icon: Icons.category_rounded, text: s.category(phase.category), color: phase.accent, filled: true),
+                      if (phase.regionTag.isNotEmpty) _Tag(icon: Icons.place_rounded, text: phase.regionTag, color: AppColors.brownSoft),
+                    ],
                   ),
                   const SizedBox(height: 18),
-                  _stage(
-                    0.12,
-                    Transform.rotate(
-                      angle: -0.03,
-                      child: Postcard(phase: phase, width: cardW, stamped: true),
+                  // teaser as a highlighted quote
+                  Container(
+                    padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
+                    decoration: BoxDecoration(
+                      color: phase.accent.withValues(alpha: 0.10),
+                      borderRadius: BorderRadius.circular(14),
+                      border: BorderDirectional(start: BorderSide(color: phase.accent, width: 4)),
+                    ),
+                    child: Text(
+                      phase.shortTeaser,
+                      style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w800, fontSize: 17, height: 1.5),
                     ),
                   ),
                   const SizedBox(height: 14),
-                  _stage(
-                    0.2,
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                      decoration: BoxDecoration(color: phase.accent, borderRadius: BorderRadius.circular(12)),
-                      child: Text(
-                        s.category(phase.category),
-                        style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 13, color: Colors.white),
-                      ),
-                    ),
+                  Text(
+                    phase.fullStory,
+                    style: const TextStyle(color: AppColors.brownSoft, fontSize: 16, height: 1.75),
                   ),
-                  const SizedBox(height: 12),
-                  Expanded(
-                    child: _stage(
-                      0.28,
-                      SingleChildScrollView(
-                        padding: const EdgeInsets.symmetric(horizontal: 28),
-                        child: Column(
-                          children: [
-                            Text(
-                              phase.shortTeaser,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 17, height: 1.5),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              phase.fullStory,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(color: Color(0xD9FFFFFF), fontSize: 15, height: 1.75),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  _stage(
-                    0.36,
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        GlossyButton(label: s.continueText, width: 220, height: 54, fontSize: 20, onTap: () => Navigator.of(context).pop()),
-                        const SizedBox(width: 12),
-                        RoundButton(
-                          icon: Icons.ios_share_rounded,
-                          size: 52,
-                          onTap: () => SharePlus.instance.share(ShareParams(text: s.shareText(phase.title))),
-                        ),
-                      ],
+                  const SizedBox(height: 22),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: GlossyButton(
+                      label: s.share,
+                      icon: Icons.ios_share_rounded,
+                      height: 52,
+                      fontSize: 19,
+                      color: AppColors.sky,
+                      deep: AppColors.skyDeep,
+                      onTap: () => SharePlus.instance.share(ShareParams(text: s.shareText(phase.title))),
                     ),
                   ),
                   const SizedBox(height: 18),
                 ],
               ),
-              PositionedDirectional(
-                top: 8,
-                end: 10,
-                child: RoundButton(icon: Icons.close_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
-              ),
-            ],
-          ),
+            ),
+          ]),
         ),
       ),
+    );
+  }
+}
+
+/// The picture in a white photo frame with a soft shadow.
+class _Postcard extends StatelessWidget {
+  const _Postcard({required this.phase, required this.height});
+  final Phase phase;
+  final double height;
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: height,
+      padding: const EdgeInsets.all(7),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 14, offset: Offset(0, 6))],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.asset(
+          phase.imageAsset,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => ColoredBox(color: phase.accent),
+        ),
+      ),
+    );
+  }
+}
+
+class _Tag extends StatelessWidget {
+  const _Tag({required this.icon, required this.text, required this.color, this.filled = false});
+  final IconData icon;
+  final String text;
+  final Color color;
+  final bool filled;
+  @override
+  Widget build(BuildContext context) {
+    final fg = filled ? Colors.white : color;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+      decoration: BoxDecoration(
+        color: filled ? color : Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color, width: 1.5),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        Icon(icon, size: 16, color: fg),
+        const SizedBox(width: 5),
+        Text(text, style: TextStyle(color: fg, fontWeight: FontWeight.w800, fontSize: 14)),
+      ]),
     );
   }
 }

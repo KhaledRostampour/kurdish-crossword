@@ -226,31 +226,25 @@ Future<void> showAdvertiseSheet(BuildContext context) => showGamePopup(
         textDirection: ref.watch(dialectProvider).textDirection,
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              // Material gives the text a proper default style (no debug underline).
-              child: Material(
-                type: MaterialType.transparency,
-                child: Stack(
-                  children: [
-                    _SponsorPlaceholder(config: cfg),
-                    PositionedDirectional(
-                      top: 22,
-                      end: 12,
-                      child: Pressable(
-                        onTap: () => Navigator.of(ctx).pop(),
-                        child: Container(
-                          width: 36,
-                          height: 36,
-                          decoration: const BoxDecoration(color: AppColors.creamDeep, shape: BoxShape.circle),
-                          child: const Icon(Icons.close_rounded, color: AppColors.brown, size: 22),
-                        ),
-                      ),
+              constraints: const BoxConstraints(maxWidth: 380),
+              child: Stack(clipBehavior: Clip.none, children: [
+                _SponsorPlaceholder(config: cfg),
+                PositionedDirectional(
+                  top: 22,
+                  end: 12,
+                  child: Pressable(
+                    onTap: () => Navigator.of(ctx).pop(),
+                    child: Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(color: AppColors.creamDeep.withValues(alpha: 0.8), shape: BoxShape.circle),
+                      child: const Icon(Icons.close_rounded, color: AppColors.brown, size: 22),
                     ),
-                  ],
+                  ),
                 ),
-              ),
+              ]),
             ),
           ),
         ),
