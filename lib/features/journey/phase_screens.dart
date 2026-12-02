@@ -45,55 +45,69 @@ class _PhaseIntroScreenState extends ConsumerState<PhaseIntroScreen> with Single
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
     final p = widget.phase;
-    Animation<double> iv(double a, double b) => CurvedAnimation(parent: _c, curve: Interval(a, b, curve: Curves.easeOutCubic));
+    Animation<double> iv(double a, double b) => CurvedAnimation(
+      parent: _c,
+      curve: Interval(a, b, curve: Curves.easeOutCubic),
+    );
     return Directionality(
       textDirection: d.textDirection,
       child: Scaffold(
-        body: Stack(fit: StackFit.expand, children: [
-          PhaseBackdrop(asset: p.imageAsset, accent: p.accent),
-          const AmbientParticles(),
-          SafeArea(
-            child: Column(children: [
-              const SizedBox(height: 40),
-              FadeTransition(
-                opacity: iv(0.1, 0.45),
-                child: Text(p.title, textAlign: TextAlign.center, style: AppTheme.title(d, 36)),
-              ),
-              const SizedBox(height: 6),
-              FadeTransition(
-                opacity: iv(0.25, 0.6),
-                child: Text(p.regionTag, style: AppTheme.title(d, 18).copyWith(fontWeight: FontWeight.w700)),
-              ),
-              const Spacer(),
-              FadeTransition(
-                opacity: iv(0.45, 0.9),
-                child: SlideTransition(
-                  position: Tween(begin: const Offset(0, 0.3), end: Offset.zero).animate(iv(0.45, 0.9)),
-                  child: Container(
-                    margin: const EdgeInsets.all(18),
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
-                    decoration: BoxDecoration(
-                      color: const Color(0xCC0B1220),
-                      borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: Colors.white24),
-                    ),
-                    child: Column(children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                        decoration: BoxDecoration(color: p.accent, borderRadius: BorderRadius.circular(10)),
-                        child: Text(s.category(p.category), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(p.shortTeaser, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, height: 1.5, fontWeight: FontWeight.w600)),
-                      const SizedBox(height: 16),
-                      GlossyButton(label: s.startJourney, width: 240, pulse: true, onTap: () => Navigator.of(context).pop()),
-                    ]),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            PhaseBackdrop(asset: p.imageAsset, accent: p.accent),
+            const AmbientParticles(),
+            SafeArea(
+              child: Column(
+                children: [
+                  const SizedBox(height: 40),
+                  FadeTransition(
+                    opacity: iv(0.1, 0.45),
+                    child: Text(p.title, textAlign: TextAlign.center, style: AppTheme.title(d, 36)),
                   ),
-                ),
+                  const SizedBox(height: 6),
+                  FadeTransition(
+                    opacity: iv(0.25, 0.6),
+                    child: Text(p.regionTag, style: AppTheme.title(d, 18).copyWith(fontWeight: FontWeight.w700)),
+                  ),
+                  const Spacer(),
+                  FadeTransition(
+                    opacity: iv(0.45, 0.9),
+                    child: SlideTransition(
+                      position: Tween(begin: const Offset(0, 0.3), end: Offset.zero).animate(iv(0.45, 0.9)),
+                      child: Container(
+                        margin: const EdgeInsets.all(18),
+                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                        decoration: BoxDecoration(
+                          color: const Color(0xCC0B1220),
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(color: Colors.white24),
+                        ),
+                        child: Column(
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                              decoration: BoxDecoration(color: p.accent, borderRadius: BorderRadius.circular(10)),
+                              child: Text(s.category(p.category), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                            ),
+                            const SizedBox(height: 10),
+                            Text(
+                              p.shortTeaser,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(fontSize: 17, height: 1.5, fontWeight: FontWeight.w600),
+                            ),
+                            const SizedBox(height: 16),
+                            GlossyButton(label: s.startJourney, width: 240, pulse: true, onTap: () => Navigator.of(context).pop()),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ]),
-          ),
-        ]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -129,8 +143,12 @@ class _PhaseCompleteScreenState extends ConsumerState<PhaseCompleteScreen> with 
     setState(() => _claimed = true);
     final d = ref.read(dialectProvider);
     ref.read(userProvider.notifier).update((u) => u.prog(d).postcards.add(widget.phase.id));
-    await showRewardReveal(context,
-        reward: const Reward(stars: Economy.phaseChestStars, gems: 5, hints: 1), title: ref.read(stringsProvider).phaseComplete, boxColor: AppColors.gold);
+    await showRewardReveal(
+      context,
+      reward: const Reward(stars: Economy.phaseChestStars, gems: 5, hints: 1),
+      title: ref.read(stringsProvider).phaseComplete,
+      boxColor: AppColors.gold,
+    );
     if (mounted) Navigator.of(context).pop();
   }
 
@@ -143,43 +161,55 @@ class _PhaseCompleteScreenState extends ConsumerState<PhaseCompleteScreen> with 
     return Directionality(
       textDirection: d.textDirection,
       child: Scaffold(
-        body: Stack(fit: StackFit.expand, children: [
-          PhaseBackdrop(asset: p.imageAsset, dim: 0.75, accent: p.accent),
-          const AmbientParticles(),
-          SafeArea(
-            child: Column(children: [
-              const SizedBox(height: 26),
-              Text(s.newPostcard, style: AppTheme.title(d, 18).copyWith(color: const Color(0xFFFFE08A))),
-              const SizedBox(height: 4),
-              Text(p.title, textAlign: TextAlign.center, style: AppTheme.title(d, 32)),
-              Text(p.regionTag, style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 18),
-              Expanded(
-                child: AnimatedBuilder(
-                  animation: _c,
-                  builder: (_, child) {
-                    final t = Curves.easeOutBack.transform(_c.value.clamp(0, 1));
-                    return Transform(
-                      alignment: Alignment.center,
-                      transform: Matrix4.identity()
-                        ..setEntry(3, 2, 0.001)
-                        ..rotateY((1 - t) * math.pi / 2)
-                        ..rotateZ(-0.04 * t),
-                      child: child,
-                    );
-                  },
-                  child: Postcard(phase: p, width: math.min(size.width * 0.55, 240), stamped: true),
-                ),
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            PhaseBackdrop(asset: p.imageAsset, dim: 0.75, accent: p.accent),
+            const AmbientParticles(),
+            SafeArea(
+              child: Column(
+                children: [
+                  const SizedBox(height: 26),
+                  Text(s.newPostcard, style: AppTheme.title(d, 18).copyWith(color: const Color(0xFFFFE08A))),
+                  const SizedBox(height: 4),
+                  Text(p.title, textAlign: TextAlign.center, style: AppTheme.title(d, 32)),
+                  Text(
+                    p.regionTag,
+                    style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 18),
+                  Expanded(
+                    child: AnimatedBuilder(
+                      animation: _c,
+                      builder: (_, child) {
+                        final t = Curves.easeOutBack.transform(_c.value.clamp(0, 1));
+                        return Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.identity()
+                            ..setEntry(3, 2, 0.001)
+                            ..rotateY((1 - t) * math.pi / 2)
+                            ..rotateZ(-0.04 * t),
+                          child: child,
+                        );
+                      },
+                      child: Postcard(phase: p, width: math.min(size.width * 0.55, 240), stamped: true),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
+                    child: Text(
+                      p.shortTeaser,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 17, height: 1.5, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  GlossyButton(label: s.claim, width: 240, pulse: true, onTap: _claimed ? null : _claim),
+                  const SizedBox(height: 28),
+                ],
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 12),
-                child: Text(p.shortTeaser, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, height: 1.5, fontWeight: FontWeight.w600)),
-              ),
-              GlossyButton(label: s.claim, width: 240, pulse: true, onTap: _claimed ? null : _claim),
-              const SizedBox(height: 28),
-            ]),
-          ),
-        ]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -207,32 +237,39 @@ class Postcard extends StatelessWidget {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(width * 0.02),
-          child: Stack(fit: StackFit.expand, children: [
-            locked
-                ? Container(
-                    color: const Color(0xFFE9DFC8),
-                    child: Icon(Icons.question_mark_rounded, size: width * 0.4, color: const Color(0xFFBFAE8A)),
-                  )
-                : Image.asset(phase.thumbAsset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => ColoredBox(color: phase.accent)),
-            if (stamped && !locked)
-              Positioned(
-                right: width * 0.05,
-                bottom: width * 0.05,
-                child: Transform.rotate(
-                  angle: -0.25,
-                  child: Container(
-                    width: width * 0.34,
-                    height: width * 0.34,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xDDB0412E), width: 3),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              locked
+                  ? Container(
+                      color: const Color(0xFFE9DFC8),
+                      child: Icon(Icons.question_mark_rounded, size: width * 0.4, color: const Color(0xFFBFAE8A)),
+                    )
+                  : Image.asset(
+                      phase.thumbAsset,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => ColoredBox(color: phase.accent),
                     ),
-                    alignment: Alignment.center,
-                    child: SunMark(size: width * 0.22, color: const Color(0xDDB0412E)),
+              if (stamped && !locked)
+                Positioned(
+                  right: width * 0.05,
+                  bottom: width * 0.05,
+                  child: Transform.rotate(
+                    angle: -0.25,
+                    child: Container(
+                      width: width * 0.34,
+                      height: width * 0.34,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: const Color(0xDDB0412E), width: 3),
+                      ),
+                      alignment: Alignment.center,
+                      child: SunMark(size: width * 0.22, color: const Color(0xDDB0412E)),
+                    ),
                   ),
                 ),
-              ),
-          ]),
+            ],
+          ),
         ),
       ),
     );

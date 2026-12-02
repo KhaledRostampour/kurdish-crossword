@@ -35,8 +35,7 @@ class SponsorConfig {
       final s = c['startDate'] as String? ?? '0000';
       final e = c['endDate'] as String? ?? '9999';
       return s.compareTo(today) <= 0 && e.compareTo(today) >= 0;
-    }).toList()
-      ..sort((a, b) => (b['priority'] as int? ?? 0).compareTo(a['priority'] as int? ?? 0));
+    }).toList()..sort((a, b) => (b['priority'] as int? ?? 0).compareTo(a['priority'] as int? ?? 0));
     return valid.isEmpty ? null : valid.first;
   }
 }

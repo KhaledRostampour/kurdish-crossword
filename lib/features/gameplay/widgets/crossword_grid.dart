@@ -64,15 +64,15 @@ class CrosswordGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(builder: (context, box) {
-      final g = GridGeometry(level.rows, level.cols, box.biggest);
-      return Directionality(
-        textDirection: TextDirection.ltr,
-        child: Stack(children: [
-          for (final e in level.solution.entries) _tile(g, e.key, e.value),
-        ]),
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, box) {
+        final g = GridGeometry(level.rows, level.cols, box.biggest);
+        return Directionality(
+          textDirection: TextDirection.ltr,
+          child: Stack(children: [for (final e in level.solution.entries) _tile(g, e.key, e.value)]),
+        );
+      },
+    );
   }
 
   Widget _tile(GridGeometry g, Cell c, String glyph) {
@@ -135,14 +135,19 @@ class CrosswordGrid extends StatelessWidget {
         key: ValueKey('flash${flash.hashCode}$c'),
         tween: Tween(begin: 1, end: 0),
         duration: const Duration(milliseconds: 700),
-        builder: (_, v, child) => Stack(children: [
-          child!,
-          Positioned.fill(
-            child: DecoratedBox(
-              decoration: BoxDecoration(borderRadius: radius, color: Colors.white.withValues(alpha: 0.75 * v)),
+        builder: (_, v, child) => Stack(
+          children: [
+            child!,
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: radius,
+                  color: Colors.white.withValues(alpha: 0.75 * v),
+                ),
+              ),
             ),
-          ),
-        ]),
+          ],
+        ),
         child: tile,
       );
     }
@@ -180,11 +185,11 @@ class _BobbingState extends State<_Bobbing> with SingleTickerProviderStateMixin 
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _c,
-        builder: (_, child) => Transform.translate(
-          offset: Offset(0, -3 * Curves.easeInOut.transform(_c.value)),
-          child: Transform.rotate(angle: 0.08 * (_c.value - 0.5), child: child),
-        ),
-        child: widget.child,
-      );
+    animation: _c,
+    builder: (_, child) => Transform.translate(
+      offset: Offset(0, -3 * Curves.easeInOut.transform(_c.value)),
+      child: Transform.rotate(angle: 0.08 * (_c.value - 0.5), child: child),
+    ),
+    child: widget.child,
+  );
 }

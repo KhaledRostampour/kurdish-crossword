@@ -21,19 +21,19 @@ class Phase {
   });
 
   factory Phase.fromJson(Map<String, dynamic> j) => Phase(
-        id: j['id'] as String,
-        order: j['order'] as int,
-        worldId: j['worldId'] as String,
-        worldTitle: j['worldTitle'] as String,
-        regionTag: j['regionTag'] as String,
-        category: j['category'] as String,
-        title: j['title'] as String,
-        shortTeaser: j['shortTeaser'] as String,
-        fullStory: j['fullStory'] as String,
-        accent: _hex(j['accent'] as String),
-        levelStart: j['levelStart'] as int,
-        levelEnd: j['levelEnd'] as int,
-      );
+    id: j['id'] as String,
+    order: j['order'] as int,
+    worldId: j['worldId'] as String,
+    worldTitle: j['worldTitle'] as String,
+    regionTag: j['regionTag'] as String,
+    category: j['category'] as String,
+    title: j['title'] as String,
+    shortTeaser: j['shortTeaser'] as String,
+    fullStory: j['fullStory'] as String,
+    accent: _hex(j['accent'] as String),
+    levelStart: j['levelStart'] as int,
+    levelEnd: j['levelEnd'] as int,
+  );
 
   final String id;
   final int order;
@@ -77,11 +77,8 @@ class Cell {
 
 class PlacedWord {
   PlacedWord({required this.word, required this.horizontal, required this.row, required this.col, required Dialect dialect})
-      : glyphs = KurdishText.glyphs(word) {
-    cells = [
-      for (var i = 0; i < glyphs.length; i++)
-        horizontal ? Cell(row, col + (dialect.isRtl ? -i : i)) : Cell(row + i, col),
-    ];
+    : glyphs = KurdishText.glyphs(word) {
+    cells = [for (var i = 0; i < glyphs.length; i++) horizontal ? Cell(row, col + (dialect.isRtl ? -i : i)) : Cell(row + i, col)];
   }
 
   final String word;
@@ -111,20 +108,18 @@ class Level {
   }
 
   factory Level.fromJson(Map<String, dynamic> j, Dialect d) => Level(
-        number: j['n'] as int,
-        phaseId: j['phase'] as String,
-        letters: (j['letters'] as List).cast<String>(),
-        rows: j['rows'] as int,
-        cols: j['cols'] as int,
-        words: [
-          for (final w in (j['words'] as List).cast<Map<String, dynamic>>())
-            PlacedWord(word: w['w'] as String, horizontal: w['d'] == 'H', row: w['r'] as int, col: w['c'] as int, dialect: d),
-        ],
-        bonus: (j['bonus'] as List).cast<String>().toSet(),
-        starCells: [
-          for (final s in ((j['stars'] as List?) ?? const []).cast<Map<String, dynamic>>()) Cell(s['r'] as int, s['c'] as int),
-        ],
-      );
+    number: j['n'] as int,
+    phaseId: j['phase'] as String,
+    letters: (j['letters'] as List).cast<String>(),
+    rows: j['rows'] as int,
+    cols: j['cols'] as int,
+    words: [
+      for (final w in (j['words'] as List).cast<Map<String, dynamic>>())
+        PlacedWord(word: w['w'] as String, horizontal: w['d'] == 'H', row: w['r'] as int, col: w['c'] as int, dialect: d),
+    ],
+    bonus: (j['bonus'] as List).cast<String>().toSet(),
+    starCells: [for (final s in ((j['stars'] as List?) ?? const []).cast<Map<String, dynamic>>()) Cell(s['r'] as int, s['c'] as int)],
+  );
 
   final int number;
   final String phaseId;

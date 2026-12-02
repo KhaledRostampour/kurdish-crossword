@@ -68,7 +68,10 @@ class _WordPreviewState extends State<WordPreview> with SingleTickerProviderStat
         if (_c.isCompleted && widget.mood != PreviewMood.typing) opacity = 0;
         return Opacity(
           opacity: visible ? opacity.clamp(0.0, 1.0) : 0,
-          child: Transform.translate(offset: Offset(dx, 0), child: Transform.scale(scale: scale, child: child)),
+          child: Transform.translate(
+            offset: Offset(dx, 0),
+            child: Transform.scale(scale: scale, child: child),
+          ),
         );
       },
       child: Container(

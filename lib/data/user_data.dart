@@ -5,17 +5,17 @@ import '../core/l10n/dialect.dart';
 /// Mid-level autosave.
 class ActiveLevel {
   ActiveLevel({required this.n, Set<String>? solved, Set<String>? revealed, List<String>? bonus, this.birdCell})
-      : solved = solved ?? {},
-        revealed = revealed ?? {},
-        bonus = bonus ?? [];
+    : solved = solved ?? {},
+      revealed = revealed ?? {},
+      bonus = bonus ?? [];
 
   factory ActiveLevel.fromJson(Map<String, dynamic> j) => ActiveLevel(
-        n: j['n'] as int,
-        solved: ((j['solved'] as List?) ?? []).cast<String>().toSet(),
-        revealed: ((j['revealed'] as List?) ?? []).cast<String>().toSet(),
-        bonus: ((j['bonus'] as List?) ?? []).cast<String>(),
-        birdCell: j['bird'] as String?,
-      );
+    n: j['n'] as int,
+    solved: ((j['solved'] as List?) ?? []).cast<String>().toSet(),
+    revealed: ((j['revealed'] as List?) ?? []).cast<String>().toSet(),
+    bonus: ((j['bonus'] as List?) ?? []).cast<String>(),
+    birdCell: j['bird'] as String?,
+  );
 
   int n;
   Set<String> solved;
@@ -23,13 +23,7 @@ class ActiveLevel {
   List<String> bonus;
   String? birdCell;
 
-  Map<String, dynamic> toJson() => {
-        'n': n,
-        'solved': solved.toList(),
-        'revealed': revealed.toList(),
-        'bonus': bonus,
-        'bird': birdCell,
-      };
+  Map<String, dynamic> toJson() => {'n': n, 'solved': solved.toList(), 'revealed': revealed.toList(), 'bonus': bonus, 'bird': birdCell};
 }
 
 /// Independent progress per dialect.
@@ -64,19 +58,19 @@ class DialectProgress {
   int chestsOpened = 0;
 
   Map<String, dynamic> toJson() => {
-        'level': level,
-        'bonusJar': bonusJar,
-        'active': active?.toJson(),
-        'daily': daily?.toJson(),
-        'dailyDate': dailyDate,
-        'postcards': postcards.toList(),
-        'introsSeen': introsSeen.toList(),
-        'dailyDates': dailyDates.toList(),
-        'wordsFound': wordsFound,
-        'bonusFound': bonusFound,
-        'birds': birds,
-        'chestsOpened': chestsOpened,
-      };
+    'level': level,
+    'bonusJar': bonusJar,
+    'active': active?.toJson(),
+    'daily': daily?.toJson(),
+    'dailyDate': dailyDate,
+    'postcards': postcards.toList(),
+    'introsSeen': introsSeen.toList(),
+    'dailyDates': dailyDates.toList(),
+    'wordsFound': wordsFound,
+    'bonusFound': bonusFound,
+    'birds': birds,
+    'chestsOpened': chestsOpened,
+  };
 }
 
 /// Whole persisted player document. Currency, entitlements and settings are shared
@@ -152,32 +146,32 @@ class UserData {
   DialectProgress prog(Dialect d) => progress.putIfAbsent(d, DialectProgress.new);
 
   Map<String, dynamic> toJson() => {
-        'dialect': dialect?.name,
-        'stars': stars,
-        'gems': gems,
-        'hints': hints,
-        'hammers': hammers,
-        'rockets': rockets,
-        'adFree': adFree,
-        'sfx': sfx,
-        'music': music,
-        'haptics': haptics,
-        'reminder': reminder,
-        'nickname': nickname,
-        'avatar': avatar,
-        'welcomeClaimed': welcomeClaimed,
-        'rated': rated,
-        'tutorials': tutorials.toList(),
-        'mysteryReadyAt': mysteryReadyAt,
-        'eventDate': eventDate,
-        'eventLevels': eventLevels,
-        'eventClaimed': eventClaimed,
-        'levelsSinceAd': levelsSinceAd,
-        'levelsSinceSponsor': levelsSinceSponsor,
-        'lastInterruptMs': lastInterruptMs,
-        'totalLevels': totalLevels,
-        'progress': {for (final e in progress.entries) e.key.name: e.value.toJson()},
-      };
+    'dialect': dialect?.name,
+    'stars': stars,
+    'gems': gems,
+    'hints': hints,
+    'hammers': hammers,
+    'rockets': rockets,
+    'adFree': adFree,
+    'sfx': sfx,
+    'music': music,
+    'haptics': haptics,
+    'reminder': reminder,
+    'nickname': nickname,
+    'avatar': avatar,
+    'welcomeClaimed': welcomeClaimed,
+    'rated': rated,
+    'tutorials': tutorials.toList(),
+    'mysteryReadyAt': mysteryReadyAt,
+    'eventDate': eventDate,
+    'eventLevels': eventLevels,
+    'eventClaimed': eventClaimed,
+    'levelsSinceAd': levelsSinceAd,
+    'levelsSinceSponsor': levelsSinceSponsor,
+    'lastInterruptMs': lastInterruptMs,
+    'totalLevels': totalLevels,
+    'progress': {for (final e in progress.entries) e.key.name: e.value.toJson()},
+  };
 
   UserData copy() => UserData.fromJson(jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>);
 }

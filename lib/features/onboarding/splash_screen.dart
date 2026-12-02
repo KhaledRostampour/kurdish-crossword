@@ -30,19 +30,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     final u = ref.read(userProvider);
     ref.read(sponsorConfigProvider.future).ignore();
     try {
-      await Future.wait([
-        ref.read(contentProvider(Dialect.sorani).future),
-        ref.read(contentProvider(Dialect.kurmanji).future),
-      ]);
+      await Future.wait([ref.read(contentProvider(Dialect.sorani).future), ref.read(contentProvider(Dialect.kurmanji).future)]);
     } catch (e) {
       debugPrint('content load failed: $e');
     }
     final wait = const Duration(milliseconds: 1700) - DateTime.now().difference(started);
     if (wait > Duration.zero) await Future.delayed(wait);
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
-      FadeScaleRoute(child: u.dialect == null ? const DialectSelectScreen() : const HomeScreen(), duration: const Duration(milliseconds: 700)),
-    );
+    Navigator.of(
+      context,
+    ).pushReplacement(FadeScaleRoute(child: u.dialect == null ? const DialectSelectScreen() : const HomeScreen(), duration: const Duration(milliseconds: 700)));
   }
 
   @override
@@ -54,51 +51,42 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Stack(fit: StackFit.expand, children: [
-        const PhaseBackdrop(asset: 'assets/images/ui/splash.jpg', accent: Color(0xFF2C6E63)),
-        const DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0x00000000), Color(0x99000000)],
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const PhaseBackdrop(asset: 'assets/images/ui/splash.jpg', accent: Color(0xFF2C6E63)),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x00000000), Color(0x99000000)]),
             ),
           ),
-        ),
-        const AmbientParticles(),
-        Center(
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (_, __) {
-              final t = Curves.easeOutBack.transform(_c.value.clamp(0.0, 1.0));
-              return Opacity(
-                opacity: _c.value.clamp(0.0, 1.0),
-                child: Transform.scale(
-                  scale: 0.8 + 0.2 * t,
-                  child: const BrandLogo(size: 1),
-                ),
-              );
-            },
-          ),
-        ),
-        Positioned(
-          left: 60,
-          right: 60,
-          bottom: 70,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(6),
+          const AmbientParticles(),
+          Center(
             child: AnimatedBuilder(
               animation: _c,
-              builder: (_, __) => LinearProgressIndicator(
-                value: _c.value,
-                minHeight: 6,
-                backgroundColor: Colors.white24,
-                color: AppColors.gold,
+              builder: (_, __) {
+                final t = Curves.easeOutBack.transform(_c.value.clamp(0.0, 1.0));
+                return Opacity(
+                  opacity: _c.value.clamp(0.0, 1.0),
+                  child: Transform.scale(scale: 0.8 + 0.2 * t, child: const BrandLogo(size: 1)),
+                );
+              },
+            ),
+          ),
+          Positioned(
+            left: 60,
+            right: 60,
+            bottom: 70,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: AnimatedBuilder(
+                animation: _c,
+                builder: (_, __) => LinearProgressIndicator(value: _c.value, minHeight: 6, backgroundColor: Colors.white24, color: AppColors.gold),
               ),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -110,33 +98,36 @@ class BrandLogo extends StatelessWidget {
   final bool showSorani;
   @override
   Widget build(BuildContext context) {
-    return Column(mainAxisSize: MainAxisSize.min, children: [
-      const _SpinningSun(size: 92),
-      const SizedBox(height: 6),
-      Text(
-        'Peyvistan',
-        style: TextStyle(
-          fontFamily: 'Nunito',
-          fontSize: 50 * size,
-          fontWeight: FontWeight.w900,
-          color: Colors.white,
-          letterSpacing: 1,
-          shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 14, offset: Offset(0, 3))],
-        ),
-      ),
-      if (showSorani)
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const _SpinningSun(size: 92),
+        const SizedBox(height: 6),
         Text(
-          'پەیڤستان',
-          textDirection: TextDirection.rtl,
+          'Peyvistan',
           style: TextStyle(
-            fontFamily: 'Vazirmatn',
-            fontSize: 30 * size,
-            fontWeight: FontWeight.w800,
-            color: const Color(0xFFFFE08A),
-            shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 10)],
+            fontFamily: 'Nunito',
+            fontSize: 50 * size,
+            fontWeight: FontWeight.w900,
+            color: Colors.white,
+            letterSpacing: 1,
+            shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 14, offset: Offset(0, 3))],
           ),
         ),
-    ]);
+        if (showSorani)
+          Text(
+            'پەیڤستان',
+            textDirection: TextDirection.rtl,
+            style: TextStyle(
+              fontFamily: 'Vazirmatn',
+              fontSize: 30 * size,
+              fontWeight: FontWeight.w800,
+              color: const Color(0xFFFFE08A),
+              shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 10)],
+            ),
+          ),
+      ],
+    );
   }
 }
 
@@ -157,7 +148,7 @@ class _SpinningSunState extends State<_SpinningSun> with SingleTickerProviderSta
 
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: _c,
-        builder: (_, __) => SunMark(size: widget.size, rotation: _c.value * 6.283),
-      );
+    animation: _c,
+    builder: (_, __) => SunMark(size: widget.size, rotation: _c.value * 6.283),
+  );
 }

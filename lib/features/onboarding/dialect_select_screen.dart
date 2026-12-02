@@ -26,67 +26,72 @@ class DialectSelectScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      body: Stack(fit: StackFit.expand, children: [
-        const PhaseBackdrop(asset: 'assets/images/ui/splash.jpg', dim: 0.55, accent: Color(0xFF2C6E63)),
-        const AmbientParticles(),
-        SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 22),
-            child: Column(children: [
-              const SizedBox(height: 18),
-              const BrandLogo(size: 0.8),
-              const SizedBox(height: 18),
-              const Text(
-                S.chooseDialectSorani,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
-                style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 21, fontWeight: FontWeight.w900),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          const PhaseBackdrop(asset: 'assets/images/ui/splash.jpg', dim: 0.55, accent: Color(0xFF2C6E63)),
+          const AmbientParticles(),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 22),
+              child: Column(
+                children: [
+                  const SizedBox(height: 18),
+                  const BrandLogo(size: 0.8),
+                  const SizedBox(height: 18),
+                  const Text(
+                    S.chooseDialectSorani,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 21, fontWeight: FontWeight.w900),
+                  ),
+                  const Text(
+                    S.chooseDialectKurmanji,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    style: TextStyle(fontFamily: 'Nunito', fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white70),
+                  ),
+                  const Spacer(),
+                  _DialectCard(
+                    title: 'سۆرانی',
+                    subtitle: 'کوردیی ناوەندی • ئەلفوبێی عەرەبی',
+                    hint: 'لە ڕاستەوە بۆ چەپ',
+                    sample: 'کوردستان',
+                    rtl: true,
+                    color: const Color(0xFFB0412E),
+                    onTap: () => _pick(context, ref, Dialect.sorani),
+                  ),
+                  const SizedBox(height: 16),
+                  _DialectCard(
+                    title: 'Kurmancî',
+                    subtitle: 'Kurdiya Bakur • Alfabeya Latînî',
+                    hint: 'Ji çepê ber bi rastê',
+                    sample: 'KURDISTAN',
+                    rtl: false,
+                    color: const Color(0xFF2F6E5E),
+                    onTap: () => _pick(context, ref, Dialect.kurmanji),
+                  ),
+                  const Spacer(),
+                  const Text(
+                    S.switchLaterSorani,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 13, color: Colors.white70, height: 1.6),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    S.switchLaterKurmanji,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    style: TextStyle(fontFamily: 'Nunito', fontSize: 13, color: Colors.white70, height: 1.5),
+                  ),
+                  const SizedBox(height: 16),
+                ],
               ),
-              const Text(
-                S.chooseDialectKurmanji,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.ltr,
-                style: TextStyle(fontFamily: 'Nunito', fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white70),
-              ),
-              const Spacer(),
-              _DialectCard(
-                title: 'سۆرانی',
-                subtitle: 'کوردیی ناوەندی • ئەلفوبێی عەرەبی',
-                hint: 'لە ڕاستەوە بۆ چەپ',
-                sample: 'کوردستان',
-                rtl: true,
-                color: const Color(0xFFB0412E),
-                onTap: () => _pick(context, ref, Dialect.sorani),
-              ),
-              const SizedBox(height: 16),
-              _DialectCard(
-                title: 'Kurmancî',
-                subtitle: 'Kurdiya Bakur • Alfabeya Latînî',
-                hint: 'Ji çepê ber bi rastê',
-                sample: 'KURDISTAN',
-                rtl: false,
-                color: const Color(0xFF2F6E5E),
-                onTap: () => _pick(context, ref, Dialect.kurmanji),
-              ),
-              const Spacer(),
-              const Text(
-                S.switchLaterSorani,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.rtl,
-                style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 13, color: Colors.white70, height: 1.6),
-              ),
-              const SizedBox(height: 4),
-              const Text(
-                S.switchLaterKurmanji,
-                textAlign: TextAlign.center,
-                textDirection: TextDirection.ltr,
-                style: TextStyle(fontFamily: 'Nunito', fontSize: 13, color: Colors.white70, height: 1.5),
-              ),
-              const SizedBox(height: 16),
-            ]),
+            ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -122,31 +127,52 @@ class _DialectCard extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(20),
-            child: Column(children: [
-              KilimStrip(height: 8, colors: [color, AppColors.gold, const Color(0xFF2F6E5E)]),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
-                child: Row(children: [
-                  Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(title, style: TextStyle(fontFamily: font, fontSize: 32, fontWeight: FontWeight.w900, color: AppColors.brown)),
-                      Text(subtitle, style: TextStyle(fontFamily: font, fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.brownSoft)),
-                      const SizedBox(height: 4),
-                      Row(children: [
-                        Icon(rtl ? Icons.format_textdirection_r_to_l_rounded : Icons.format_textdirection_l_to_r_rounded, size: 18, color: color),
-                        const SizedBox(width: 4),
-                        Text(hint, style: TextStyle(fontFamily: font, fontSize: 13, fontWeight: FontWeight.w800, color: color)),
-                      ]),
-                    ]),
+            child: Column(
+              children: [
+                KilimStrip(height: 8, colors: [color, AppColors.gold, const Color(0xFF2F6E5E)]),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(18, 14, 18, 16),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              title,
+                              style: TextStyle(fontFamily: font, fontSize: 32, fontWeight: FontWeight.w900, color: AppColors.brown),
+                            ),
+                            Text(
+                              subtitle,
+                              style: TextStyle(fontFamily: font, fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.brownSoft),
+                            ),
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                Icon(rtl ? Icons.format_textdirection_r_to_l_rounded : Icons.format_textdirection_l_to_r_rounded, size: 18, color: color),
+                                const SizedBox(width: 4),
+                                Text(
+                                  hint,
+                                  style: TextStyle(fontFamily: font, fontSize: 13, fontWeight: FontWeight.w800, color: color),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+                        child: Text(
+                          sample,
+                          style: TextStyle(fontFamily: font, fontSize: rtl ? 18 : 14, fontWeight: FontWeight.w900, color: Colors.white),
+                        ),
+                      ),
+                    ],
                   ),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-                    child: Text(sample, style: TextStyle(fontFamily: font, fontSize: rtl ? 18 : 14, fontWeight: FontWeight.w900, color: Colors.white)),
-                  ),
-                ]),
-              ),
-            ]),
+                ),
+              ],
+            ),
           ),
         ),
       ),

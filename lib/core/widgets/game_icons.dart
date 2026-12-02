@@ -41,10 +41,13 @@ class _StarPainter extends CustomPainter {
     );
     final hi = star(r * 0.62, r * 0.28).shift(Offset(-r * 0.05, -r * 0.08));
     canvas.drawPath(hi, Paint()..color = const Color(0x55FFFFFF));
-    canvas.drawPath(outer, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = r * 0.07
-      ..color = const Color(0xFFD98200));
+    canvas.drawPath(
+      outer,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.07
+        ..color = const Color(0xFFD98200),
+    );
   }
 
   @override
@@ -84,10 +87,13 @@ class _GemPainter extends CustomPainter {
     for (final f in facets) {
       canvas.drawPath(Path()..addPolygon(f.$1, true), Paint()..color = f.$2);
     }
-    canvas.drawPath(outline, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.05
-      ..color = const Color(0xFF0E7A6B));
+    canvas.drawPath(
+      outline,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.05
+        ..color = const Color(0xFF0E7A6B),
+    );
     canvas.drawCircle(Offset(w * 0.36, h * 0.28), w * 0.06, Paint()..color = Colors.white.withValues(alpha: 0.9));
   }
 
@@ -134,10 +140,14 @@ class _BirdPainter extends CustomPainter {
     canvas.drawPath(tail, shade);
     canvas.drawPath(body.shift(Offset(0, h * 0.03)), shade);
     canvas.drawPath(
-        body,
-        Paint()
-          ..shader = LinearGradient(colors: [Color.lerp(color, Colors.white, 0.45)!, color], begin: Alignment.topCenter, end: Alignment.bottomCenter)
-              .createShader(Offset.zero & s));
+      body,
+      Paint()
+        ..shader = LinearGradient(
+          colors: [Color.lerp(color, Colors.white, 0.45)!, color],
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ).createShader(Offset.zero & s),
+    );
     canvas.drawPath(wing, Paint()..color = Color.lerp(color, Colors.orange.shade900, 0.25)!);
     canvas.drawCircle(Offset(w * 0.76, h * 0.33), w * 0.035, Paint()..color = const Color(0xFF2B1B0E));
   }
@@ -193,14 +203,20 @@ class _GiftPainter extends CustomPainter {
       ..close();
     canvas.drawPath(bowL, bow);
     canvas.drawPath(bowR, bow);
-    canvas.drawPath(bowL, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.015
-      ..color = rDark);
-    canvas.drawPath(bowR, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.015
-      ..color = rDark);
+    canvas.drawPath(
+      bowL,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.015
+        ..color = rDark,
+    );
+    canvas.drawPath(
+      bowR,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.015
+        ..color = rDark,
+    );
     canvas.drawCircle(Offset(w * 0.5, h * 0.29), w * 0.05, Paint()..color = rDark);
     canvas.restore();
   }
@@ -238,10 +254,14 @@ class _SunPainter extends CustomPainter {
     p.close();
     canvas.drawPath(p, Paint()..color = color);
     canvas.drawCircle(c, r * 0.5, Paint()..color = Color.lerp(color, Colors.white, 0.25)!);
-    canvas.drawCircle(c, r * 0.5, Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = r * 0.05
-      ..color = Color.lerp(color, Colors.orange.shade900, 0.3)!);
+    canvas.drawCircle(
+      c,
+      r * 0.5,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.05
+        ..color = Color.lerp(color, Colors.orange.shade900, 0.3)!,
+    );
   }
 
   @override
@@ -254,8 +274,11 @@ class KilimStrip extends StatelessWidget {
   final double height;
   final List<Color> colors;
   @override
-  Widget build(BuildContext context) =>
-      SizedBox(height: height, width: double.infinity, child: CustomPaint(painter: _KilimPainter(colors)));
+  Widget build(BuildContext context) => SizedBox(
+    height: height,
+    width: double.infinity,
+    child: CustomPaint(painter: _KilimPainter(colors)),
+  );
 }
 
 class _KilimPainter extends CustomPainter {

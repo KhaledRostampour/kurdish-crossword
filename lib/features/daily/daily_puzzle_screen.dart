@@ -43,101 +43,141 @@ class DailyPuzzleScreen extends ConsumerWidget {
       child: Scaffold(
         backgroundColor: AppColors.night,
         body: SafeArea(
-          child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-              child: Row(children: [
-                RoundButton(icon: d.isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
-                Expanded(child: Center(child: Text(s.dailyPuzzle, style: AppTheme.title(d, 24)))),
-                const SizedBox(width: 52),
-              ]),
-            ),
-            const SizedBox(height: 12),
-            Container(
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(20)),
-              child: Column(children: [
-                Row(children: [
-                  const Icon(Icons.local_fire_department_rounded, color: AppColors.ruby),
-                  const SizedBox(width: 6),
-                  Text(s.daysStreak(streak), style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 18)),
-                  const Spacer(),
-                  Text('${KurdishText.number(now.year, d)} / ${KurdishText.number(now.month, d)}',
-                      style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800)),
-                ]),
-                const SizedBox(height: 10),
-                Directionality(
-                  textDirection: d.textDirection,
-                  child: GridView.count(
-                    crossAxisCount: 7,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    mainAxisSpacing: 6,
-                    crossAxisSpacing: 6,
-                    children: [
-                      for (final w in s.weekdaysShort)
-                        Center(child: Text(w, style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w900, fontSize: 12))),
-                      for (var i = 0; i < lead; i++) const SizedBox(),
-                      for (var day = 1; day <= daysInMonth; day++) _DayCell(day: day, now: now, solved: p.dailyDates.contains(dayKey(DateTime(now.year, now.month, day)))),
-                    ],
-                  ),
-                ),
-              ]),
-            ),
-            const SizedBox(height: 14),
-            Text(s.monthlyTrophies, style: AppTheme.title(d, 18)),
-            const SizedBox(height: 8),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (final t in trophyDays)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Column(children: [
-                    Opacity(
-                      opacity: solvedThisMonth >= t ? 1 : 0.4,
-                      child: Icon(Icons.emoji_events_rounded, size: 46, color: solvedThisMonth >= t ? AppColors.gold : Colors.white),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+                child: Row(
+                  children: [
+                    RoundButton(icon: d.isRtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
+                    Expanded(
+                      child: Center(child: Text(s.dailyPuzzle, style: AppTheme.title(d, 24))),
                     ),
-                    Text(s.daysStreak(t), style: const TextStyle(fontWeight: FontWeight.w800)),
-                  ]),
-                ),
-            ]),
-            const Spacer(),
-            if (!unlocked)
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(s.dailyLocked, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-              )
-            else if (doneToday)
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(children: [
-                  Text(s.dailySolved, style: AppTheme.title(d, 20)),
-                  Text(s.dailyCome, style: const TextStyle(color: Colors.white70)),
-                ]),
-              )
-            else
-              Padding(
-                padding: const EdgeInsets.only(bottom: 30),
-                child: GlossyButton(
-                  label: s.play,
-                  width: 240,
-                  pulse: true,
-                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                    const StarIcon(size: 22),
-                    Text(' ${KurdishText.number(Economy.dailyReward, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
-                  ]),
-                  onTap: () async {
-                    await Navigator.of(context).push(FadeScaleRoute(child: GameplayScreen(content: content, levelNumber: 1, daily: true)));
-                    final pp = ref.read(userProvider).prog(d);
-                    final month = dayKey(DateTime.now()).substring(0, 7);
-                    final count = pp.dailyDates.where((k) => k.startsWith(month)).length;
-                    if (trophyDays.contains(count) && pp.dailyDates.contains(dayKey(DateTime.now())) && context.mounted) {
-                      await showRewardReveal(context, reward: Reward(stars: count * 10, gems: count), title: s.monthlyTrophies, boxColor: AppColors.gold);
-                    }
-                  },
+                    const SizedBox(width: 52),
+                  ],
                 ),
               ),
-          ]),
+              const SizedBox(height: 12),
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(20)),
+                child: Column(
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.local_fire_department_rounded, color: AppColors.ruby),
+                        const SizedBox(width: 6),
+                        Text(
+                          s.daysStreak(streak),
+                          style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 18),
+                        ),
+                        const Spacer(),
+                        Text(
+                          '${KurdishText.number(now.year, d)} / ${KurdishText.number(now.month, d)}',
+                          style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Directionality(
+                      textDirection: d.textDirection,
+                      child: GridView.count(
+                        crossAxisCount: 7,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        mainAxisSpacing: 6,
+                        crossAxisSpacing: 6,
+                        children: [
+                          for (final w in s.weekdaysShort)
+                            Center(
+                              child: Text(
+                                w,
+                                style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w900, fontSize: 12),
+                              ),
+                            ),
+                          for (var i = 0; i < lead; i++) const SizedBox(),
+                          for (var day = 1; day <= daysInMonth; day++)
+                            _DayCell(day: day, now: now, solved: p.dailyDates.contains(dayKey(DateTime(now.year, now.month, day)))),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(s.monthlyTrophies, style: AppTheme.title(d, 18)),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final t in trophyDays)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Column(
+                        children: [
+                          Opacity(
+                            opacity: solvedThisMonth >= t ? 1 : 0.4,
+                            child: Icon(Icons.emoji_events_rounded, size: 46, color: solvedThisMonth >= t ? AppColors.gold : Colors.white),
+                          ),
+                          Text(s.daysStreak(t), style: const TextStyle(fontWeight: FontWeight.w800)),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+              const Spacer(),
+              if (!unlocked)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(
+                    s.dailyLocked,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  ),
+                )
+              else if (doneToday)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    children: [
+                      Text(s.dailySolved, style: AppTheme.title(d, 20)),
+                      Text(s.dailyCome, style: const TextStyle(color: Colors.white70)),
+                    ],
+                  ),
+                )
+              else
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 30),
+                  child: GlossyButton(
+                    label: s.play,
+                    width: 240,
+                    pulse: true,
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const StarIcon(size: 22),
+                        Text(' ${KurdishText.number(Economy.dailyReward, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+                      ],
+                    ),
+                    onTap: () async {
+                      await Navigator.of(context).push(FadeScaleRoute(child: GameplayScreen(content: content, levelNumber: 1, daily: true)));
+                      final pp = ref.read(userProvider).prog(d);
+                      final month = dayKey(DateTime.now()).substring(0, 7);
+                      final count = pp.dailyDates.where((k) => k.startsWith(month)).length;
+                      if (trophyDays.contains(count) && pp.dailyDates.contains(dayKey(DateTime.now())) && context.mounted) {
+                        await showRewardReveal(
+                          context,
+                          reward: Reward(stars: count * 10, gems: count),
+                          title: s.monthlyTrophies,
+                          boxColor: AppColors.gold,
+                        );
+                      }
+                    },
+                  ),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -162,8 +202,10 @@ class _DayCell extends ConsumerWidget {
       alignment: Alignment.center,
       child: solved
           ? const Icon(Icons.check_rounded, color: Colors.white, size: 18)
-          : Text(KurdishText.number(day, d),
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: day > now.day ? AppColors.brownSoft.withValues(alpha: 0.5) : AppColors.brown)),
+          : Text(
+              KurdishText.number(day, d),
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: day > now.day ? AppColors.brownSoft.withValues(alpha: 0.5) : AppColors.brown),
+            ),
     );
   }
 }

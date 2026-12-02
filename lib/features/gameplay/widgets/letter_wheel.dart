@@ -43,10 +43,8 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
   late List<int> _slotOf = List.generate(widget.letters.length, (i) => i);
   late List<double> _fromAngle = _angles();
   late List<double> _toAngle = _angles();
-  late final AnimationController _shuffleC =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 380));
-  late final AnimationController _demoC =
-      AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..repeat();
+  late final AnimationController _shuffleC = AnimationController(vsync: this, duration: const Duration(milliseconds: 380));
+  late final AnimationController _demoC = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..repeat();
   final List<int> _sel = [];
   Offset? _finger;
 
@@ -187,51 +185,47 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
             animation: _shuffleC,
             builder: (context, _) {
               final angles = _currentAngles();
-              return Stack(clipBehavior: Clip.none, children: [
-                // frosted disc
-                Positioned.fill(
-                  child: ClipOval(
-                    child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          gradient: RadialGradient(
-                            colors: [Colors.white.withValues(alpha: 0.86), Colors.white.withValues(alpha: 0.70)],
+              return Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  // frosted disc
+                  Positioned.fill(
+                    child: ClipOval(
+                      child: BackdropFilter(
+                        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: RadialGradient(colors: [Colors.white.withValues(alpha: 0.86), Colors.white.withValues(alpha: 0.70)]),
+                            border: Border.all(color: Colors.white.withValues(alpha: 0.9), width: 2),
                           ),
-                          border: Border.all(color: Colors.white.withValues(alpha: 0.9), width: 2),
                         ),
                       ),
                     ),
                   ),
-                ),
-                Positioned.fill(
-                  child: CustomPaint(
-                    painter: _LinePainter(
-                      points: [for (final i in _sel) _pos(i, angles)],
-                      finger: _finger,
-                      color: widget.accent,
-                      width: _node * 0.2,
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: _LinePainter(points: [for (final i in _sel) _pos(i, angles)], finger: _finger, color: widget.accent, width: _node * 0.2),
                     ),
                   ),
-                ),
-                for (var i = 0; i < n; i++) _letterNode(i, angles),
-                if (widget.demo != null && widget.demo!.length > 1 && _sel.isEmpty) _ghost(angles),
-                // center shuffle button
-                Positioned(
-                  left: s / 2 - s * 0.11,
-                  top: s / 2 - s * 0.11,
-                  width: s * 0.22,
-                  height: s * 0.22,
-                  child: GestureDetector(
-                    onTap: widget.enabled ? widget.onShuffle : null,
-                    child: Container(
-                      decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.ink.withValues(alpha: 0.06)),
-                      child: Icon(Icons.shuffle_rounded, color: AppColors.ink.withValues(alpha: 0.45), size: s * 0.12),
+                  for (var i = 0; i < n; i++) _letterNode(i, angles),
+                  if (widget.demo != null && widget.demo!.length > 1 && _sel.isEmpty) _ghost(angles),
+                  // center shuffle button
+                  Positioned(
+                    left: s / 2 - s * 0.11,
+                    top: s / 2 - s * 0.11,
+                    width: s * 0.22,
+                    height: s * 0.22,
+                    child: GestureDetector(
+                      onTap: widget.enabled ? widget.onShuffle : null,
+                      child: Container(
+                        decoration: BoxDecoration(shape: BoxShape.circle, color: AppColors.ink.withValues(alpha: 0.06)),
+                        child: Icon(Icons.shuffle_rounded, color: AppColors.ink.withValues(alpha: 0.45), size: s * 0.12),
+                      ),
                     ),
                   ),
-                ),
-              ]);
+                ],
+              );
             },
           ),
         ),
@@ -249,21 +243,23 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
         final k = seg.floor().clamp(0, pts.length - 2);
         final p = Offset.lerp(pts[k], pts[k + 1], Curves.easeInOut.transform(seg - k))!;
         final trail = [...pts.take(k + 1), p];
-        return Stack(children: [
-          Positioned.fill(
-            child: CustomPaint(
-              painter: _LinePainter(points: trail, finger: null, color: widget.accent.withValues(alpha: 0.45), width: _node * 0.16),
+        return Stack(
+          children: [
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _LinePainter(points: trail, finger: null, color: widget.accent.withValues(alpha: 0.45), width: _node * 0.16),
+              ),
             ),
-          ),
-          Positioned(
-            left: p.dx - 4,
-            top: p.dy - 4,
-            child: Opacity(
-              opacity: _demoC.value > 0.92 ? 0 : 1,
-              child: const Icon(Icons.touch_app_rounded, size: 52, color: Colors.white, shadows: [Shadow(blurRadius: 8)]),
+            Positioned(
+              left: p.dx - 4,
+              top: p.dy - 4,
+              child: Opacity(
+                opacity: _demoC.value > 0.92 ? 0 : 1,
+                child: const Icon(Icons.touch_app_rounded, size: 52, color: Colors.white, shadows: [Shadow(blurRadius: 8)]),
+              ),
             ),
-          ),
-        ]);
+          ],
+        );
       },
     );
   }
@@ -292,8 +288,7 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
           child: Text(
             widget.letters[i],
             textDirection: widget.dialect.textDirection,
-            style: AppTheme.tile(widget.dialect, node * (widget.dialect.isRtl ? 0.58 : 0.62),
-                color: selected ? Colors.white : AppColors.ink),
+            style: AppTheme.tile(widget.dialect, node * (widget.dialect.isRtl ? 0.58 : 0.62), color: selected ? Colors.white : AppColors.ink),
           ),
         ),
       ),

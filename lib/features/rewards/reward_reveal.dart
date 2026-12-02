@@ -23,11 +23,11 @@ class Reward {
   Reward operator *(int k) => Reward(stars: stars * k, gems: gems * k, hints: hints * k, hammers: hammers * k, rockets: rockets * k);
 
   static Reward random(math.Random r, {int tier = 1}) => Reward(
-        stars: (20 + r.nextInt(25)) * tier,
-        gems: r.nextDouble() < 0.6 ? (2 + r.nextInt(4)) * tier : 0,
-        hints: r.nextDouble() < 0.35 ? 1 : 0,
-        hammers: r.nextDouble() < 0.2 ? 1 : 0,
-      );
+    stars: (20 + r.nextInt(25)) * tier,
+    gems: r.nextDouble() < 0.6 ? (2 + r.nextInt(4)) * tier : 0,
+    hints: r.nextDouble() < 0.35 ? 1 : 0,
+    hammers: r.nextDouble() < 0.2 ? 1 : 0,
+  );
 }
 
 void applyReward(WidgetRef ref, Reward r) {
@@ -49,27 +49,35 @@ class RewardChips extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final d = ref.watch(dialectProvider);
     Widget chip(Widget icon, int v) => Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
-          padding: const EdgeInsets.fromLTRB(8, 6, 12, 6),
-          decoration: BoxDecoration(
-            color: dark ? const Color(0x33000000) : Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: dark ? Colors.white24 : AppColors.creamDeep, width: 2),
+      margin: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      padding: const EdgeInsets.fromLTRB(8, 6, 12, 6),
+      decoration: BoxDecoration(
+        color: dark ? const Color(0x33000000) : Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: dark ? Colors.white24 : AppColors.creamDeep, width: 2),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(width: 30, height: 30, child: Center(child: icon)),
+          const SizedBox(width: 6),
+          Text(
+            '×${KurdishText.number(v, d)}',
+            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: dark ? Colors.white : AppColors.brown),
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            SizedBox(width: 30, height: 30, child: Center(child: icon)),
-            const SizedBox(width: 6),
-            Text('×${KurdishText.number(v, d)}',
-                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 18, color: dark ? Colors.white : AppColors.brown)),
-          ]),
-        );
-    return Wrap(alignment: WrapAlignment.center, children: [
-      if (reward.stars > 0) chip(const StarIcon(size: 28), reward.stars),
-      if (reward.gems > 0) chip(const GemIcon(size: 28), reward.gems),
-      if (reward.hints > 0) chip(const Icon(Icons.lightbulb_rounded, color: AppColors.gold, size: 28), reward.hints),
-      if (reward.hammers > 0) chip(const Icon(Icons.gavel_rounded, color: AppColors.goldDeep, size: 26), reward.hammers),
-      if (reward.rockets > 0) chip(const Icon(Icons.rocket_launch_rounded, color: AppColors.ruby, size: 26), reward.rockets),
-    ]);
+        ],
+      ),
+    );
+    return Wrap(
+      alignment: WrapAlignment.center,
+      children: [
+        if (reward.stars > 0) chip(const StarIcon(size: 28), reward.stars),
+        if (reward.gems > 0) chip(const GemIcon(size: 28), reward.gems),
+        if (reward.hints > 0) chip(const Icon(Icons.lightbulb_rounded, color: AppColors.gold, size: 28), reward.hints),
+        if (reward.hammers > 0) chip(const Icon(Icons.gavel_rounded, color: AppColors.goldDeep, size: 26), reward.hammers),
+        if (reward.rockets > 0) chip(const Icon(Icons.rocket_launch_rounded, color: AppColors.ruby, size: 26), reward.rockets),
+      ],
+    );
   }
 }
 
@@ -124,68 +132,77 @@ class _RewardRevealState extends ConsumerState<_RewardReveal> with TickerProvide
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: _tap,
-        child: Stack(alignment: Alignment.center, children: [
-          // rays
-          AnimatedBuilder(
-            animation: Listenable.merge([_bob, _open]),
-            builder: (_, __) => Transform.rotate(
-              angle: _bob.value * 0.2 + _open.value * 1.5,
-              child: Opacity(
-                opacity: 0.35 + 0.4 * _open.value,
-                child: SunMark(size: 360 + 60 * _open.value, color: const Color(0x55FFC93C)),
-              ),
-            ),
-          ),
-          Column(mainAxisSize: MainAxisSize.min, children: [
-            if (widget.title != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 20),
-                child: Text(widget.title!, style: AppTheme.title(ref.watch(dialectProvider), 30)),
-              ),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            // rays
             AnimatedBuilder(
               animation: Listenable.merge([_bob, _open]),
-              builder: (_, __) {
-                final o = Curves.easeOutBack.transform(_open.value);
-                return Transform.translate(
-                  offset: Offset(0, _opened ? 30 * o : -10 * _bob.value),
-                  child: Transform.scale(
-                    scale: _opened ? 1 - 0.25 * o : 1 + 0.04 * _bob.value,
-                    child: GiftBox(size: 190, color: widget.boxColor, lidOpen: o),
+              builder: (_, __) => Transform.rotate(
+                angle: _bob.value * 0.2 + _open.value * 1.5,
+                child: Opacity(
+                  opacity: 0.35 + 0.4 * _open.value,
+                  child: SunMark(size: 360 + 60 * _open.value, color: const Color(0x55FFC93C)),
+                ),
+              ),
+            ),
+            Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (widget.title != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 20),
+                    child: Text(widget.title!, style: AppTheme.title(ref.watch(dialectProvider), 30)),
                   ),
-                );
-              },
-            ),
-            const SizedBox(height: 12),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 400),
-              child: _opened
-                  ? Column(key: const ValueKey('open'), children: [
-                      FadeTransition(
-                        opacity: _open,
-                        child: ScaleTransition(
-                          scale: CurvedAnimation(parent: _open, curve: Curves.elasticOut),
-                          child: RewardChips(reward: widget.reward, dark: true),
+                AnimatedBuilder(
+                  animation: Listenable.merge([_bob, _open]),
+                  builder: (_, __) {
+                    final o = Curves.easeOutBack.transform(_open.value);
+                    return Transform.translate(
+                      offset: Offset(0, _opened ? 30 * o : -10 * _bob.value),
+                      child: Transform.scale(
+                        scale: _opened ? 1 - 0.25 * o : 1 + 0.04 * _bob.value,
+                        child: GiftBox(size: 190, color: widget.boxColor, lidOpen: o),
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 12),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 400),
+                  child: _opened
+                      ? Column(
+                          key: const ValueKey('open'),
+                          children: [
+                            FadeTransition(
+                              opacity: _open,
+                              child: ScaleTransition(
+                                scale: CurvedAnimation(parent: _open, curve: Curves.elasticOut),
+                                child: RewardChips(reward: widget.reward, dark: true),
+                              ),
+                            ),
+                            const SizedBox(height: 22),
+                            GlossyButton(
+                              label: s.collect,
+                              width: 220,
+                              onTap: () {
+                                applyReward(ref, widget.reward);
+                                ref.read(audioProvider).play(Sfx.coin);
+                                Navigator.of(context).pop();
+                              },
+                            ),
+                          ],
+                        )
+                      : Padding(
+                          key: const ValueKey('tap'),
+                          padding: const EdgeInsets.only(top: 40),
+                          child: Text(s.tapToClaim, style: AppTheme.title(ref.watch(dialectProvider), 22)),
                         ),
-                      ),
-                      const SizedBox(height: 22),
-                      GlossyButton(
-                        label: s.collect,
-                        width: 220,
-                        onTap: () {
-                          applyReward(ref, widget.reward);
-                          ref.read(audioProvider).play(Sfx.coin);
-                          Navigator.of(context).pop();
-                        },
-                      ),
-                    ])
-                  : Padding(
-                      key: const ValueKey('tap'),
-                      padding: const EdgeInsets.only(top: 40),
-                      child: Text(s.tapToClaim, style: AppTheme.title(ref.watch(dialectProvider), 22)),
-                    ),
+                ),
+              ],
             ),
-          ]),
-        ]),
+          ],
+        ),
       ),
     );
   }

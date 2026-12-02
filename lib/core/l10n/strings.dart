@@ -34,8 +34,7 @@ class S {
   String get gems => _s ? 'گەوهەر' : 'Gewher';
   String get free => _s ? 'بێبەرامبەر' : 'Belaş';
   String get comingSoon => _s ? 'بەم زووانە' : 'Di nêz de';
-  String get testModeNote =>
-      _s ? 'دۆخی تاقیکردنەوە: هیچ پارەیەک وەرناگیرێت.' : 'Moda ceribandinê: tu pere nayê girtin.';
+  String get testModeNote => _s ? 'دۆخی تاقیکردنەوە: هیچ پارەیەک وەرناگیرێت.' : 'Moda ceribandinê: tu pere nayê girtin.';
 
   // ---------------------------------------------------------------- home / journey
   String get level => _s ? 'ئاست' : 'Ast';
@@ -44,8 +43,7 @@ class S {
   String levelsRange(int a, int b) => _s ? 'ئاستەکانی ${n(a)} – ${n(b)}' : 'Ast ${n(a)} – ${n(b)}';
   String get journey => _s ? 'گەشت' : 'Rêwîtî';
   String get journeyTitle => _s ? 'گەشتی کوردستان' : 'Rêwîtiya Kurdistanê';
-  String get journeySubtitle =>
-      _s ? 'شوێنەوار، سروشت، شاعیر و کەلەپووری کوردی' : 'Şûnwar, xweza, helbestvan û kelepora kurdî';
+  String get journeySubtitle => _s ? 'شوێنەوار، سروشت، شاعیر و کەلەپووری کوردی' : 'Şûnwar, xweza, helbestvan û kelepora kurdî';
   String get locked => _s ? 'داخراوە' : 'Girtî';
   String get completed => _s ? 'تەواو بوو' : 'Temam bû';
   String get current => _s ? 'ئێستا' : 'Niha';
@@ -62,29 +60,21 @@ class S {
   String get home => _s ? 'سەرەکی' : 'Sereke';
 
   // ---------------------------------------------------------------- tutorial
-  String tutSwipe(String word) =>
-      _s ? 'پیتەکانی وشەی «$word» ڕابکێشە.' : 'Tîpên peyva «$word» bi tiliya xwe bikişîne.';
-  String get tutSwipeAny =>
-      _s ? 'پیتەکان بە یەکەوە ببەستە بۆ دروستکردنی وشە.' : 'Tîpan bi hev ve girê bide û peyvan çêke.';
-  String get tutExtra =>
-      _s ? 'وشەیەکی زیادەت دۆزییەوە! وشە زیادەکان لێرە کۆ دەبنەوە.' : 'Te peyveke zêde dît! Peyvên zêde li vir tên berhevkirin.';
-  String get tutShuffle =>
-      _s ? 'دوگمەی تێکەڵکردن یارمەتیت دەدات وشە زووتر بدۆزیتەوە.' : 'Bişkoka tevlihevkirinê alîkariya te dike ku peyvan zûtir bibînî.';
-  String get tutHint =>
-      _s ? 'ئەگەر گیرت خوارد، گڵۆپ پیتێک ئاشکرا دەکات.' : 'Heke tu asê bimînî, ronahî tîpekê eşkere dike.';
-  String get tutHammer =>
-      _s ? 'چەکوش هەر پیتێک کە بتەوێت ئاشکرای دەکات.' : 'Çakûç her tîpa ku tu bixwazî eşkere dike.';
+  String tutSwipe(String word) => _s ? 'پیتەکانی وشەی «$word» ڕابکێشە.' : 'Tîpên peyva «$word» bi tiliya xwe bikişîne.';
+  String get tutSwipeAny => _s ? 'پیتەکان بە یەکەوە ببەستە بۆ دروستکردنی وشە.' : 'Tîpan bi hev ve girê bide û peyvan çêke.';
+  String get tutExtra => _s ? 'وشەیەکی زیادەت دۆزییەوە! وشە زیادەکان لێرە کۆ دەبنەوە.' : 'Te peyveke zêde dît! Peyvên zêde li vir tên berhevkirin.';
+  String get tutShuffle => _s ? 'دوگمەی تێکەڵکردن یارمەتیت دەدات وشە زووتر بدۆزیتەوە.' : 'Bişkoka tevlihevkirinê alîkariya te dike ku peyvan zûtir bibînî.';
+  String get tutHint => _s ? 'ئەگەر گیرت خوارد، گڵۆپ پیتێک ئاشکرا دەکات.' : 'Heke tu asê bimînî, ronahî tîpekê eşkere dike.';
+  String get tutHammer => _s ? 'چەکوش هەر پیتێک کە بتەوێت ئاشکرای دەکات.' : 'Çakûç her tîpa ku tu bixwazî eşkere dike.';
   String get tutTapTile => _s ? 'بۆ ئاشکراکردنی پیت، دەست لە خانەیەک بدە.' : 'Ji bo eşkerekirina tîpê, li çargoşeyekê bixe.';
-  String get tutBird =>
-      _s ? 'بولبولە زێڕینەکە بگرە! وشەی ئەو خانەیە بدۆزەرەوە.' : 'Bilbila zêrîn bigire! Peyva wê çargoşeyê bibîne.';
+  String get tutBird => _s ? 'بولبولە زێڕینەکە بگرە! وشەی ئەو خانەیە بدۆزەرەوە.' : 'Bilbila zêrîn bigire! Peyva wê çargoşeyê bibîne.';
 
   // ---------------------------------------------------------------- gameplay
   String get shuffle => _s ? 'تێکەڵکردن' : 'Tevlihev';
   String get hint => _s ? 'گڵۆپ' : 'Ronahî';
   String get hammer => _s ? 'چەکوش' : 'Çakûç';
   String get rocket => _s ? 'مووشەک' : 'Roket';
-  String get targetBanner =>
-      _s ? 'لە هەر خانەیەکی بەتاڵ بدە بۆ ئاشکراکردنی پیتەکەی' : 'Li her çargoşeyeke vala bixe da ku tîpa wê derkeve';
+  String get targetBanner => _s ? 'لە هەر خانەیەکی بەتاڵ بدە بۆ ئاشکراکردنی پیتەکەی' : 'Li her çargoşeyeke vala bixe da ku tîpa wê derkeve';
   String get notEnoughStars => _s ? 'ئەستێرەی پێویستت نییە!' : 'Stêrkên te têrê nakin!';
   String get notEnoughGems => _s ? 'گەوهەری پێویستت نییە!' : 'Gewherên te têrê nakin!';
   String get alreadyFound => _s ? 'پێشتر دۆزراوەتەوە' : 'Berê hat dîtin';
@@ -98,8 +88,7 @@ class S {
       ? 'هەر وشەیەکی دروستی کوردی کە لە خشتەکەدا نییە بدۆزەرەوە. هەر ١٠ وشە = +٢٠ ئەستێرە!'
       : 'Her peyveke kurdî ya rast a ku di tabloyê de tune bibîne. Her 10 peyv = +20 stêrk!';
   String get noBonusYet => _s ? 'هێشتا هیچ وشەیەکی زیادەت نەدۆزیوەتەوە' : 'Hêj te tu peyveke zêde nedîtiye';
-  String bonusAvailable(int found, int total) =>
-      _s ? '${n(found)} لە ${n(total)} وشەی شاراوە' : '${n(found)} ji ${n(total)} peyvên veşartî';
+  String bonusAvailable(int found, int total) => _s ? '${n(found)} لە ${n(total)} وشەی شاراوە' : '${n(found)} ji ${n(total)} peyvên veşartî';
 
   // ---------------------------------------------------------------- level complete
   List<String> get praise => _s
@@ -144,8 +133,7 @@ class S {
       : 'Stêrk û gewher alîkariya te dikin ku ronahî, çakûç û gelek tiştên din bi kar bînî. Kêfa xwe bike!';
   String get chestTitle => _s ? 'سندووقی دیاری' : 'Sindoqa diyariyê';
   String get mysteryBox => _s ? 'سندووقی نهێنی' : 'Sindoqa veşartî';
-  String get birdCaught =>
-      _s ? 'بولبولە زێڕینەکەت گرت و بوو بە سندووقێکی نهێنی!' : 'Te bilbila zêrîn girt û bû sindoqeke veşartî!';
+  String get birdCaught => _s ? 'بولبولە زێڕینەکەت گرت و بوو بە سندووقێکی نهێنی!' : 'Te bilbila zêrîn girt û bû sindoqeke veşartî!';
   String get openNow => _s ? 'ئێستا بیکەرەوە' : 'Niha veke';
   String opensIn(String t) => _s ? 'دەکرێتەوە لە: $t' : 'Vedibe di: $t';
   String get open => _s ? 'کردنەوە' : 'Veke';
@@ -194,9 +182,7 @@ class S {
   String get rateUs => _s ? 'هەڵسەنگاندن' : 'Nirxandin';
   String get version => _s ? 'وەشان' : 'Guherto';
   String get resetProgress => _s ? 'سڕینەوەی پێشکەوتن' : 'Pêşketinê jê bibe';
-  String get resetConfirm => _s
-      ? 'هەموو پێشکەوتنی ئەم زاراوەیە دەسڕدرێتەوە. دڵنیایت؟'
-      : 'Hemû pêşketina vê zaravayê dê were jêbirin. Tu piştrast î?';
+  String get resetConfirm => _s ? 'هەموو پێشکەوتنی ئەم زاراوەیە دەسڕدرێتەوە. دڵنیایت؟' : 'Hemû pêşketina vê zaravayê dê were jêbirin. Tu piştrast î?';
   String get creditsBody => _s
       ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nوێنە، مۆسیقا و دەنگەکان: دروستکراوی تایبەتی پەیڤستان.'
       : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nFont: Vazirmatn û Nunito (SIL OFL).\nWêne, muzîk û deng: bi taybetî ji bo Peyvistanê hatine çêkirin.';
@@ -216,15 +202,13 @@ class S {
   String get save => _s ? 'پاشەکەوت' : 'Tomar bike';
 
   // ---------------------------------------------------------------- daily puzzle
-  String get dailyLocked =>
-      _s ? 'بگە ئاستی ٥ بۆ کردنەوەی مەتەڵی ڕۆژانە' : 'Bigihîje asta 5an da ku xaçepirsa rojane vebe';
+  String get dailyLocked => _s ? 'بگە ئاستی ٥ بۆ کردنەوەی مەتەڵی ڕۆژانە' : 'Bigihîje asta 5an da ku xaçepirsa rojane vebe';
   String get dailySolved => _s ? 'مەتەڵی ئەمڕۆ چارەسەر کرا!' : 'Xaçepirsa îro hat çareserkirin!';
   String get dailyCome => _s ? 'سبەی وەرەوە بۆ مەتەڵێکی نوێ.' : 'Sibê were ji bo xaçepirseke nû.';
   String get play => _s ? 'یاری بکە' : 'Bilîze';
   String daysStreak(int d) => _s ? '${n(d)} ڕۆژ' : '${n(d)} roj';
   String get monthlyTrophies => _s ? 'خەڵاتەکانی مانگ' : 'Xelatên mehê';
-  List<String> get weekdaysShort =>
-      _s ? const ['د', 'س', 'چ', 'پ', 'ھ', 'ش', 'ی'] : const ['Dş', 'Sş', 'Çş', 'Pş', 'În', 'Ş', 'Yş'];
+  List<String> get weekdaysShort => _s ? const ['د', 'س', 'چ', 'پ', 'ھ', 'ش', 'ی'] : const ['Dş', 'Sş', 'Çş', 'Pş', 'În', 'Ş', 'Yş'];
 
   // ---------------------------------------------------------------- daily event
   String eventName(int weekday) {
@@ -234,9 +218,7 @@ class S {
     return (_s ? sor : kmr)[(weekday - 1) % 7];
   }
 
-  String get eventDesc => _s
-      ? 'ئەمڕۆ ئاست تەواو بکە و دیاری جوان وەربگرە!'
-      : 'Îro astan temam bike û diyariyên xweşik bistîne!';
+  String get eventDesc => _s ? 'ئەمڕۆ ئاست تەواو بکە و دیاری جوان وەربگرە!' : 'Îro astan temam bike û diyariyên xweşik bistîne!';
   String eventGoal(int k) => _s ? '${n(k)} ئاست تەواو بکە' : '${n(k)} astan temam bike';
   String get eventDone => _s ? 'ئەرکەکەت تەواو کرد، بەردەوامبە بۆ خەڵاتی زیاتر!' : 'Te erk temam kir, ji bo xelatên zêdetir berdewam bike!';
   String get collectPrize => _s ? 'دەتوانیت خەڵاتەکەت وەربگریت!' : 'Tu dikarî xelata xwe bistînî!';

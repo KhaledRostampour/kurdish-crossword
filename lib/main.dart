@@ -15,11 +15,5 @@ Future<void> main() async {
   final audio = AudioService();
   // Preload in background; never block first frame on audio.
   audio.init();
-  runApp(ProviderScope(
-    overrides: [
-      prefsProvider.overrideWithValue(prefs),
-      audioProvider.overrideWithValue(audio),
-    ],
-    child: const PeyvistanApp(),
-  ));
+  runApp(ProviderScope(overrides: [prefsProvider.overrideWithValue(prefs), audioProvider.overrideWithValue(audio)], child: const PeyvistanApp()));
 }

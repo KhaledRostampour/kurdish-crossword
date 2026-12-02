@@ -80,78 +80,92 @@ class _DailyEventState extends ConsumerState<_DailyEvent> {
               border: Border.all(color: AppColors.gold, width: 2),
               boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 30)],
             ),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                child: Row(children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                    decoration: BoxDecoration(color: Colors.black38, borderRadius: BorderRadius.circular(10)),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(Icons.schedule_rounded, size: 15),
-                      const SizedBox(width: 4),
-                      Text(timer, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
-                    ]),
-                  ),
-                  const Spacer(),
-                  RoundButton(icon: Icons.close_rounded, size: 34, onTap: () => Navigator.of(context).pop()),
-                ]),
-              ),
-              Text(s.eventName(now.weekday), style: AppTheme.title(d, 26)),
-              const SizedBox(height: 8),
-              // illustration: tenbûr-ish sun + gift composition
-              SizedBox(
-                height: 150,
-                child: Stack(alignment: Alignment.center, children: [
-                  const SunMark(size: 150, color: Color(0x44FFC93C)),
-                  const Positioned(left: 70, child: GiftBox(size: 90, color: AppColors.ruby)),
-                  Positioned(right: 70, child: Transform.rotate(angle: 0.2, child: const BirdIcon(size: 70))),
-                ]),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: FancyProgress(
-                  value: have.clamp(0, goal),
-                  max: goal,
-                  width: 240,
-                  color: AppColors.gold,
-                  trailing: GiftBox(size: 44, color: canClaim ? AppColors.gold : AppColors.purple),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(done ? s.eventDone : '${s.eventGoal(goal)} • ${s.eventDesc}',
-                    textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, height: 1.4)),
-              ),
-              if (!done)
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: RewardChips(reward: eventRewards[claimed], dark: true),
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                  child: Row(
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(color: Colors.black38, borderRadius: BorderRadius.circular(10)),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(Icons.schedule_rounded, size: 15),
+                            const SizedBox(width: 4),
+                            Text(timer, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                          ],
+                        ),
+                      ),
+                      const Spacer(),
+                      RoundButton(icon: Icons.close_rounded, size: 34, onTap: () => Navigator.of(context).pop()),
+                    ],
+                  ),
                 ),
-              const SizedBox(height: 14),
-              GlossyButton(
-                label: canClaim ? s.claim : s.letsGo,
-                width: 220,
-                height: 52,
-                color: canClaim ? AppColors.gold : AppColors.emerald,
-                deep: canClaim ? AppColors.goldDeep : AppColors.emeraldDeep,
-                onTap: () async {
-                  if (canClaim) {
-                    ref.read(userProvider.notifier).update((u) => u.eventClaimed += 1);
-                    await showRewardReveal(context, reward: eventRewards[claimed], title: s.eventName(now.weekday));
-                  } else {
-                    Navigator.of(context).pop();
-                  }
-                },
-              ),
-              const SizedBox(height: 10),
-              Text(
-                '${KurdishText.number(claimed, d)}/${KurdishText.number(eventSteps.length, d)}',
-                style: const TextStyle(color: Colors.white60, fontWeight: FontWeight.w800),
-              ),
-              const SizedBox(height: 12),
-            ]),
+                Text(s.eventName(now.weekday), style: AppTheme.title(d, 26)),
+                const SizedBox(height: 8),
+                // illustration: tenbûr-ish sun + gift composition
+                SizedBox(
+                  height: 150,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      const SunMark(size: 150, color: Color(0x44FFC93C)),
+                      const Positioned(left: 70, child: GiftBox(size: 90, color: AppColors.ruby)),
+                      Positioned(right: 70, child: Transform.rotate(angle: 0.2, child: const BirdIcon(size: 70))),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: FancyProgress(
+                    value: have.clamp(0, goal),
+                    max: goal,
+                    width: 240,
+                    color: AppColors.gold,
+                    trailing: GiftBox(size: 44, color: canClaim ? AppColors.gold : AppColors.purple),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    done ? s.eventDone : '${s.eventGoal(goal)} • ${s.eventDesc}',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, height: 1.4),
+                  ),
+                ),
+                if (!done)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: RewardChips(reward: eventRewards[claimed], dark: true),
+                  ),
+                const SizedBox(height: 14),
+                GlossyButton(
+                  label: canClaim ? s.claim : s.letsGo,
+                  width: 220,
+                  height: 52,
+                  color: canClaim ? AppColors.gold : AppColors.emerald,
+                  deep: canClaim ? AppColors.goldDeep : AppColors.emeraldDeep,
+                  onTap: () async {
+                    if (canClaim) {
+                      ref.read(userProvider.notifier).update((u) => u.eventClaimed += 1);
+                      await showRewardReveal(context, reward: eventRewards[claimed], title: s.eventName(now.weekday));
+                    } else {
+                      Navigator.of(context).pop();
+                    }
+                  },
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  '${KurdishText.number(claimed, d)}/${KurdishText.number(eventSteps.length, d)}',
+                  style: const TextStyle(color: Colors.white60, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
           ),
         ),
       ),

@@ -49,6 +49,12 @@ class AudioService {
   bool _paused = false;
   int _track = 0;
 
+  /// SFX never request audio focus, so they layer on top of the music.
+  static final _sfxContext = AudioContext(
+    android: const AudioContextAndroid(contentType: AndroidContentType.sonification, usageType: AndroidUsageType.game, audioFocus: AndroidAudioFocus.none),
+    iOS: AudioContextIOS(category: AVAudioSessionCategory.ambient, options: const {AVAudioSessionOptions.mixWithOthers}),
+  );
+
   static String _file(Sfx s) {
     switch (s) {
       case Sfx.letter1:
@@ -68,6 +74,15 @@ class AudioService {
 
   Future<void> init() async {
     try {
+      // Mix all our players together: without this, every SFX requests Android
+      // audio focus and the background music stops.
+      if (!kIsWeb) {
+        await AudioPlayer.global.setAudioContext(AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build());
+      }
+    } catch (e) {
+      debugPrint('Audio context failed: $e');
+    }
+    try {
       AudioCache.instance.prefix = 'assets/';
       await AudioCache.instance.loadAll([for (final s in Sfx.values) _file(s)]);
     } catch (e) {
@@ -75,7 +90,7 @@ class AudioService {
     }
   }
 
-  void play(Sfx s, {double volume = 0.9}) {
+  void play(Sfx s, {double volume = 0.7}) {
     if (!sfxEnabled) return;
     unawaited(_play(s, volume));
   }
@@ -88,7 +103,10 @@ class AudioService {
       if (list.length <= i) {
         final p = AudioPlayer();
         await p.setReleaseMode(ReleaseMode.stop);
-        if (!kIsWeb) await p.setPlayerMode(PlayerMode.lowLatency);
+        if (!kIsWeb) {
+          await p.setAudioContext(_sfxContext);
+          await p.setPlayerMode(PlayerMode.lowLatency);
+        }
         list.add(p);
       }
       final p = list[i];
@@ -98,7 +116,7 @@ class AudioService {
   }
 
   /// Ascending pentatonic note for the n-th selected wheel letter (1-based).
-  void letterNote(int n) => play(Sfx.values[Sfx.letter1.index + (n - 1).clamp(0, 7)], volume: 0.75);
+  void letterNote(int n) => play(Sfx.values[Sfx.letter1.index + (n - 1).clamp(0, 7)], volume: 0.35);
 
   void haptic([HapticKind kind = HapticKind.selection]) {
     if (!hapticsEnabled || kIsWeb) return;
@@ -120,7 +138,7 @@ class AudioService {
     try {
       _bgm ??= AudioPlayer();
       await _bgm!.setReleaseMode(ReleaseMode.loop);
-      await _bgm!.play(AssetSource('audio/bgm/ambient_${_track + 1}.mp3'), volume: 0.32);
+      await _bgm!.play(AssetSource('audio/bgm/ambient_${_track + 1}.mp3'), volume: 0.45);
     } catch (e) {
       _bgmStarted = false;
     }

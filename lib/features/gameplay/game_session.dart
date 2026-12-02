@@ -20,7 +20,7 @@ class SubmitResult {
 /// Pure game-state for one crossword level (no Flutter widgets).
 class GameSession extends ChangeNotifier {
   GameSession({required this.level, required this.dialect, ActiveLevel? saved, bool allowBird = true, int? seed})
-      : _rnd = Random(seed ?? DateTime.now().millisecondsSinceEpoch) {
+    : _rnd = Random(seed ?? DateTime.now().millisecondsSinceEpoch) {
     if (saved != null && saved.n == level.number) {
       found.addAll(saved.solved.where((w) => level.wordFor(w) != null));
       revealed.addAll(saved.revealed.map(Cell.parse));
@@ -57,7 +57,10 @@ class GameSession extends ChangeNotifier {
     }
   }
 
-  List<Cell> get emptyCells => [for (final c in level.solution.keys) if (!filled.contains(c)) c];
+  List<Cell> get emptyCells => [
+    for (final c in level.solution.keys)
+      if (!filled.contains(c)) c,
+  ];
 
   Cell? _randomEmptyCell({Cell? avoid}) {
     final e = emptyCells.where((c) => c != avoid).toList();
@@ -155,11 +158,6 @@ class GameSession extends ChangeNotifier {
     return (cells, results);
   }
 
-  ActiveLevel snapshot() => ActiveLevel(
-        n: level.number,
-        solved: {...found},
-        revealed: {for (final c in revealed) c.key},
-        bonus: [...bonusFound],
-        birdCell: bird?.key,
-      );
+  ActiveLevel snapshot() =>
+      ActiveLevel(n: level.number, solved: {...found}, revealed: {for (final c in revealed) c.key}, bonus: [...bonusFound], birdCell: bird?.key);
 }

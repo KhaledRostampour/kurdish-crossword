@@ -17,11 +17,9 @@ enum Dialect {
 
   String get nativeName => isRtl ? 'سۆرانی' : 'Kurmancî';
 
-  String get nativeSubtitle =>
-      isRtl ? 'کوردیی ناوەندی • ئەلفوبێی عەرەبی' : 'Kurdiya Bakur • Alfabeya Latînî';
+  String get nativeSubtitle => isRtl ? 'کوردیی ناوەندی • ئەلفوبێی عەرەبی' : 'Kurdiya Bakur • Alfabeya Latînî';
 
   String get directionHint => isRtl ? 'لە ڕاستەوە بۆ چەپ' : 'Ji çepê ber bi rastê';
 
-  static Dialect fromName(String? value) =>
-      value == 'kurmanji' ? Dialect.kurmanji : Dialect.sorani;
+  static Dialect fromName(String? value) => value == 'kurmanji' ? Dialect.kurmanji : Dialect.sorani;
 }

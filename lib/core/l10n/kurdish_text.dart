@@ -14,9 +14,7 @@ class KurdishText {
     for (var i = 0; i < _kmrLower.length; i++) _kmrLower[i]: _kmrUpper[i],
     for (var i = 0; i < _kmrUpper.length; i++) _kmrUpper[i]: _kmrUpper[i],
   };
-  static final Map<String, String> _toLower = {
-    for (var i = 0; i < _kmrUpper.length; i++) _kmrUpper[i]: _kmrLower[i],
-  };
+  static final Map<String, String> _toLower = {for (var i = 0; i < _kmrUpper.length; i++) _kmrUpper[i]: _kmrLower[i]};
 
   static const Set<String> soraniAlphabet = {
     'ئ', 'ا', 'ب', 'پ', 'ت', 'ج', 'چ', 'ح', 'خ', 'د', 'ر', 'ڕ', 'ز', 'ژ', //
@@ -49,13 +47,7 @@ class KurdishText {
       }
       return b.toString();
     }
-    final t = s
-        .replaceAll(_arabicMarks, '')
-        .replaceAll('ك', 'ک')
-        .replaceAll('ي', 'ی')
-        .replaceAll('ى', 'ی')
-        .replaceAll('ة', 'ە')
-        .replaceAll('ه', 'ھ');
+    final t = s.replaceAll(_arabicMarks, '').replaceAll('ك', 'ک').replaceAll('ي', 'ی').replaceAll('ى', 'ی').replaceAll('ة', 'ە').replaceAll('ه', 'ھ');
     final b = StringBuffer();
     for (final r in t.runes) {
       final ch = String.fromCharCode(r);
@@ -65,8 +57,7 @@ class KurdishText {
   }
 
   /// Splits a normalized word into tile glyphs (1 glyph = 1 tile).
-  static List<String> glyphs(String word) =>
-      word.runes.map(String.fromCharCode).toList(growable: false);
+  static List<String> glyphs(String word) => word.runes.map(String.fromCharCode).toList(growable: false);
 
   /// Natural reading form for lists / share text: lowercase Kurmanji, connected Sorani.
   static String display(String word, Dialect dialect) {

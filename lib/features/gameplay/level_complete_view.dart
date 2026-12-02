@@ -70,105 +70,129 @@ class _LevelCompleteViewState extends ConsumerState<LevelCompleteView> with Tick
     final phase = o.phase;
     final phaseProgress = o.level - phase.levelStart + 1;
     Widget stage(double start, Widget child) {
-      final a = CurvedAnimation(parent: _in, curve: Interval(start, math.min(1, start + 0.45), curve: Curves.easeOutBack));
+      final a = CurvedAnimation(
+        parent: _in,
+        curve: Interval(start, math.min(1, start + 0.45), curve: Curves.easeOutBack),
+      );
       return AnimatedBuilder(
         animation: a,
-        builder: (_, c) => Opacity(opacity: a.value.clamp(0.0, 1.0), child: Transform.translate(offset: Offset(0, 30 * (1 - a.value)), child: c)),
+        builder: (_, c) => Opacity(
+          opacity: a.value.clamp(0.0, 1.0),
+          child: Transform.translate(offset: Offset(0, 30 * (1 - a.value)), child: c),
+        ),
         child: child,
       );
     }
 
     return Material(
       color: const Color(0xE6060B14),
-      child: Stack(children: [
-        Positioned.fill(child: IgnorePointer(child: _Confetti(controller: _confetti))),
-        SafeArea(
-          child: Column(children: [
-            const SizedBox(height: 30),
-            stage(0.0, Text(_praise, style: AppTheme.title(d, 44, color: const Color(0xFFFFE08A)))),
-            const SizedBox(height: 6),
-            stage(0.05, Text(s.levelComplete, style: AppTheme.title(d, 20))),
-            const SizedBox(height: 24),
-            stage(
-              0.12,
-              Container(
-                width: 132,
-                height: 132,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.12),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.5), width: 2),
-                ),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text(KurdishText.number(o.level, d), style: AppTheme.title(d, 44)),
-                  Text(s.level, style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white70)),
-                ]),
-              ),
-            ),
-            const SizedBox(height: 18),
-            stage(
-              0.2,
-              Row(mainAxisSize: MainAxisSize.min, children: [
-                const StarIcon(size: 34),
-                const SizedBox(width: 8),
-                Text('+${KurdishText.number(o.stars, d)}', style: AppTheme.title(d, 30, color: const Color(0xFFFFE08A))),
-              ]),
-            ),
-            const SizedBox(height: 26),
-            stage(
-              0.3,
-              FancyProgress(
-                value: o.chestProgress,
-                max: Economy.chestEvery,
-                color: AppColors.emerald,
-                trailing: GiftBox(size: 46, color: o.chestReady ? AppColors.gold : AppColors.purple),
-              ),
-            ),
-            const SizedBox(height: 6),
-            stage(0.36, Text(phase.title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15))),
-            stage(
-              0.4,
-              FancyProgress(
-                value: phaseProgress,
-                max: phase.levelCount,
-                color: phase.accent,
-                trailing: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: Container(
-                    width: 30,
-                    height: 42,
-                    decoration: BoxDecoration(border: Border.all(color: Colors.white, width: 2), color: phase.accent),
-                    child: Image.asset(phase.thumbAsset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox()),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: IgnorePointer(child: _Confetti(controller: _confetti)),
+          ),
+          SafeArea(
+            child: Column(
+              children: [
+                const SizedBox(height: 30),
+                stage(0.0, Text(_praise, style: AppTheme.title(d, 44, color: const Color(0xFFFFE08A)))),
+                const SizedBox(height: 6),
+                stage(0.05, Text(s.levelComplete, style: AppTheme.title(d, 20))),
+                const SizedBox(height: 24),
+                stage(
+                  0.12,
+                  Container(
+                    width: 132,
+                    height: 132,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white.withValues(alpha: 0.12),
+                      border: Border.all(color: Colors.white.withValues(alpha: 0.5), width: 2),
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(KurdishText.number(o.level, d), style: AppTheme.title(d, 44)),
+                        Text(
+                          s.level,
+                          style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white70),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              ),
+                const SizedBox(height: 18),
+                stage(
+                  0.2,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const StarIcon(size: 34),
+                      const SizedBox(width: 8),
+                      Text('+${KurdishText.number(o.stars, d)}', style: AppTheme.title(d, 30, color: const Color(0xFFFFE08A))),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 26),
+                stage(
+                  0.3,
+                  FancyProgress(
+                    value: o.chestProgress,
+                    max: Economy.chestEvery,
+                    color: AppColors.emerald,
+                    trailing: GiftBox(size: 46, color: o.chestReady ? AppColors.gold : AppColors.purple),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                stage(0.36, Text(phase.title, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15))),
+                stage(
+                  0.4,
+                  FancyProgress(
+                    value: phaseProgress,
+                    max: phase.levelCount,
+                    color: phase.accent,
+                    trailing: ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: Container(
+                        width: 30,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white, width: 2),
+                          color: phase.accent,
+                        ),
+                        child: Image.asset(phase.thumbAsset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox()),
+                      ),
+                    ),
+                  ),
+                ),
+                const Spacer(),
+                stage(
+                  0.5,
+                  GlossyButton(
+                    label: o.allDone ? s.home : s.levelN(o.nextLevel),
+                    width: 260,
+                    pulse: true,
+                    onTap: _busy
+                        ? null
+                        : () {
+                            setState(() => _busy = true);
+                            o.allDone ? widget.onHome() : widget.onNext();
+                          },
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: RoundButton(icon: Icons.home_rounded, size: 44, onTap: widget.onHome),
+                  ),
+                ),
+              ],
             ),
-            const Spacer(),
-            stage(
-              0.5,
-              GlossyButton(
-                label: o.allDone ? s.home : s.levelN(o.nextLevel),
-                width: 260,
-                pulse: true,
-                onTap: _busy
-                    ? null
-                    : () {
-                        setState(() => _busy = true);
-                        o.allDone ? widget.onHome() : widget.onNext();
-                      },
-              ),
-            ),
-            const SizedBox(height: 14),
-            Align(
-              alignment: AlignmentDirectional.centerStart,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: RoundButton(icon: Icons.home_rounded, size: 44, onTap: widget.onHome),
-              ),
-            ),
-          ]),
-        ),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -184,24 +208,34 @@ class DailyCompleteView extends ConsumerWidget {
     return Material(
       color: const Color(0xE6060B14),
       child: Center(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.calendar_month_rounded, size: 80, color: AppColors.gold),
-          const SizedBox(height: 12),
-          Text(s.dailySolved, textAlign: TextAlign.center, style: AppTheme.title(d, 28)),
-          const SizedBox(height: 10),
-          Row(mainAxisSize: MainAxisSize.min, children: [
-            const StarIcon(size: 30),
-            const SizedBox(width: 6),
-            Text('+${KurdishText.number(Economy.dailyReward, d)}', style: AppTheme.title(d, 26, color: const Color(0xFFFFE08A))),
-          ]),
-          const SizedBox(height: 8),
-          Text(s.dailyCome, style: const TextStyle(color: Colors.white70, fontSize: 16)),
-          const SizedBox(height: 28),
-          GlossyButton(label: s.home, width: 220, onTap: () {
-            ref.read(audioProvider).play(Sfx.tap);
-            onHome();
-          }),
-        ]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.calendar_month_rounded, size: 80, color: AppColors.gold),
+            const SizedBox(height: 12),
+            Text(s.dailySolved, textAlign: TextAlign.center, style: AppTheme.title(d, 28)),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const StarIcon(size: 30),
+                const SizedBox(width: 6),
+                Text('+${KurdishText.number(Economy.dailyReward, d)}', style: AppTheme.title(d, 26, color: const Color(0xFFFFE08A))),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(s.dailyCome, style: const TextStyle(color: Colors.white70, fontSize: 16)),
+            const SizedBox(height: 28),
+            GlossyButton(
+              label: s.home,
+              width: 220,
+              onTap: () {
+                ref.read(audioProvider).play(Sfx.tap);
+                onHome();
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -212,9 +246,9 @@ class _Confetti extends StatelessWidget {
   final AnimationController controller;
   @override
   Widget build(BuildContext context) => AnimatedBuilder(
-        animation: controller,
-        builder: (_, __) => CustomPaint(size: Size.infinite, painter: _ConfettiPainter(controller.value)),
-      );
+    animation: controller,
+    builder: (_, __) => CustomPaint(size: Size.infinite, painter: _ConfettiPainter(controller.value)),
+  );
 }
 
 class _ConfettiPainter extends CustomPainter {

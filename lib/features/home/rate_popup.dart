@@ -25,43 +25,48 @@ class _RatePopupState extends ConsumerState<_RatePopup> {
     return GamePopup(
       title: s.rateTitle,
       onClose: () => Navigator.of(context).pop(),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        const SizedBox(height: 8),
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            for (var i = 1; i <= 5; i++)
-              Pressable(
-                onTap: () => setState(() => _stars = i),
-                child: Padding(
-                  padding: const EdgeInsets.all(3),
-                  child: AnimatedOpacity(
-                    duration: const Duration(milliseconds: 150),
-                    opacity: i <= _stars ? 1 : 0.3,
-                    child: const StarIcon(size: 44),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(height: 8),
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                for (var i = 1; i <= 5; i++)
+                  Pressable(
+                    onTap: () => setState(() => _stars = i),
+                    child: Padding(
+                      padding: const EdgeInsets.all(3),
+                      child: AnimatedOpacity(duration: const Duration(milliseconds: 150), opacity: i <= _stars ? 1 : 0.3, child: const StarIcon(size: 44)),
+                    ),
                   ),
-                ),
-              ),
-          ]),
-        ),
-        const SizedBox(height: 16),
-        GlossyButton(
-          label: s.rate,
-          width: 200,
-          height: 50,
-          fontSize: 19,
-          onTap: _stars == 0
-              ? null
-              : () {
-                  Navigator.of(context).pop();
-                  showToast(context, s.thanks, color: AppColors.emeraldDeep);
-                },
-        ),
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(s.later, style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800)),
-        ),
-      ]),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          GlossyButton(
+            label: s.rate,
+            width: 200,
+            height: 50,
+            fontSize: 19,
+            onTap: _stars == 0
+                ? null
+                : () {
+                    Navigator.of(context).pop();
+                    showToast(context, s.thanks, color: AppColors.emeraldDeep);
+                  },
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(
+              s.later,
+              style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
