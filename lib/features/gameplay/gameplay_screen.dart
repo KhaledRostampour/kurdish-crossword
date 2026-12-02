@@ -455,8 +455,9 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       return;
     }
     final u = ref.read(userProvider);
-    if (!_pay(tokens: u.rockets, cost: Economy.rocketCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.rockets -= 1)))
+    if (!_pay(tokens: u.rockets, cost: Economy.rocketCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.rockets -= 1))) {
       return;
+    }
     final (cells, results) = _s.revealMany(3);
     audio.play(Sfx.whoosh);
     _sparkle(cells.toSet());
