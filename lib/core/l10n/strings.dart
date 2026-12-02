@@ -249,4 +249,28 @@ class S {
       : 'Silav, ez dixwazim derbarê danîna reklamê di lîstika Peyvistanê de agahî bistînim.';
   String get adBreak => _s ? 'ڕیکلام' : 'Reklam';
   String get adPlaceholder => _s ? 'ڕیکلامێکی تاقیکاری…' : 'Reklameke ceribandinê…';
+
+  // ---- music
+  String get musicPick => _s ? 'هەڵبژاردنی مۆسیقا' : 'Muzîkê hilbijêre';
+  String get musicAuto => _s ? 'خۆکار (بەپێی شوێن)' : 'Xweber (li gorî cih)';
+  String trackName(String id) {
+    switch (id) {
+      case 'ambient_1':
+        return _s ? 'قەڵا' : 'Keleh';
+      case 'ambient_2':
+        return _s ? 'کاروان' : 'Karwan';
+      case 'mountain':
+        return _s ? 'چیا' : 'Çiya';
+      case 'meadow':
+        return _s ? 'مێرگ' : 'Mêrg';
+      case 'govend':
+        return _s ? 'گۆڤەند' : 'Govend';
+      case 'festival':
+        return _s ? 'جەژن' : 'Cejn';
+      case 'poet':
+        return _s ? 'شیعر' : 'Helbest';
+      default:
+        return musicAuto;
+    }
+  }
 }

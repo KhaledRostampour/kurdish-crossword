@@ -38,6 +38,7 @@ class UserNotifier extends Notifier<UserData> {
     audio
       ..sfxEnabled = u.sfx
       ..musicEnabled = u.music
+      ..musicChoice = u.musicTrack
       ..hapticsEnabled = u.haptics;
     return u;
   }
