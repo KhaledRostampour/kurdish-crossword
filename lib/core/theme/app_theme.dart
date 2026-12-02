@@ -57,6 +57,30 @@ class AppTheme {
   );
 }
 
+/// Corner radii used across the app.
+class AppRadius {
+  static const double card = 22; // popups, sheets, cards
+  static const double tile = 12; // list rows, small tiles
+  static const double pill = 20; // badges, chips, counters
+}
+
+/// Shared text styles: one set for cream popups/sheets, one for dark screens.
+/// Font family comes from the theme (Vazirmatn for Sorani, Nunito for Kurmanji).
+class AppText {
+  // on cream (popups, sheets, settings)
+  static const popupTitle = TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.brown);
+  static const cardTitle = TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: AppColors.brown);
+  static const sectionLabel = TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: AppColors.brownSoft);
+  static const rowLabel = TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.brown);
+  static const body = TextStyle(fontSize: 16, height: 1.55, color: AppColors.brownSoft);
+  static const bodyStrong = TextStyle(fontSize: 16, height: 1.45, fontWeight: FontWeight.w700, color: AppColors.brown);
+  static const caption = TextStyle(fontSize: 12.5, color: AppColors.brownSoft);
+  // on dark screens and over pictures
+  static const onDarkBody = TextStyle(fontSize: 16, height: 1.55, color: Color(0xEEFFFFFF));
+  static const onDarkLabel = TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: Colors.white);
+  static const onDarkCaption = TextStyle(fontSize: 13, height: 1.45, color: Color(0xB3FFFFFF));
+}
+
 /// Page route with a soft fade + scale used across the app.
 class FadeScaleRoute<T> extends PageRouteBuilder<T> {
   FadeScaleRoute({required Widget child, super.opaque = true, Duration duration = const Duration(milliseconds: 420)})

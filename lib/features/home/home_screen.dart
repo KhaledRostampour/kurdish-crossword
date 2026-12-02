@@ -164,14 +164,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 trailing: _MiniPostcard(asset: phase.thumbAsset, color: phase.accent),
                               ),
                               const SizedBox(height: 16),
-                              GlossyButton(
-                                label: finished ? s.completed : s.levelN(level),
-                                width: 260,
-                                height: 62,
-                                fontSize: 26,
-                                pulse: !finished,
-                                onTap: finished ? null : () => _play(content),
-                              ),
+                              GlossyButton(label: finished ? s.completed : s.levelN(level), width: 260, pulse: !finished, onTap: finished ? null : () => _play(content), kind: ButtonKind.primary, size: ButtonSize.hero),
                             ],
                           ),
                         ),
@@ -400,15 +393,10 @@ class _WelcomeGift extends ConsumerWidget {
             style: const TextStyle(color: AppColors.brownSoft, fontSize: 15, height: 1.45),
           ),
           const SizedBox(height: 14),
-          GlossyButton(
-            label: s.collect,
-            width: 200,
-            height: 52,
-            onTap: () {
+          GlossyButton(label: s.collect, width: 200, onTap: () {
               ref.read(audioProvider).play(Sfx.coin);
               Navigator.of(context).pop();
-            },
-          ),
+            }, kind: ButtonKind.primary, size: ButtonSize.medium),
         ],
       ),
     );

@@ -46,23 +46,17 @@ class _RatePopupState extends ConsumerState<_RatePopup> {
             ),
           ),
           const SizedBox(height: 16),
-          GlossyButton(
-            label: s.rate,
-            width: 200,
-            height: 50,
-            fontSize: 19,
-            onTap: _stars == 0
+          GlossyButton(label: s.rate, width: 200, onTap: _stars == 0
                 ? null
                 : () {
                     Navigator.of(context).pop();
                     showToast(context, s.thanks, color: AppColors.emeraldDeep);
-                  },
-          ),
+                  }, kind: ButtonKind.primary, size: ButtonSize.medium),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: Text(
               s.later,
-              style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800),
+              style: AppText.sectionLabel,
             ),
           ),
         ],

@@ -64,7 +64,7 @@ class _MysteryBoxesState extends ConsumerState<_MysteryBoxes> {
         child: Text(
           s.tutBird,
           textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.brown, fontSize: 16),
+          style: AppText.bodyStrong,
         ),
       );
     }
@@ -92,29 +92,23 @@ class _MysteryBoxesState extends ConsumerState<_MysteryBoxes> {
           if (boxes.length > 1)
             Text(
               '×${KurdishText.number(boxes.length, d)}',
-              style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 18),
+              style: AppText.cardTitle,
             ),
           const SizedBox(height: 6),
           if (ready)
-            GlossyButton(label: s.open, width: 220, height: 52, pulse: true, onTap: () => _open(paid: false))
+            GlossyButton(label: s.open, width: 220, pulse: true, onTap: () => _open(paid: false), kind: ButtonKind.primary, size: ButtonSize.medium)
           else ...[
-            GlossyButton(
-              label: s.openNow,
-              width: 240,
-              height: 52,
-              trailing: Row(
+            GlossyButton(label: s.openNow, width: 240, trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const GemIcon(size: 22),
                   Text(' ${KurdishText.number(Economy.mysteryOpenGemCost, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
                 ],
-              ),
-              onTap: () => _open(paid: true),
-            ),
+              ), onTap: () => _open(paid: true), kind: ButtonKind.primary, size: ButtonSize.medium),
             const SizedBox(height: 10),
             Text(
               s.opensIn(t),
-              style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800),
+              style: AppText.sectionLabel,
             ),
           ],
         ],

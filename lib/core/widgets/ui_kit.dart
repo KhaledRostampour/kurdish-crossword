@@ -48,28 +48,50 @@ class _PressableState extends ConsumerState<Pressable> {
   }
 }
 
-/// Glossy pill button with a 3D lip.
+/// What a button does decides its colour, the same everywhere in the app.
+enum ButtonKind {
+  primary(AppColors.emerald, AppColors.emeraldDeep), // go on, play, claim, confirm
+  secondary(AppColors.sky, AppColors.skyDeep), // share, contact, alternative actions
+  purchase(AppColors.gold, AppColors.goldDeep), // only for spending money
+  danger(AppColors.ruby, AppColors.rubyDeep), // destructive (reset progress)
+  neutral(Color(0xFF9E9E9E), Color(0xFF616161)); // cancel / no
+
+  const ButtonKind(this.color, this.deep);
+  final Color color;
+  final Color deep;
+}
+
+/// The only button sizes in the app (height, label size).
+enum ButtonSize {
+  hero(62, 26), // the home screen's play button
+  large(56, 21), // main action of a full screen
+  medium(50, 18), // actions in popups and sheets
+  small(42, 16); // inline actions (settings confirmations, store rows)
+
+  const ButtonSize(this.height, this.fontSize);
+  final double height;
+  final double fontSize;
+}
+
+/// Glossy pill button with a 3D lip. Colour and size come only from [kind] and [size],
+/// so buttons look the same across the app.
 class GlossyButton extends StatefulWidget {
   const GlossyButton({
     super.key,
     required this.label,
     this.onTap,
-    this.color = AppColors.emerald,
-    this.deep = AppColors.emeraldDeep,
+    this.kind = ButtonKind.primary,
+    this.size = ButtonSize.large,
     this.width,
-    this.height = 58,
-    this.fontSize = 22,
     this.icon,
     this.pulse = false,
     this.trailing,
   });
   final String label;
   final VoidCallback? onTap;
-  final Color color;
-  final Color deep;
+  final ButtonKind kind;
+  final ButtonSize size;
   final double? width;
-  final double height;
-  final double fontSize;
   final IconData? icon;
   final bool pulse;
   final Widget? trailing;
@@ -96,21 +118,23 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     final disabled = widget.onTap == null;
-    final color = disabled ? Colors.grey.shade500 : widget.color;
-    final deep = disabled ? Colors.grey.shade700 : widget.deep;
+    final color = disabled ? Colors.grey.shade500 : widget.kind.color;
+    final deep = disabled ? Colors.grey.shade700 : widget.kind.deep;
     final dir = Directionality.of(context);
+    final height = widget.size.height;
+    final fontSize = widget.size.fontSize;
     Widget btn = Container(
       width: widget.width,
-      height: widget.height,
+      height: height,
       padding: const EdgeInsets.only(bottom: 4),
       decoration: BoxDecoration(
         color: deep,
-        borderRadius: BorderRadius.circular(widget.height),
+        borderRadius: BorderRadius.circular(height),
         boxShadow: [BoxShadow(color: color.withValues(alpha: 0.45), blurRadius: 18, offset: const Offset(0, 6))],
       ),
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(widget.height),
+          borderRadius: BorderRadius.circular(height),
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -120,13 +144,13 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
         child: Stack(
           children: [
             Positioned(
-              left: widget.height * 0.35,
-              right: widget.height * 0.35,
+              left: height * 0.35,
+              right: height * 0.35,
               top: 4,
-              height: widget.height * 0.32,
+              height: height * 0.32,
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(widget.height),
+                  borderRadius: BorderRadius.circular(height),
                   color: Colors.white.withValues(alpha: 0.22),
                 ),
               ),
@@ -139,7 +163,7 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
                   textDirection: dir,
                   children: [
                     if (widget.icon != null) ...[
-                      Icon(widget.icon, color: Colors.white, size: widget.fontSize * 1.1),
+                      Icon(widget.icon, color: Colors.white, size: fontSize * 1.1),
                       const SizedBox(width: 8),
                     ],
                     Flexible(
@@ -149,7 +173,7 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
                           widget.label,
                           maxLines: 1,
                           style: TextStyle(
-                            fontSize: widget.fontSize,
+                            fontSize: fontSize,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
                             shadows: [Shadow(color: deep, offset: const Offset(0, 2), blurRadius: 0)],
@@ -451,7 +475,7 @@ class GamePopup extends StatelessWidget {
                   Expanded(
                     child: Text(title,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: AppColors.brown)),
+                        style: AppText.popupTitle),
                   ),
                   SizedBox(
                     width: 32,

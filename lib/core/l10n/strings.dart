@@ -271,6 +271,10 @@ class S {
 
   // ---------------------------------------------------------------- sponsor
   String get sponsoredBadge => _s ? 'شوێنی ڕیکلام' : 'CIHÊ REKLAMÊ';
+  String get sampleAdBadge => _s ? 'نموونە: ڕیکلامی تۆ لێرە' : 'Mînak: reklama te li vir';
+  String get sampleAdNote => _s
+      ? 'ڕیکلامەکەت بەم شێوەیە بە شاشەی تەواو نیشانی هەزاران یاریکەر دەدرێت: وێنە، دەق و دوگمەکانی خۆت.'
+      : 'Reklama te wiha li ser tevahiya ekranê ji hezaran lîstikvanan re tê nîşandan: wêne, nivîs û bişkokên te.';
   String get sponsorHeadline => _s ? 'شوێنی ڕیکلامەکەت لێرەیە!' : 'Cihê reklama te li vir e!';
   String get sponsorBody => _s
       ? 'بزنس، فرۆشگا یان بۆنەکەت بە هەزاران یاریکەری کورد بناسێنە لە کوردستان و دەرەوەی وڵات.'
