@@ -48,7 +48,6 @@ class AudioService {
   bool hapticsEnabled = true;
   bool _bgmStarted = false;
   bool _paused = false;
-  int _track = 0;
 
   static String _file(Sfx s) {
     switch (s) {
@@ -117,25 +116,71 @@ class AudioService {
     }
   }
 
+  /// Background tracks (`assets/audio/bgm/<id>.mp3`), all original and synthesized by
+  /// tools/audio/synth.py. Order is the order shown in the settings picker.
+  static const tracks = ['ambient_1', 'ambient_2', 'mountain', 'meadow', 'govend', 'festival', 'poet'];
+
+  /// The track that suits a place's category; landmarks alternate between the two oldest pieces.
+  static String trackForCategory(String category, int phaseOrder) {
+    switch (category) {
+      case 'nature':
+        return 'mountain';
+      case 'wildlife':
+        return 'meadow';
+      case 'music':
+        return 'govend';
+      case 'culture':
+      case 'food':
+        return 'festival';
+      case 'poet':
+      case 'book':
+        return 'poet';
+      default:
+        return phaseOrder.isOdd ? 'ambient_1' : 'ambient_2';
+    }
+  }
+
+  /// 'auto' or a fixed track id (user setting).
+  String musicChoice = 'auto';
+  String _autoTrack = 'ambient_1';
+  String? _playing;
+
+  String get _wanted => tracks.contains(musicChoice) ? musicChoice : _autoTrack;
+
   Future<void> startMusic() async {
     if (!musicEnabled || _bgmStarted) return;
     _bgmStarted = true;
     try {
       _bgm ??= AudioPlayer();
       await _bgm!.setReleaseMode(ReleaseMode.loop);
-      await _bgm!.play(AssetSource('audio/bgm/ambient_${_track + 1}.mp3'), volume: 0.4);
+      _playing = _wanted;
+      await _bgm!.play(AssetSource('audio/bgm/$_playing.mp3'), volume: 0.4);
     } catch (e) {
       _bgmStarted = false;
     }
   }
 
-  Future<void> switchTrack(int phaseOrder) async {
-    final t = (phaseOrder - 1) ~/ 6 % 2;
-    if (t == _track) return;
-    _track = t;
-    if (_bgmStarted) {
+  Future<void> _restartIfChanged() async {
+    if (_bgmStarted && _playing != _wanted) {
       await stopMusic();
       await startMusic();
+    }
+  }
+
+  /// Called when a place's level opens: in 'auto' mode the music follows the place.
+  Future<void> playForPhase(String category, int phaseOrder) async {
+    _autoTrack = trackForCategory(category, phaseOrder);
+    await _restartIfChanged();
+  }
+
+  /// User picked 'auto' or a track in settings: switch right away so they can hear it.
+  Future<void> setMusicChoice(String choice) async {
+    musicChoice = choice;
+    if (!musicEnabled) return;
+    if (!_bgmStarted) {
+      await startMusic();
+    } else {
+      await _restartIfChanged();
     }
   }
 

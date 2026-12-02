@@ -23,6 +23,16 @@ KURD = [293.66, 311.13, 349.23, 392.00, 440.00, 466.16, 523.25, 587.33]  # D Eb 
 HIJAZ = [293.66, 311.13, 369.99, 392.00, 440.00, 466.16, 523.25, 587.33]  # D Eb F# G A Bb C D
 
 
+def _qt(semis):  # quarter-tone aware degree above D
+    return 293.66 * 2 ** (semis / 12)
+
+
+BAYATI = [_qt(s) for s in (0, 1.5, 3, 5, 7, 8, 10, 12)]  # D E-half-flat F G A Bb C D
+RAST = [_qt(s) for s in (0, 2, 3.5, 5, 7, 9, 10.5, 12)]  # D E F-half-sharp G A B C-half-sharp D
+NAHAWAND = [_qt(s) for s in (0, 2, 3, 5, 7, 8, 10, 12)]  # D E F G A Bb C D (Kurdish minor)
+SABA = [_qt(s) for s in (0, 1.5, 3, 4, 7, 8, 10, 12)]  # D E-half-flat F Gb A Bb C D
+
+
 def t(d):
     return np.arange(int(SR * d)) / SR
 
@@ -297,17 +307,145 @@ def music(scale, bpm, seed, name, dur=72.0, pad_root=73.42):
     xf = int(SR * 3)
     out[:xf] = out[:xf] * np.linspace(0, 1, xf) + out[-xf:] * np.linspace(1, 0, xf)
     out = out[:-xf]
-    out = norm(out, 0.8)
+    write_mp3(name, out)
+
+
+def write_mp3(name, out, kbps=72):
+    """Loop-ready stereo mp3 at a small bitrate (music is soft background, 72 kbps is plenty)."""
+    # Same loudness for every track (RMS -18 dBFS), peaks soft-limited, so switching
+    # tracks never jumps in volume.
+    out = out - np.mean(out)
+    out *= 10 ** (-18 / 20) / (np.sqrt(np.mean(out ** 2)) + 1e-9)
+    out = np.where(np.abs(out) > 0.7, np.sign(out) * (0.7 + 0.25 * np.tanh((np.abs(out) - 0.7) / 0.25)), out)
     st = np.stack([out, np.roll(out, int(SR * 0.012))], axis=1)  # tiny stereo width
     raw = (st * 32767).astype(np.int16).tobytes()
     BGM.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "2", "-i", "-",
-                    "-b:a", "128k", str(BGM / f"{name}.mp3")], input=raw, check=True)
+                    "-b:a", f"{kbps}k", str(BGM / f"{name}.mp3")], input=raw, check=True)
+
+
+# ------------------------------------------------------------------ more instruments
+def ney(f, dur, vib=5.2):
+    """Breathy end-blown reed flute: soft attack, delayed vibrato, breath noise."""
+    x = t(dur)
+    depth = 0.006 * np.clip((x - 0.25) / 0.4, 0, 1)
+    ph = 2 * np.pi * np.cumsum(f * (1 + depth * np.sin(2 * np.pi * vib * x))) / SR
+    tone = np.sin(ph) + 0.18 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
+    breath = bp(noise(dur), f * 1.5, min(f * 6, 9000)) * 0.35
+    a = np.clip(x / 0.12, 0, 1)
+    rel = np.clip((dur - x) / 0.25, 0, 1)
+    return (tone + breath) * a * rel * (0.85 + 0.15 * np.sin(2 * np.pi * 0.6 * x))
+
+
+def zurna(f, dur):
+    """Bright double-reed shawm: odd-rich harmonics, quick vibrato, nasal formant."""
+    x = t(dur)
+    ph = 2 * np.pi * np.cumsum(f * (1 + 0.004 * np.sin(2 * np.pi * 6.5 * x))) / SR
+    tone = sum(np.sin(k * ph) / k ** (0.9 if k % 2 else 1.4) for k in range(1, 12))
+    tone = bp(tone, 500, 4200) + 0.3 * tone
+    a = np.clip(x / 0.03, 0, 1)
+    rel = np.clip((dur - x) / 0.08, 0, 1)
+    return tone * a * rel * 0.45
+
+
+def wind(dur):
+    x = t(dur)
+    w = lp(noise(dur), 700) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.05 * x + 1.3)) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.13 * x))
+    return w
+
+
+def chirp():
+    s = mix_len(0.6)
+    base = rng.uniform(2400, 3600)
+    for k in range(int(rng.integers(2, 5))):
+        d = rng.uniform(0.05, 0.1)
+        c = sweep(base, base * rng.uniform(1.2, 1.6), d) * np.sin(np.linspace(0, np.pi, int(SR * d)))
+        place(s, c, k * rng.uniform(0.08, 0.13))
+    return s
+
+
+def compose(name, scale, bpm, seed, lead="pluck", dur=64.0, daf_style="soft", extras=(), lead_vol=0.25,
+            pad_root=73.42, bells=False, density=0.85, octave=1.0):
+    """One loop-ready background track. lead: pluck (tembûr), ney or zurna.
+    daf_style: none / soft / govend (dance groove: dum . tek tek dum tek . .)."""
+    r = np.random.default_rng(seed)
+    out = np.zeros(int(SR * dur))
+    out += 0.11 * drone(pad_root, dur) + 0.06 * drone(pad_root * 1.5, dur)
+    beat = 60 / bpm
+    bars = int(dur / (beat * 4))
+    deg, motif = 0, []
+    for b in range(bars):
+        bar_t = b * 4 * beat
+        if daf_style == "soft" and (b % 2 == 0 or b > 4):
+            place(out, 0.16 * daf(0.5, 0.9, 0.1), bar_t)
+            place(out, 0.07 * daf(0.3, 0.2, 0.6), bar_t + 2 * beat)
+        elif daf_style == "govend" and b >= 1:
+            for at, lo, ji, v in ((0, 1.0, 0.2, 0.22), (1.5, 0.2, 0.7, 0.1), (2, 0.2, 0.7, 0.12), (2.5, 0.9, 0.2, 0.16),
+                                  (3, 0.2, 0.8, 0.12)):
+                place(out, v * daf(0.4, lo, ji), bar_t + at * beat)
+        if b % 4 == 0:
+            motif = []
+            for _ in range(r.integers(3, 7)):
+                deg = int(np.clip(deg + r.choice([-2, -1, -1, 1, 1, 2]), 0, 7))
+                motif.append((deg, float(r.choice([0.5, 0.5, 1, 1, 1.5, 2] if lead != "ney" else [1, 1.5, 2, 3]))))
+        pos = 0.0
+        for dg, ln in motif:
+            if pos >= 4:
+                break
+            if r.random() < density:
+                f = scale[dg] * octave
+                at = bar_t + pos * beat
+                v = lead_vol * (1.0 if b % 4 < 2 else 0.82)
+                if lead == "ney":
+                    place(out, v * ney(f, min(3.5, ln * beat * 1.1)), at)
+                elif lead == "zurna":
+                    place(out, v * zurna(f * 2, min(1.6, ln * beat * 0.95)), at)
+                else:
+                    place(out, v * pluck(f, min(2.0, ln * beat * 2)), at)
+            pos += ln
+        if lead == "zurna" or daf_style == "govend":  # tembûr ostinato under the melody
+            for k, dg in enumerate((0, 0, 4, 3) if b % 2 == 0 else (0, 2, 3, 4)):
+                place(out, 0.1 * pluck(scale[dg], beat * 1.5), bar_t + k * beat)
+        if bells and b % 2 == 1:
+            place(out, 0.07 * bell(scale[int(r.integers(0, 8))] * 4, 2.2, 1.8), bar_t + float(r.choice([0.5, 1.5, 2.5])) * beat)
+        if b % 8 == 7:
+            place(out, 0.07 * bell(scale[0] * 4, 2.5, 1.5), bar_t + 2 * beat)
+    if "wind" in extras:
+        out += 0.05 * wind(dur)
+    if "birds" in extras:
+        for at in np.sort(r.uniform(1, dur - 2, int(dur / 5))):
+            place(out, 0.05 * chirp(), float(at))
+    out = reverb(out, 2.4, 0.33)[: len(out)]
+    xf = int(SR * 3)  # seamless loop: crossfade tail into head
+    out[:xf] = out[:xf] * np.linspace(0, 1, xf) + out[-xf:] * np.linspace(1, 0, xf)
+    write_mp3(name, out[:-xf])
+
+
+# Track id -> how it is made. Ids must match AudioService.tracks in the app.
+TRACKS = {
+    "ambient_1": lambda: music(KURD, 84, 11, "ambient_1"),  # Keleh / Citadel (landmarks)
+    "ambient_2": lambda: music(HIJAZ, 72, 23, "ambient_2"),  # Karwan / Caravan (landmarks)
+    "mountain": lambda: compose("mountain", BAYATI, 58, 31, lead="ney", daf_style="none", extras=("wind",),
+                                lead_vol=0.22, density=0.75),  # nature
+    "meadow": lambda: compose("meadow", NAHAWAND, 76, 41, lead="pluck", daf_style="soft", extras=("birds",),
+                              bells=True, octave=2.0, lead_vol=0.2),  # wildlife
+    "govend": lambda: compose("govend", KURD, 104, 53, lead="pluck", daf_style="govend", lead_vol=0.22,
+                              octave=2.0),  # music & dance
+    "festival": lambda: compose("festival", RAST, 96, 67, lead="zurna", daf_style="govend", lead_vol=0.13,
+                                density=0.8),  # culture & food
+    "poet": lambda: compose("poet", SABA, 62, 79, lead="pluck", daf_style="none", bells=True, lead_vol=0.2,
+                            octave=2.0, density=0.7),  # poets & books
+}
 
 
 if __name__ == "__main__":
-    build_sfx()
-    print("sfx done")
-    music(KURD, 84, 11, "ambient_1")
-    music(HIJAZ, 72, 23, "ambient_2")
-    print("bgm done")
+    import sys
+
+    only = sys.argv[1:]  # e.g. `synth.py music` or `synth.py govend poet`
+    if not only:
+        build_sfx()
+        print("sfx done")
+    names = [n for n in TRACKS if not only or "music" in only or n in only]
+    for n in names:
+        TRACKS[n]()
+        print(f"bgm {n} done")

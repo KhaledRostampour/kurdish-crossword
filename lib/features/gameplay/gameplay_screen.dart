@@ -124,7 +124,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     }
     WidgetsBinding.instance.addPostFrameCallback((_) => _maybeTutorial());
     final phase = widget.content.phaseForLevel(_level.number);
-    audio.switchTrack(phase.order);
+    audio.playForPhase(phase.category, phase.order);
   }
 
   @override
