@@ -16,11 +16,12 @@ import 'level_flow.dart';
 
 /// Celebration overlay after a level: praise, rewards, chest + phase progress.
 class LevelCompleteView extends ConsumerStatefulWidget {
-  const LevelCompleteView({super.key, required this.outcome, required this.content, required this.onNext, required this.onHome});
+  const LevelCompleteView({super.key, required this.outcome, required this.content, required this.onNext, required this.onHome, this.onShare});
   final LevelOutcome outcome;
   final Content content;
   final VoidCallback onNext;
   final VoidCallback onHome;
+  final VoidCallback? onShare;
 
   @override
   ConsumerState<LevelCompleteView> createState() => _LevelCompleteViewState();
@@ -181,11 +182,14 @@ class _LevelCompleteViewState extends ConsumerState<LevelCompleteView> with Tick
                   ),
                 ),
                 const SizedBox(height: 14),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: RoundButton(icon: Icons.home_rounded, size: 44, onTap: widget.onHome),
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      RoundButton(icon: Icons.home_rounded, size: 44, onTap: widget.onHome),
+                      const Spacer(),
+                      if (widget.onShare != null) RoundButton(icon: Icons.ios_share_rounded, size: 44, onTap: widget.onShare),
+                    ],
                   ),
                 ),
               ],

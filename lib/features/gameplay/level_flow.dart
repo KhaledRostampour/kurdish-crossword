@@ -23,6 +23,7 @@ class Economy {
   static const phaseChestStars = 50;
   static const chestEvery = 8;
   static const dailyReward = 25;
+  static const proverbReward = 40;
   static const mysteryBoxHours = 3;
   static const mysteryOpenGemCost = 4;
   static const dailyPuzzleUnlock = 5;
