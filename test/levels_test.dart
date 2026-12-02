@@ -1,0 +1,98 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:peyvistan/core/l10n/dialect.dart';
+import 'package:peyvistan/core/l10n/kurdish_text.dart';
+import 'package:peyvistan/data/models.dart';
+import 'package:peyvistan/features/gameplay/game_session.dart';
+
+List<Level> load(Dialect d) {
+  final raw = jsonDecode(File('assets/data/${d.name}/levels.json').readAsStringSync());
+  final list = (raw is Map ? raw['levels'] : raw) as List;
+  return [for (final j in list.cast<Map<String, dynamic>>()) Level.fromJson(j, d)];
+}
+
+Map<String, int> counts(Iterable<String> gs) {
+  final m = <String, int>{};
+  for (final g in gs) {
+    m[g] = (m[g] ?? 0) + 1;
+  }
+  return m;
+}
+
+void main() {
+  for (final d in Dialect.values) {
+    group('${d.name} levels', () {
+      final levels = load(d);
+      test('360 levels numbered in order', () {
+        expect(levels.length, 360);
+        for (var i = 0; i < levels.length; i++) {
+          expect(levels[i].number, i + 1);
+        }
+      });
+      test('every grid is consistent, in bounds and spellable from the wheel', () {
+        for (final l in levels) {
+          expect(l.words.length, greaterThanOrEqualTo(3), reason: 'level ${l.number}');
+          final seen = <Cell, String>{};
+          final wheel = counts(l.letters);
+          for (final w in l.words) {
+            expect(KurdishText.normalize(w.word, d), w.word, reason: 'normalized ${w.word}');
+            for (var i = 0; i < w.cells.length; i++) {
+              final c = w.cells[i];
+              expect(c.r >= 0 && c.r < l.rows && c.c >= 0 && c.c < l.cols, isTrue, reason: 'L${l.number} ${w.word} out of bounds');
+              final prev = seen[c];
+              expect(prev == null || prev == w.glyphs[i], isTrue, reason: 'L${l.number} conflict at ${c.r},${c.c}');
+              seen[c] = w.glyphs[i];
+            }
+            counts(w.glyphs).forEach((g, n) {
+              expect((wheel[g] ?? 0) >= n, isTrue, reason: 'L${l.number} ${w.word} needs $n×$g');
+            });
+          }
+          for (final b in l.bonus) {
+            counts(KurdishText.glyphs(b)).forEach((g, n) {
+              expect((wheel[g] ?? 0) >= n, isTrue, reason: 'L${l.number} bonus $b');
+            });
+          }
+        }
+      });
+    });
+  }
+
+  test('Sorani horizontal words run right-to-left on the grid', () {
+    final w = PlacedWord(word: 'نان', horizontal: true, row: 0, col: 4, dialect: Dialect.sorani);
+    expect(w.cells.map((c) => c.c).toList(), [4, 3, 2]);
+    final k = PlacedWord(word: 'NAN', horizontal: true, row: 0, col: 2, dialect: Dialect.kurmanji);
+    expect(k.cells.map((c) => c.c).toList(), [2, 3, 4]);
+  });
+
+  test('GameSession: submit, already, bonus, invalid and completion', () {
+    final l = load(Dialect.kurmanji)[9];
+    final s = GameSession(level: l, dialect: Dialect.kurmanji, allowBird: false, seed: 1);
+    final first = l.words.first.word;
+    expect(s.submit(first).kind, SubmitKind.newWord);
+    expect(s.submit(first).kind, SubmitKind.already);
+    expect(s.submit('QQQ').kind, SubmitKind.invalid);
+    if (l.bonus.isNotEmpty) {
+      expect(s.submit(l.bonus.first).kind, SubmitKind.bonus);
+      expect(s.submit(l.bonus.first).kind, SubmitKind.bonusAlready);
+    }
+    SubmitResult? last;
+    for (final w in l.words.skip(1)) {
+      last = s.submit(w.word);
+    }
+    expect(last!.completedLevel, isTrue);
+    expect(s.complete, isTrue);
+  });
+
+  test('GameSession: revealing every cell cascades into a solved level', () {
+    final l = load(Dialect.sorani)[20];
+    final s = GameSession(level: l, dialect: Dialect.sorani, allowBird: false, seed: 2);
+    var guard = 0;
+    while (!s.complete && guard++ < 200) {
+      s.revealRandom();
+    }
+    expect(s.complete, isTrue);
+    expect(s.emptyCells, isEmpty);
+  });
+}

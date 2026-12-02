@@ -12,9 +12,10 @@ class S {
   // ---------------------------------------------------------------- brand
   String get appName => _s ? 'پەیڤستان' : 'Peyvistan';
   String get tagline => _s ? 'گەشتێک بەناو وشە و کوردستاندا' : 'Rêwîtiyek di nav peyv û Kurdistanê de';
-  static const chooseDialectBilingual = 'زاراوەکەت هەڵبژێرە  •  Zaravayê xwe hilbijêre';
-  static const switchLaterBilingual =
-      'دەتوانیت هەر کاتێک لە ڕێکخستنەکان زاراوە بگۆڕیت، پێشکەوتنی هەردووکیان جیا پاشەکەوت دەکرێت.\nTu dikarî her dem di mîhengan de zaravayê biguherînî; pêşketina her duyan cuda tê tomarkirin.';
+  static const chooseDialectSorani = 'زاراوەکەت هەڵبژێرە';
+  static const chooseDialectKurmanji = 'Zaravayê xwe hilbijêre';
+  static const switchLaterSorani = 'دەتوانیت هەر کاتێک لە ڕێکخستنەکان زاراوە بگۆڕیت، پێشکەوتنی هەردووکیان جیا پاشەکەوت دەکرێت.';
+  static const switchLaterKurmanji = 'Tu dikarî her dem di mîhengan de zaravayê biguherînî; pêşketina her duyan cuda tê tomarkirin.';
   String get loading => _s ? 'ئامادەکردن…' : 'Tê amadekirin…';
 
   // ---------------------------------------------------------------- common

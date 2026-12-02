@@ -36,10 +36,17 @@ class DialectSelectScreen extends ConsumerWidget {
               const SizedBox(height: 18),
               const BrandLogo(size: 0.8),
               const SizedBox(height: 18),
-              Text(
-                S.chooseDialectBilingual,
+              const Text(
+                S.chooseDialectSorani,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 20, fontWeight: FontWeight.w900),
+                textDirection: TextDirection.rtl,
+                style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 21, fontWeight: FontWeight.w900),
+              ),
+              const Text(
+                S.chooseDialectKurmanji,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(fontFamily: 'Nunito', fontSize: 19, fontWeight: FontWeight.w900, color: Colors.white70),
               ),
               const Spacer(),
               _DialectCard(
@@ -62,10 +69,18 @@ class DialectSelectScreen extends ConsumerWidget {
                 onTap: () => _pick(context, ref, Dialect.kurmanji),
               ),
               const Spacer(),
-              Text(
-                S.switchLaterBilingual,
+              const Text(
+                S.switchLaterSorani,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontFamily: 'Vazirmatn', fontSize: 13, color: Colors.white70, height: 1.6),
+                textDirection: TextDirection.rtl,
+                style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 13, color: Colors.white70, height: 1.6),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                S.switchLaterKurmanji,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.ltr,
+                style: TextStyle(fontFamily: 'Nunito', fontSize: 13, color: Colors.white70, height: 1.5),
               ),
               const SizedBox(height: 16),
             ]),

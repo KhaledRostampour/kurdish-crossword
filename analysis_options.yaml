@@ -4,6 +4,11 @@ analyzer:
   errors:
     deprecated_member_use: ignore
     unnecessary_underscores: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
 
 linter:
   rules:

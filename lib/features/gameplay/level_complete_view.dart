@@ -79,7 +79,7 @@ class _LevelCompleteViewState extends ConsumerState<LevelCompleteView> with Tick
     }
 
     return Material(
-      color: const Color(0xB3060B14),
+      color: const Color(0xE6060B14),
       child: Stack(children: [
         Positioned.fill(child: IgnorePointer(child: _Confetti(controller: _confetti))),
         SafeArea(
@@ -182,7 +182,7 @@ class DailyCompleteView extends ConsumerWidget {
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
     return Material(
-      color: const Color(0xB3060B14),
+      color: const Color(0xE6060B14),
       child: Center(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.calendar_month_rounded, size: 80, color: AppColors.gold),

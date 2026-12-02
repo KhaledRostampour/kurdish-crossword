@@ -68,7 +68,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       await nav.push(FadeScaleRoute(child: PhaseIntroScreen(phase: phase)));
       if (!mounted) return;
     }
-    await nav.push(FadeScaleRoute(child: GameplayScreen(content: content, levelNumber: level)));
+    await nav.push(
+      FadeScaleRoute(
+        child: GameplayScreen(content: content, levelNumber: level),
+      ),
+    );
   }
 
   @override
@@ -98,113 +102,141 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Directionality(
       textDirection: d.textDirection,
       child: Scaffold(
-        body: Stack(fit: StackFit.expand, children: [
-          PhaseBackdrop(asset: phase.imageAsset, dim: 0.18, accent: phase.accent),
-          const AmbientParticles(),
-          SafeArea(
-            child: Column(children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
-                child: Row(children: [
-                  CurrencyPill(value: u.stars, gem: false, onTap: () => showStore(context)),
-                  const SizedBox(width: 6),
-                  CurrencyPill(value: u.gems, gem: true, onTap: () => showStore(context)),
-                  const Spacer(),
-                  RoundButton(icon: Icons.settings_rounded, size: 40, onTap: () => showSettingsSheet(context)),
-                ]),
-              ),
-              const SizedBox(height: 8),
-              const BrandLogo(size: 0.72, showSorani: false),
-              Expanded(
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  // start-side badges
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+            PhaseBackdrop(asset: phase.imageAsset, dim: 0.18, accent: phase.accent),
+            const AmbientParticles(),
+            SafeArea(
+              child: Column(
+                children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Column(children: [
-                      _SideBadge(
-                        icon: Icons.calendar_month_rounded,
-                        label: s.dailyPuzzle,
-                        dot: dailyUnlocked && !dailyDoneToday,
-                        locked: !dailyUnlocked,
-                        onTap: () => Navigator.of(context).push(FadeScaleRoute(child: DailyPuzzleScreen(content: content))),
-                      ),
-                      _SideBadge(
-                        icon: Icons.celebration_rounded,
-                        label: s.eventName(DateTime.now().weekday),
-                        dot: eventReady,
-                        caption: _hms(_untilMidnight()),
-                        onTap: () => showDailyEvent(context),
-                      ),
-                      if (boxes.isNotEmpty)
-                        _SideBadge(
-                          custom: GiftBox(size: 34, color: AppColors.purple, lidOpen: boxReady ? 0.3 : 0),
-                          label: s.mysteryBox,
-                          dot: boxReady,
-                          caption: boxReady ? s.open : _hms(Duration(milliseconds: boxes.first - now)),
-                          onTap: () => showMysteryBoxes(context),
+                    padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+                    child: Row(
+                      children: [
+                        CurrencyPill(value: u.stars, gem: false, onTap: () => showStore(context)),
+                        const SizedBox(width: 6),
+                        CurrencyPill(value: u.gems, gem: true, onTap: () => showStore(context)),
+                        const Spacer(),
+                        RoundButton(icon: Icons.settings_rounded, size: 40, onTap: () => showSettingsSheet(context)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  const BrandLogo(size: 0.72, showSorani: false),
+                  Expanded(
+                    child: Stack(
+                      children: [
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              // progress block
+                              Container(
+                                width: 140,
+                                height: 140,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: Colors.white.withValues(alpha: 0.16),
+                                  border: Border.all(color: Colors.white.withValues(alpha: 0.55), width: 2),
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(KurdishText.number(level, d), style: AppTheme.title(d, 46)),
+                                    Text(s.level, style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1)),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              FancyProgress(
+                                value: chest,
+                                max: Economy.chestEvery,
+                                trailing: const GiftBox(size: 46, color: AppColors.purple),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(phase.title, style: AppTheme.title(d, 15)),
+                              FancyProgress(
+                                value: phaseDone,
+                                max: phase.levelCount,
+                                color: phase.accent,
+                                trailing: _MiniPostcard(asset: phase.thumbAsset, color: phase.accent),
+                              ),
+                              const SizedBox(height: 16),
+                              GlossyButton(
+                                label: finished ? s.completed : s.levelN(level),
+                                width: 260,
+                                height: 62,
+                                fontSize: 26,
+                                pulse: !finished,
+                                onTap: finished ? null : () => _play(content),
+                              ),
+                            ],
+                          ),
                         ),
-                      if (!u.adFree)
-                        _SideBadge(custom: const NoAdsBadge(size: 30), label: s.noAds, onTap: () => showStore(context)),
-                    ]),
+                        // start-side badges
+                        PositionedDirectional(
+                          top: 4,
+                          start: 0,
+                          child: Column(
+                            children: [
+                              _SideBadge(
+                                icon: Icons.calendar_month_rounded,
+                                label: s.dailyPuzzle,
+                                dot: dailyUnlocked && !dailyDoneToday,
+                                locked: !dailyUnlocked,
+                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: DailyPuzzleScreen(content: content))),
+                              ),
+                              _SideBadge(
+                                icon: Icons.celebration_rounded,
+                                label: s.eventName(DateTime.now().weekday),
+                                dot: eventReady,
+                                caption: _hms(_untilMidnight()),
+                                onTap: () => showDailyEvent(context),
+                              ),
+                              if (boxes.isNotEmpty)
+                                _SideBadge(
+                                  custom: GiftBox(size: 34, color: AppColors.purple, lidOpen: boxReady ? 0.3 : 0),
+                                  label: s.mysteryBox,
+                                  dot: boxReady,
+                                  caption: boxReady ? s.open : _hms(Duration(milliseconds: boxes.first - now)),
+                                  onTap: () => showMysteryBoxes(context),
+                                ),
+                              if (!u.adFree) _SideBadge(custom: const NoAdsBadge(size: 30), label: s.noAds, onTap: () => showStore(context)),
+                            ],
+                          ),
+                        ),
+                        PositionedDirectional(
+                          top: 4,
+                          end: 0,
+                          child: Column(
+                            children: [
+                              _SideBadge(
+                                icon: Icons.map_rounded,
+                                label: s.journey,
+                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: JourneyScreen(content: content))),
+                              ),
+                              _SideBadge(
+                                icon: Icons.person_rounded,
+                                label: s.profile,
+                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: ProfileScreen(content: content))),
+                              ),
+                              _SideBadge(icon: Icons.storefront_rounded, label: s.store, onTap: () => showStore(context)),
+                              _SideBadge(icon: Icons.menu_book_rounded, label: s.info, onTap: () => showCulturalInfo(context, phase)),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const Spacer(),
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Column(children: [
-                      _SideBadge(
-                        icon: Icons.map_rounded,
-                        label: s.journey,
-                        onTap: () => Navigator.of(context).push(FadeScaleRoute(child: JourneyScreen(content: content))),
-                      ),
-                      _SideBadge(
-                        icon: Icons.person_rounded,
-                        label: s.profile,
-                        onTap: () => Navigator.of(context).push(FadeScaleRoute(child: ProfileScreen(content: content))),
-                      ),
-                      _SideBadge(icon: Icons.storefront_rounded, label: s.store, onTap: () => showStore(context)),
-                      _SideBadge(icon: Icons.menu_book_rounded, label: s.info, onTap: () => showCulturalInfo(context, phase)),
-                    ]),
-                  ),
-                ]),
+                  const SizedBox(height: 14),
+                  _AlbumStrip(content: content, world: world.map((e) => e.id).toList(), collected: p.postcards, title: phase.worldTitle),
+                ],
               ),
-              // progress block
-              Container(
-                width: 140,
-                height: 140,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: 0.16),
-                  border: Border.all(color: Colors.white.withValues(alpha: 0.55), width: 2),
-                ),
-                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Text(KurdishText.number(level, d), style: AppTheme.title(d, 46)),
-                  Text(s.level, style: const TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1)),
-                ]),
-              ),
-              const SizedBox(height: 14),
-              FancyProgress(value: chest, max: Economy.chestEvery, trailing: const GiftBox(size: 46, color: AppColors.purple)),
-              const SizedBox(height: 4),
-              Text(phase.title, style: AppTheme.title(d, 15)),
-              FancyProgress(
-                value: phaseDone,
-                max: phase.levelCount,
-                color: phase.accent,
-                trailing: _MiniPostcard(asset: phase.thumbAsset, color: phase.accent),
-              ),
-              const SizedBox(height: 16),
-              GlossyButton(
-                label: finished ? s.completed : s.levelN(level),
-                width: 260,
-                height: 62,
-                fontSize: 26,
-                pulse: !finished,
-                onTap: finished ? null : () => _play(content),
-              ),
-              const SizedBox(height: 14),
-              _AlbumStrip(content: content, world: world.map((e) => e.id).toList(), collected: p.postcards, title: phase.worldTitle),
-            ]),
-          ),
-        ]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -236,19 +268,21 @@ class _SideBadge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       child: SizedBox(
         width: 70,
-        child: Column(children: [
-          Opacity(
-            opacity: locked ? 0.55 : 1,
-            child: RoundButton(icon: locked ? Icons.lock_rounded : icon, size: 48, dot: dot, onTap: onTap, child: locked ? null : custom),
-          ),
-          Text(
-            caption ?? label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 4)]),
-          ),
-        ]),
+        child: Column(
+          children: [
+            Opacity(
+              opacity: locked ? 0.55 : 1,
+              child: RoundButton(icon: locked ? Icons.lock_rounded : icon, size: 48, dot: dot, onTap: onTap, child: locked ? null : custom),
+            ),
+            Text(
+              caption ?? label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 4)]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -260,19 +294,19 @@ class _MiniPostcard extends StatelessWidget {
   final Color color;
   @override
   Widget build(BuildContext context) => Transform.rotate(
-        angle: 0.12,
-        child: Container(
-          width: 32,
-          height: 44,
-          decoration: BoxDecoration(
-            color: color,
-            border: Border.all(color: Colors.white, width: 2.5),
-            borderRadius: BorderRadius.circular(4),
-            boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 6)],
-          ),
-          child: Image.asset(asset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox()),
-        ),
-      );
+    angle: 0.12,
+    child: Container(
+      width: 32,
+      height: 44,
+      decoration: BoxDecoration(
+        color: color,
+        border: Border.all(color: Colors.white, width: 2.5),
+        borderRadius: BorderRadius.circular(4),
+        boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 6)],
+      ),
+      child: Image.asset(asset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const SizedBox()),
+    ),
+  );
 }
 
 class _AlbumStrip extends ConsumerWidget {
@@ -292,39 +326,52 @@ class _AlbumStrip extends ConsumerWidget {
           color: AppColors.cream,
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Transform.translate(
-            offset: const Offset(0, -12),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
-              decoration: BoxDecoration(color: AppColors.creamDeep, borderRadius: BorderRadius.circular(12)),
-              child: Text(title, style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 13)),
-            ),
-          ),
-          SizedBox(
-            height: 58,
-            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-              for (final id in world)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Container(
-                    width: 40,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFE9DFC8),
-                      borderRadius: BorderRadius.circular(6),
-                      border: Border.all(color: Colors.white, width: 2),
-                      boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3)],
-                    ),
-                    clipBehavior: Clip.antiAlias,
-                    child: collected.contains(id)
-                        ? Image.asset(content.phaseById(id).thumbAsset, fit: BoxFit.cover, errorBuilder: (_, __, ___) => ColoredBox(color: content.phaseById(id).accent))
-                        : const Icon(Icons.question_mark_rounded, color: Color(0xFFBFAE8A)),
-                  ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Transform.translate(
+              offset: const Offset(0, -12),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 3),
+                decoration: BoxDecoration(color: AppColors.creamDeep, borderRadius: BorderRadius.circular(12)),
+                child: Text(
+                  title,
+                  style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 13),
                 ),
-            ]),
-          ),
-        ]),
+              ),
+            ),
+            SizedBox(
+              height: 58,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (final id in world)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: Container(
+                        width: 40,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE9DFC8),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: Colors.white, width: 2),
+                          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3)],
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: collected.contains(id)
+                            ? Image.asset(
+                                content.phaseById(id).thumbAsset,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => ColoredBox(color: content.phaseById(id).accent),
+                              )
+                            : const Icon(Icons.question_mark_rounded, color: Color(0xFFBFAE8A)),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -338,23 +385,32 @@ class _WelcomeGift extends ConsumerWidget {
     final u = ref.watch(userProvider);
     return GamePopup(
       title: s.welcomeGift,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        RewardChips(reward: Reward(stars: u.stars, gems: u.gems, hints: u.hints, hammers: u.hammers)),
-        const SizedBox(height: 8),
-        const GiftBox(size: 130, lidOpen: 0.25),
-        const SizedBox(height: 8),
-        Text(s.welcomeGiftDesc, textAlign: TextAlign.center, style: const TextStyle(color: AppColors.brownSoft, fontSize: 15, height: 1.45)),
-        const SizedBox(height: 14),
-        GlossyButton(
-          label: s.collect,
-          width: 200,
-          height: 52,
-          onTap: () {
-            ref.read(audioProvider).play(Sfx.coin);
-            Navigator.of(context).pop();
-          },
-        ),
-      ]),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          RewardChips(
+            reward: Reward(stars: u.stars, gems: u.gems, hints: u.hints, hammers: u.hammers),
+          ),
+          const SizedBox(height: 8),
+          const GiftBox(size: 130, lidOpen: 0.25),
+          const SizedBox(height: 8),
+          Text(
+            s.welcomeGiftDesc,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.brownSoft, fontSize: 15, height: 1.45),
+          ),
+          const SizedBox(height: 14),
+          GlossyButton(
+            label: s.collect,
+            width: 200,
+            height: 52,
+            onTap: () {
+              ref.read(audioProvider).play(Sfx.coin);
+              Navigator.of(context).pop();
+            },
+          ),
+        ],
+      ),
     );
   }
 }
