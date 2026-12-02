@@ -212,6 +212,16 @@ class S {
   String get dailySolved => _s ? 'پەندی ئەمڕۆت دۆزییەوە!' : 'Te gotina îro dît!';
   String get dailyCome => _s ? 'سبەی وەرەوە بۆ پەندێکی نوێ.' : 'Sibê were ji bo gotineke nû.';
 
+  // ---------------------------------------------------------------- life skills
+  String get lifeSkill => _s ? 'توانای ژیان' : 'Jêhatiya jiyanê';
+  String get lifeSkills => _s ? 'تواناکانی ژیان' : 'Jêhatiyên jiyanê';
+  String get whyItMatters => _s ? 'بۆچی گرنگە؟' : 'Çima girîng e?';
+  String get howToPractise => _s ? 'چۆن ڕاهێنانی لەسەر بکەیت' : 'Çawa pê re bixebitî';
+  String get sourceLabel => _s ? 'سەرچاوە' : 'Çavkanî';
+  String shareSkill(String title) => _s
+      ? '«$title»: یەکێک لە تواناکانی ژیان کە هەموومان پێویستمانە 💡 لە یاریی پەیڤستان فێری بووم.\n#پەیڤستان #تواناکانی_ژیان'
+      : '"$title": yek ji jêhatiyên jiyanê ku em hemû hewce dikin 💡 Min di lîstika Peyvistanê de fêr bû.\n#Peyvistan #JêhatiyênJiyanê';
+
   // ---------------------------------------------------------------- proverbs & sharing
   String get proverbTitle => _s ? 'پەندی پێشینان' : 'Gotinên pêşiyan';
   String get proverbClue => _s ? 'ڕێنمایی' : 'Nîşan';

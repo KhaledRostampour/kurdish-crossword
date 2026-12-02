@@ -97,6 +97,7 @@ class UserData {
       ..welcomeClaimed = j['welcomeClaimed'] as bool? ?? false
       ..rated = j['rated'] as bool? ?? false
       ..tutorials = ((j['tutorials'] as List?) ?? []).cast<String>().toSet()
+      ..skillsSeen = ((j['skillsSeen'] as List?) ?? []).cast<String>()
       ..mysteryReadyAt = (j['mysteryReadyAt'] as List?)?.cast<int>() ?? []
       ..eventDate = j['eventDate'] as String?
       ..eventLevels = j['eventLevels'] as int? ?? 0
@@ -132,6 +133,9 @@ class UserData {
   bool rated = false;
   Set<String> tutorials = {};
 
+  /// Life-skill cards already shown, in order (shared by both dialects).
+  List<String> skillsSeen = [];
+
   /// Ready times (epoch ms) of unopened mystery boxes.
   List<int> mysteryReadyAt = [];
 
@@ -166,6 +170,7 @@ class UserData {
     'welcomeClaimed': welcomeClaimed,
     'rated': rated,
     'tutorials': tutorials.toList(),
+    'skillsSeen': skillsSeen,
     'mysteryReadyAt': mysteryReadyAt,
     'eventDate': eventDate,
     'eventLevels': eventLevels,
