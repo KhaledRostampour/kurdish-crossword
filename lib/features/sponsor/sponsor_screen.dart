@@ -188,13 +188,29 @@ Future<void> showAdvertiseSheet(BuildContext context) => showGamePopup(context, 
       if (cfg == null) return const SizedBox();
       return Directionality(
         textDirection: ref.watch(dialectProvider).textDirection,
-        child: Stack(children: [
-          _SponsorPlaceholder(config: cfg),
-          PositionedDirectional(
-            top: 28,
-            end: 28,
-            child: Pressable(onTap: () => Navigator.of(ctx).pop(), child: const Icon(Icons.close_rounded, color: AppColors.brownSoft, size: 30)),
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 380),
+              child: Stack(clipBehavior: Clip.none, children: [
+                _SponsorPlaceholder(config: cfg),
+                PositionedDirectional(
+                  top: 22,
+                  end: 12,
+                  child: Pressable(
+                    onTap: () => Navigator.of(ctx).pop(),
+                    child: Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(color: AppColors.creamDeep.withValues(alpha: 0.8), shape: BoxShape.circle),
+                      child: const Icon(Icons.close_rounded, color: AppColors.brown, size: 22),
+                    ),
+                  ),
+                ),
+              ]),
+            ),
           ),
-        ]),
+        ),
       );
     }));

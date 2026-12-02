@@ -65,6 +65,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   final _pillKey = GlobalKey();
   final _starPillKey = GlobalKey();
   final _jarKey = GlobalKey();
+  final _hintKey = GlobalKey();
+  final _hammerKey = GlobalKey();
   final _wheelKey = GlobalKey<LetterWheelState>();
 
   String _preview = '';
@@ -84,6 +86,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   bool _dailyDone = false;
   String? _coach;
   VoidCallback? _coachAction;
+  /// What the current tip talks about, in stack coordinates (null: no spotlight).
+  Rect? Function()? _coachTarget;
   List<int>? _demo;
 
   Dialect get d => widget.content.dialect;
@@ -133,9 +137,10 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   bool _seen(String k) => ref.read(userProvider).tutorials.contains('${d.name}:$k');
   void _markSeen(String k) => ref.read(userProvider.notifier).update((u) => u.tutorials.add('${d.name}:$k'));
 
-  void _showCoach(String key, String text, {List<int>? demo, bool needsTap = true}) {
+  void _showCoach(String key, String text, {List<int>? demo, bool needsTap = true, Rect? Function()? target}) {
     setState(() {
       _coach = text;
+      _coachTarget = target;
       _demo = demo;
       _coachAction = needsTap
           ? () {
@@ -143,6 +148,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
               setState(() {
                 _coach = null;
                 _demo = null;
+                _coachTarget = null;
               });
             }
           : null;
@@ -170,13 +176,13 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
         _coachAction = null;
       });
     } else if (n == 2 && !_seen('shuffle')) {
-      _showCoach('shuffle', s.tutShuffle);
+      _showCoach('shuffle', s.tutShuffle, target: _shuffleRect);
     } else if (n == 3 && !_seen('hint')) {
-      _showCoach('hint', s.tutHint);
+      _showCoach('hint', s.tutHint, target: () => _rectOf(_hintKey));
     } else if (n == 6 && !_seen('hammer')) {
-      _showCoach('hammer', s.tutHammer);
+      _showCoach('hammer', s.tutHammer, target: () => _rectOf(_hammerKey));
     } else if (_s.bird != null && !_seen('bird')) {
-      _showCoach('bird', s.tutBird);
+      _showCoach('bird', s.tutBird, target: _birdRect);
     }
   }
 
@@ -186,6 +192,24 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     final stack = _stackKey.currentContext?.findRenderObject() as RenderBox?;
     if (box == null || stack == null) return Offset.zero;
     return stack.globalToLocal(box.localToGlobal(a.alongSize(box.size)));
+  }
+
+  Rect? _rectOf(GlobalKey k) {
+    final box = k.currentContext?.findRenderObject() as RenderBox?;
+    final stack = _stackKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || stack == null || !box.hasSize) return null;
+    return stack.globalToLocal(box.localToGlobal(Offset.zero)) & box.size;
+  }
+
+  Rect? _shuffleRect() {
+    final r = _rectOf(_wheelKey);
+    if (r == null) return null;
+    return Rect.fromCenter(center: r.center, width: r.width * 0.3, height: r.width * 0.3);
+  }
+
+  Rect? _birdRect() {
+    final b = _s.bird;
+    return b == null ? null : _cellRect(b).inflate(4);
   }
 
   Rect _cellRect(Cell c) {
@@ -212,7 +236,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       audio.letterNote(letters.length);
       audio.haptic();
     } else if (letters.length < prevLen) {
-      audio.play(Sfx.deselect, volume: 0.6);
+      audio.play(Sfx.deselect, volume: 0.3);
     }
   }
 
@@ -301,7 +325,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       _onLevelComplete();
     } else {
       autosave(ref, d, _s, daily: widget.daily);
-      if (_s.bird != null && !_seen('bird') && _coach == null) _showCoach('bird', s.tutBird);
+      if (_s.bird != null && !_seen('bird') && _coach == null) _showCoach('bird', s.tutBird, target: _birdRect);
     }
   }
 
@@ -322,7 +346,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       p.bonusFound += 1;
     });
     autosave(ref, d, _s, daily: widget.daily);
-    if (!_seen('extra')) _showCoach('extra', s.tutExtra);
+    if (!_seen('extra')) _showCoach('extra', s.tutExtra, target: () => _rectOf(_jarKey));
   }
 
   // ------------------------------------------------------------ animations
@@ -565,13 +589,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
             ]),
           ),
           if (_targetMode) _targetBanner(str),
-          if (_coach != null)
-            Positioned(
-              left: 16,
-              right: 16,
-              top: mq.size.height * 0.36,
-              child: Center(child: CoachCard(text: _coach!, onGotIt: _coachAction, gotItLabel: str.gotIt)),
-            ),
+          if (_coach != null) ..._coachLayer(mq.size, str),
+
           // flying letters
           for (final f in _flights) _flightWidget(f),
           for (final f in _stars) _starWidget(f),
@@ -590,6 +609,35 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     );
   }
 
+  /// Tip card; when the tip is about a specific control, the rest of the screen
+  /// dims, the control gets a pulsing ring and a bouncing arrow points at it.
+  List<Widget> _coachLayer(Size screen, S str) {
+    final card = CoachCard(text: _coach!, onGotIt: _coachAction, gotItLabel: str.gotIt);
+    final target = _coachTarget?.call();
+    if (target == null) {
+      return [Positioned(left: 16, right: 16, top: screen.height * 0.36, child: Center(child: card))];
+    }
+    final below = target.center.dy < screen.height * 0.45; // target near the top: card goes under it
+    const arrowGap = 64.0;
+    return [
+      Positioned.fill(
+        child: IgnorePointer(
+          child: AnimatedBuilder(
+            animation: _pulse,
+            builder: (_, __) => CustomPaint(painter: _SpotlightPainter(target, _pulse.value, below)),
+          ),
+        ),
+      ),
+      Positioned(
+        left: 16,
+        right: 16,
+        top: below ? target.bottom + arrowGap : null,
+        bottom: below ? null : screen.height - target.top + arrowGap,
+        child: Center(child: card),
+      ),
+    ];
+  }
+
   Widget _topBar(int stars, int gems, S str) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
@@ -600,7 +648,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
         CurrencyPill(value: gems, gem: true, onTap: () => showStore(context)),
         const Spacer(),
         RoundButton(
-          icon: Icons.menu_book_rounded,
+          icon: Icons.museum_rounded,
           size: 40,
           onTap: () => showCulturalInfo(context, widget.content.phaseForLevel(_level.number)),
         ),
@@ -611,10 +659,16 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
 
   Widget _wheelArea(dynamic u, S str, Color accent, int jar, Size screen) {
     return LayoutBuilder(builder: (context, box) {
-      final wheel = math.min(math.min(box.maxWidth * 0.66, box.maxHeight * 0.94), 330.0);
-      final btn = math.max(44.0, math.min(56.0, wheel * 0.2));
+      // Booster buttons sit in the side gutters, never on the wheel itself, so a
+      // swipe across the letters can't brush them.
+      const btn = 50.0;
+      const gutter = btn + 12 + 10; // button box width + edge margin + gap to wheel
+      final wheel = math.min(math.min(box.maxWidth - 2 * gutter, box.maxHeight * 0.94), 330.0);
       final rocketUnlocked = widget.daily || _level.number >= Economy.rocketUnlockLevel;
-      return Stack(alignment: Alignment.center, children: [
+      return SizedBox(
+        width: box.maxWidth,
+        height: box.maxHeight,
+        child: Stack(alignment: Alignment.center, children: [
         LetterWheel(
           key: _wheelKey,
           letters: _level.letters,
@@ -629,10 +683,11 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
         ),
         // start side (left in LTR, right in RTL): hammer + bonus jar
         PositionedDirectional(
-          start: 6,
-          top: box.maxHeight * 0.08,
+          start: 4,
+          top: box.maxHeight * 0.04,
           child: RoundButton(
-            icon: Icons.gavel_rounded,
+            key: _hammerKey,
+            icon: Icons.hardware_rounded,
             size: btn,
             glow: _targetMode,
             badge: u.hammers > 0 ? KurdishText.number(u.hammers, d) : null,
@@ -642,8 +697,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
           ),
         ),
         PositionedDirectional(
-          start: 6,
-          bottom: box.maxHeight * 0.06,
+          start: 4,
+          bottom: box.maxHeight * 0.04,
           child: AnimatedBuilder(
             animation: _jarBounce,
             builder: (_, child) {
@@ -654,7 +709,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
             child: KeyedSubtree(
               key: _jarKey,
               child: RoundButton(
-                icon: Icons.auto_stories_rounded,
+                icon: Icons.savings_rounded,
+                iconColor: const Color(0xFFD9B8FF),
                 size: btn,
                 glow: jar >= Economy.bonusJarTarget,
                 badge: _s.bonusFound.isEmpty ? null : KurdishText.number(_s.bonusFound.length, d),
@@ -667,9 +723,10 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
         ),
         // end side: hint + rocket
         PositionedDirectional(
-          end: 6,
-          top: box.maxHeight * 0.08,
+          end: 4,
+          top: box.maxHeight * 0.04,
           child: RoundButton(
+            key: _hintKey,
             icon: Icons.lightbulb_rounded,
             iconColor: const Color(0xFFFFE07A),
             size: btn,
@@ -680,8 +737,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
           ),
         ),
         PositionedDirectional(
-          end: 6,
-          bottom: box.maxHeight * 0.06,
+          end: 4,
+          bottom: box.maxHeight * 0.04,
           child: Opacity(
             opacity: rocketUnlocked ? 1 : 0.45,
             child: RoundButton(
@@ -695,7 +752,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
             ),
           ),
         ),
-      ]);
+      ]),
+      );
     });
   }
 
@@ -776,6 +834,56 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       ),
     );
   }
+}
+
+class _SpotlightPainter extends CustomPainter {
+  _SpotlightPainter(this.target, this.t, this.arrowDown);
+  final Rect target;
+  final double t; // 0..1 pulse
+  final bool arrowDown; // card is below the target, so the arrow points up at it
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final hole = RRect.fromRectAndRadius(target.inflate(8), Radius.circular(math.min(target.width, target.height) / 2 + 8));
+    final dim = Path.combine(
+      PathOperation.difference,
+      Path()..addRect(Offset.zero & size),
+      Path()..addRRect(hole),
+    );
+    canvas.drawPath(dim, Paint()..color = const Color(0x99000000));
+
+    // pulsing gold ring
+    final ring = hole.inflate(2 + 6 * t);
+    canvas.drawRRect(
+      ring,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = AppColors.gold.withValues(alpha: 0.95 - 0.5 * t),
+    );
+
+    // bouncing arrow between the card and the target
+    final bob = 8 * t;
+    final x = target.center.dx;
+    final tip = arrowDown ? Offset(x, target.bottom + 14 + bob) : Offset(x, target.top - 14 - bob);
+    final dir = arrowDown ? 1.0 : -1.0; // +1: shaft extends downward from the tip
+    final tail = tip + Offset(0, 34 * dir);
+    final paint = Paint()
+      ..color = AppColors.gold
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round
+      ..style = PaintingStyle.stroke;
+    canvas.drawLine(tail, tip + Offset(0, 6 * dir), paint);
+    final head = Path()
+      ..moveTo(tip.dx, tip.dy)
+      ..lineTo(tip.dx - 13, tip.dy + 15 * dir)
+      ..lineTo(tip.dx + 13, tip.dy + 15 * dir)
+      ..close();
+    canvas.drawPath(head, Paint()..color = AppColors.gold);
+  }
+
+  @override
+  bool shouldRepaint(_SpotlightPainter old) => old.target != target || old.t != t || old.arrowDown != arrowDown;
 }
 
 class _JarProgress extends StatelessWidget {
