@@ -1,0 +1,34 @@
+# Words never used in puzzles (wiki/template leftovers, loan jargon). One per line.
+TEXT
+MARK
+PAG
+NOT
+FORMAT
+START
+PORTAL
+LAT
+ŞABLON
+FONT
+ORG
+WEB
+SITE
+LINK
+ISBN
+DATE
+TITLE
+NAME
+URL
+ROCK
+LAW
+ART
+BEST
+WEST
+LAND
+PARK
+BAND
+GLOBAL
+REFORM
+OPERA
+INTERNET
+# productive bi- adjectives (dictionary v3 review)
+bipûrt

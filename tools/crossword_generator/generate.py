@@ -32,30 +32,59 @@ BLOCK_FILES = {"sorani": "wordlists/sorani_block.txt", "kurmanji": "wordlists/ku
 
 
 # ---------------------------------------------------------------- difficulty
-# Levels per phase: short early phases (quick sense of progress), long late ones.
-PHASE_LENGTHS = [8, 8, 10, 10, 12, 14, 14, 16, 16, 18] + [20] * 10 + [25] * 10  # 576 levels
-REPEAT_GAP = 150  # a grid word is not reused within this many levels
+# Levels per dialect: sized so most of the dictionary appears in some grid.
+# Long words mostly enter a grid as their own wheel, so coverage needs many big-wheel levels.
+LEVEL_COUNTS = {"sorani": 3000, "kurmanji": 4500}
+FIRST_PHASE_LEN = 9  # early phases are short (quick sense of progress); later ones grow
+REPEAT_GAP = 100  # a grid word is never reused within this many levels (hard rule; tested)
+def max_uses(w: str) -> int:
+    """A grid word appears in at most this many levels (unless nothing else fits): short words
+    are needed often to link grids, longer ones should mostly appear once or twice."""
+    return 4 if len(w) <= 4 else (3 if len(w) == 5 else 2)
+
+
+def phase_lengths(n: int, total: int) -> list[int]:
+    """Lengths for n phases summing to total: ~9 levels at first, growing smoothly
+    (length = 9 + b * t^1.3, t = 0..1 across the phases; b solved for the total)."""
+    if n == 1:
+        return [total]
+    ts = [(i / (n - 1)) ** 1.3 for i in range(n)]
+    b = max(0.0, (total - FIRST_PHASE_LEN * n) / sum(ts))
+    raw = [FIRST_PHASE_LEN + b * t for t in ts]
+    out = [max(4, int(x)) for x in raw]
+    # hand out the rounding remainder to the phases that lost the most
+    order = sorted(range(n), key=lambda i: out[i] - raw[i])
+    i = 0
+    while sum(out) < total:
+        out[order[i % n]] += 1
+        i += 1
+    while sum(out) > total:
+        j = max(range(n), key=lambda k: out[k])
+        out[j] -= 1
+    return out
 
 
 def spec_for(level: int, total: int, rng: random.Random) -> dict:
     """Smooth difficulty curve: wheel size, word count and word rarity all rise slowly."""
     p = (level - 1) / max(1, total - 1)
+
+    def pick(x: float) -> int:  # 5.3 -> 5 most of the time, 6 sometimes
+        lo = int(x)
+        return lo + (1 if rng.random() < x - lo else 0)
+
     if level <= 3:
         wheel, words, maxdim = 3, (3, 3), 5
     elif level <= 10:
         wheel, words, maxdim = 4, (3, 5), 6
     elif level <= 40:
         wheel, words, maxdim = (4 if rng.random() < 0.25 else 5), (4, 6), 7
-    elif level <= 110:
-        wheel, words, maxdim = (6 if rng.random() < (level - 40) / 140 else 5), (5, 8), 8
-    elif level <= 220:
-        wheel, words, maxdim = (5 if rng.random() < 0.15 else 6), (6, 9), 9
-    elif level <= 380:
-        wheel, words, maxdim = (7 if rng.random() < (level - 220) / 320 else 6), (7, 11), 10
     else:
-        wheel, words, maxdim = (6 if rng.random() < 0.2 else 7), (8, 12), 10
+        wheel = min(8, pick(5.0 + 3.1 * p ** 0.6))  # 5 letters -> 8 letters
+        lo = round(5 + 5.5 * p ** 0.8)  # 5 words -> ~10-13 words
+        words = (lo, min(13, lo + 3))
+        maxdim = min(10, round(8 + 2.5 * p ** 0.5))
     # word rarity: quantile ceiling and the average the level aims for
-    qmax = min(1.0, 0.10 + 0.95 * p ** 0.75)
+    qmax = min(1.0, 0.10 + 1.05 * p ** 0.75)
     qtarget = 0.04 + 0.62 * p
     return dict(wheel=wheel, words=words, maxdim=maxdim, qmax=qmax, qtarget=qtarget)
 
@@ -214,7 +243,7 @@ def load_phases(dialect):
             "worldTitle": loc["worldTitle"], "regionTag": loc["regionTag"],
             "category": item["category"], "title": loc["title"],
             "shortTeaser": loc["shortTeaser"], "fullStory": loc["fullStory"],
-            "image": item["id"],
+            "image": item.get("image", item["id"]),  # new places may reuse an existing picture
             "accent": item["accentColorHex"],
             "levelStart": item["levelStart"], "levelEnd": item["levelEnd"],
         })
@@ -232,6 +261,16 @@ def load_dictionary(dialect: str) -> list[tuple]:
     return rows
 
 
+def productive(w: str, pos: str, dialect: str) -> bool:
+    """Unattested words built by a productive pattern (Kurmanji bi-...-î / bê-..., Sorani
+    negated or conjugated verb forms) read as made up in a grid, so they stay bonus-only."""
+    if dialect == "kurmanji":
+        return (w.startswith("BI") and w.endswith("Î")) or w.startswith("BÊ") or w.endswith(("BÛYÎ", "KIRÎ"))
+    if pos in ("verb", "verb_noun", "lex") and w[:2] in ("نە", "مە"):
+        return True
+    return w.endswith(("ت", "یت", "ێت", "تە", "مان", "تان"))
+
+
 def sig(w) -> str:
     return "".join(sorted(w))
 
@@ -246,6 +285,16 @@ def sub_sigs(letters: str) -> set:
     return out
 
 
+_SUBSIG_CACHE: dict = {}
+
+
+def cached_sub_sigs(letters: str) -> set:
+    s = _SUBSIG_CACHE.get(letters)
+    if s is None:
+        s = _SUBSIG_CACHE[letters] = sub_sigs(letters)
+    return s
+
+
 def generate(dialect: str, count: int | None = None, seed: int = 7):
     rng = random.Random(seed + (1 if dialect == "sorani" else 2))
     block = set()
@@ -258,7 +307,8 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
     # allowed sparingly in harder levels ("extra": news text rarely says "key" or "magpie").
     # Everything else is bonus-only.
     main = {r[0] for r in rows if r[2] > 0 or r[3] == "core"}
-    extra = {r[0] for r in rows if r[0] not in main and r[4].startswith("noun") and len(r[0]) <= 6}
+    # Unattested dictionary words are valid but rarer: they come in the second half of the curve.
+    extra = {r[0] for r in rows if r[0] not in main and not productive(r[0], r[4], dialect)}
     grid_rows = sorted((r for r in rows if r[0] in main or r[0] in extra), key=lambda r: (r[0] in extra, r[1]))
     q = {r[0]: i / max(1, len(grid_rows) - 1) for i, r in enumerate(grid_rows)}  # 0 = easiest
     grid_by_sig: dict = {}
@@ -270,19 +320,21 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
     print(f"  {dialect}: {len(rows)} dictionary words, {len(main)} common + {len(extra)} extra grid-eligible")
 
     phases = load_phases(dialect)
+    total = count or LEVEL_COUNTS[dialect]
     start = 1
     phase_of = {}
-    for ph, n in zip(phases, PHASE_LENGTHS):
+    for ph, n in zip(phases, phase_lengths(len(phases), total)):
         ph["levelStart"], ph["levelEnd"] = start, start + n - 1
         for i in range(start, start + n):
             phase_of[i] = ph["id"]
         start += n
-    total = count or (start - 1)
 
+    # The wheel's seed (longest) word is a common word early on; from 25% of the curve rarer
+    # words can seed wheels too, otherwise most of them could never fit in any grid.
     by_len: dict = {}
+    by_len_rare: dict = {}
     for r in grid_rows:
-        if r[0] in main:  # the wheel's seed (longest) word is always a common one
-            by_len.setdefault(len(r[0]), []).append(r[0])
+        (by_len if r[0] in main else by_len_rare).setdefault(len(r[0]), []).append(r[0])
 
     used_seeds: set = set()
     relaxed = Counter()
@@ -296,7 +348,7 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
 
         def subs_for(letters, cap):
             out = []
-            for sg in sub_sigs(letters):
+            for sg in cached_sub_sigs(letters):
                 for w in grid_by_sig.get(sg, ()):
                     if q[w] <= cap:
                         out.append(w)
@@ -311,21 +363,29 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
         while best is None and relax < 8:
             # if the pool runs dry, loosen rarity cap, freshness and word count step by step
             cap = min(1.0, qmax + 0.07 * relax)
-            min_fresh = 0.55 if relax < 3 else max(0.0, 0.2 - 0.05 * (relax - 3))
+            min_fresh = 0.55  # hard rule: never reuse a grid word within REPEAT_GAP levels
             need = max(3, lo_words - relax // 2)
             for n in (sp["wheel"], sp["wheel"] - 1, sp["wheel"] + 1):
-                pool = [w for w in by_len.get(n, ()) if q[w] <= cap and w not in used_seeds and fresh(w) > min_fresh]
+                seeds = by_len.get(n, [])
+                if (lvl - 1) / max(1, total - 1) >= 0.25:
+                    seeds = seeds + by_len_rare.get(n, [])
+                pool = [w for w in seeds if q[w] <= cap and w not in used_seeds and fresh(w) > min_fresh
+                        and uses[w] < max_uses(w)]
                 if not pool:
                     continue
                 for seed_w in rng.sample(pool, min(len(pool), 350)):
                     letters = sig(seed_w)
-                    subs = [w for w in subs_for(letters, cap) if fresh(w) > min_fresh or w == seed_w]
+                    subs = [w for w in subs_for(letters, cap)
+                            if (fresh(w) > min_fresh and (uses[w] < max_uses(w) or relax >= 3)) or w == seed_w]
                     if len(subs) < need:
                         continue
                     k = min(len(subs), hi_words)
                     mean_q = sum(q[w] for w in subs) / len(subs)
                     fr = sum(fresh(w) for w in subs) / len(subs)
-                    val = k * 2.0 + fr * 8 - abs(mean_q - qt) * 12 + fresh(seed_w) * 4 + rng.random() * 3
+                    # coverage: favour wheels that bring dictionary words never used in a grid yet
+                    new = min(hi_words, sum(1 for w in subs if w not in uses))
+                    val = (k * 2.0 + fr * 6 + new * 4.0 - abs(mean_q - qt) * 12 + fresh(seed_w) * 4
+                           + (6 if seed_w not in uses else 0) + rng.random() * 3)
                     if best is None or val > best[0]:
                         best = (val, seed_w, subs)
                 if best is not None:
@@ -340,8 +400,10 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
         letters_pool = Counter(wheel_letters)
         target = rng.randint(lo_words, hi_words)
         # prefer fresh words close to the level's target difficulty
-        cands = sorted(sub_core, key=lambda w: (1 - fresh(w)) * 3 + abs(q[w] - qt) * 2 + rng.random() * 0.6)
-        max_extra = int(1 + 2.5 * (lvl - 1) / max(1, total - 1)) if lvl > 60 else 0
+        cands = sorted(sub_core, key=lambda w: (1 - fresh(w)) * 3 + min(uses[w], 4) * 2.5
+                       + abs(q[w] - qt) * 2 + rng.random() * 0.6)
+        p = (lvl - 1) / max(1, total - 1)
+        max_extra = 0 if p < 0.12 else int(2 + 8 * (p - 0.12) / 0.88)  # up to ~10 rarer words per late level
         kept, n_extra = [], 0
         for w in cands:
             if w in extra:
@@ -371,7 +433,7 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
         grid_words = {w for w, *_ in g.words}
         letters = list(wheel_letters)
         rng.shuffle(letters)
-        bonus = sorted({w for sg in sub_sigs(wheel_letters) for w in all_by_sig.get(sg, ()) if w not in grid_words})
+        bonus = sorted({w for sg in cached_sub_sigs(wheel_letters) for w in all_by_sig.get(sg, ()) if w not in grid_words})
         level = {
             "n": lvl, "phase": phase_of.get(lvl, phases[-1]["id"]),
             "letters": letters, "rows": rows_n, "cols": cols,
@@ -383,9 +445,35 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
             pick = rng.choice(inter or list(set(cells)))
             level["stars"] = [{"r": pick[0], "c": pick[1]}]
         levels.append(level)
+    write_review(dialect, rows, levels, uses)
     distinct = len(uses)
-    print(f"  {dialect}: {distinct} distinct grid words used, max reuse {max(uses.values())}, relax steps {dict(sorted(relaxed.items()))}")
+    print(f"  {dialect}: {distinct} distinct grid words used ({distinct / len(rows):.0%} of {len(rows)}), "
+          f"max reuse {max(uses.values())}, relax steps {dict(sorted(relaxed.items()))}")
     return phases, levels
+
+
+def write_review(dialect: str, rows: list, levels: list, uses: Counter):
+    """docs/word_review/<dialect>_words.csv: every dictionary word, where it first appears."""
+    import csv
+
+    from kurdish import to_display
+
+    first: dict = {}
+    for lv in levels:
+        for wd in lv["words"]:
+            first.setdefault(wd["w"], lv["n"])
+    tier = {}
+    for line in (HERE / "wordlists" / f"{dialect}_dictionary.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.startswith("#") and line.strip():
+            parts = line.split("\t")
+            tier[parts[0]] = parts[1]
+    out = ROOT / "docs" / "word_review" / f"{dialect}_words.csv"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8-sig", newline="") as f:
+        cw = csv.writer(f)
+        cw.writerow(["word", "first_level", "grid_uses", "tier", "difficulty", "corpus_freq", "source", "pos"])
+        for w, d, fq, kind, pos in sorted(rows, key=lambda r: (first.get(r[0], 10**9), r[1])):
+            cw.writerow([to_display(w, dialect), first.get(w, ""), uses.get(w, 0), tier.get(w, ""), d, fq, kind, pos])
 
 
 def cells_of(level, dialect):

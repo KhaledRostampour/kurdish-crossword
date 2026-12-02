@@ -27,18 +27,25 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from kurdish import normalize, read_list  # noqa: E402
+from kurdish import normalize, read_list, to_display  # noqa: E402
 
 SRC = HERE / "sources"
-MIN_LEN, MAX_LEN = 3, 7  # the wheel holds at most 7 letters
+MIN_LEN, MAX_LEN = 3, 8  # the wheel holds at most 8 letters (late levels)
 
 CFG = {
     "sorani": dict(dic="ckb-Arab", klpt="lexicon_ckb_arab.json", core="sorani_core.txt",
-                   freq=[("ckb_hunspell_freq.txt", "count_first", 1.0), ("ckb_wikipedia_freqs.txt", ",", 2.0)],
+                   # ckb_hunspell_freq.txt is not used: it is built partly from the AsoSoft corpus (non-commercial)
+                   freq=[("ckb_wikidump_counts.tsv", "tsv", 1.0), ("ckb_wikipedia_freqs.txt", ",", 0.5)],
+                   wikt="wiktionary_ckb_lemmas.tsv",
+                   # endings that mark an inflected form (definite / indefinite / plural + ezafe)
+                   inflections=["ەکانی", "ەکەی", "ەکان", "ەکە", "ێکی", "ێک", "انی"],
                    suffixes=["", "ەکە", "ەکان", "ان", "ی", "ێک", "یەک", "ەکەی", "ەکانی", "انی", "ێکی", "یەکی",
                              "کە", "کان", "یان", "کەی", "کانی", "دا", "ەوە", "ییەکان", "ییەکە"]),
     "kurmanji": dict(dic="kmr-Latn", klpt="lexicon_kmr_latn.json", core="kurmanji_core.txt",
-                     freq=[("kmr_hunspell_freq_rank.txt", "rank", 1.0)],
+                     freq=[("kmr_hunspell_freq_rank.txt", "rank", 1.0), ("kmr_wikidump_counts.tsv", "tsv", 1.0)],
+                     wikt="wiktionary_kmr_lemmas.tsv",
+                     # (not -an/-ên: too many real lemmas end that way, e.g. BARAN)
+                     inflections=["EKÊ", "EKÎ", "EKE", "YAN", "YÊN"],
                      suffixes=["", "A", "Ê", "AN", "ÊN", "EK", "EKÊ", "EKE", "Î", "YA", "YÊ", "YÊN", "YAN", "YEK",
                                "IN", "Ç", "DA", "DE", "ÎYA", "ÎYÊ"]),
 }
@@ -70,6 +77,21 @@ def read_dic(path: Path, dialect: str) -> dict[str, str]:
     return out
 
 
+def read_names(path: Path, dialect: str) -> set:
+    """Proper-noun entries of the Hunspell dictionary, normalized (also lowercase variants)."""
+    out = set()
+    with open(path, encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            if "po:propn" not in line:
+                continue
+            raw = line.split()[0].split("/")[0]
+            w = normalize(raw.lower() if dialect == "kurmanji" else raw, dialect)
+            if w:
+                out.add(w)
+    return out
+
+
 def read_freq(dialect: str) -> collections.Counter:
     total = collections.Counter()
     for fname, sep, weight in CFG[dialect]["freq"]:
@@ -78,7 +100,10 @@ def read_freq(dialect: str) -> collections.Counter:
                 line = line.strip()
                 if not line or line.startswith("#"):
                     continue
-                if sep == "rank":  # rank-ordered list: Zipf estimate
+                if sep == "tsv":  # form \t count \t lowercase-count
+                    parts = line.split("\t")
+                    raw, n = parts[0], int(parts[1])
+                elif sep == "rank":  # rank-ordered list: Zipf estimate
                     raw, n = line.rstrip(","), int(2_000_000 / (i + 10))
                 elif sep == "count_first":
                     parts = line.split(None, 1)
@@ -113,8 +138,10 @@ def build(dialect: str) -> list[dict]:
     checker = Dictionary.from_files(str(SRC / cfg["dic"]))
     words = read_dic(SRC / f"{cfg['dic']}.dic", dialect)  # word -> pos
     kind = {w: "lemma" for w in words}
+    dic_words = set(words)
 
     lex = json.loads((SRC / cfg["klpt"]).read_text(encoding="utf-8"))["Lexicon"]
+    klpt_words = {normalize(raw, dialect) for raw in lex if raw} - {None}
     for raw in lex:
         if not raw or raw[0].isupper() or any(ch in raw for ch in "-' .0123456789"):
             continue
@@ -122,6 +149,37 @@ def build(dialect: str) -> list[dict]:
         if w and MIN_LEN <= len(w) <= MAX_LEN and w not in words and checker.lookup(raw):
             words[w] = "lex"
             kind[w] = "lemma"
+
+    def accepted(w: str) -> bool:
+        if dialect == "sorani":  # the Sorani checker spells "h" as U+0647
+            return bool(checker.lookup(w.replace("ھ", "ه")))
+        return bool(checker.lookup(to_display(w, dialect)))
+
+    # Wiktionary lemma headwords, kept only when the spell checker also accepts them.
+    wikt_lemmas = set()
+    for line in (SRC / cfg["wikt"]).read_text(encoding="utf-8").splitlines():
+        if line.startswith("#") or not line.strip():
+            continue
+        w, pos, _src = line.split("\t")
+        wikt_lemmas.add(w)
+        if w not in words and MIN_LEN <= len(w) <= MAX_LEN and accepted(w):
+            words[w] = pos
+            kind[w] = "lemma"
+
+    # Proper names: Hunspell/KLPT name entries, and (Kurmanji) words that Wikipedia
+    # writes capitalised most of the time (countries, cities, people).
+    names = read_names(SRC / f"{cfg['dic']}.dic", dialect)
+    caps_names = set()
+    if dialect == "kurmanji":
+        for line in (SRC / "kmr_wikidump_counts.tsv").read_text(encoding="utf-8").splitlines()[1:]:
+            form, n, low = line.split("\t")
+            if int(n) >= 20 and int(low) < 0.2 * int(n):
+                caps_names.add(form)
+    names |= caps_names
+    block = set()
+    bf = HERE / "wordlists" / f"{dialect}_block.txt"
+    if bf.exists():
+        block = {normalize(w, dialect) for w in read_list(bf)} - {None}
 
     core = []
     for raw in read_list(HERE / "wordlists" / cfg["core"]):
@@ -131,6 +189,23 @@ def build(dialect: str) -> list[dict]:
             words.setdefault(w, "core")
             kind[w] = "core"
     core_set = set(core)
+
+    # Drop names, blocked words and inflected forms (a known word + an inflection ending),
+    # except hand-curated core words.
+    for w in list(words):
+        if w in core_set:
+            continue
+        if w in dic_words and w not in block and w not in caps_names:
+            continue  # Hunspell lemma entries are base forms (and common words even if also a given name)
+        if w in wikt_lemmas and w not in block:
+            continue  # Wiktionary has a lowercase common-word page for it (e.g. AFERÎN, تازە)
+        if dialect == "sorani" and w in klpt_words and w not in block:
+            continue  # Sorani Hunspell tags many ordinary words as names too (توانا, دووەم); trust KLPT
+        if w in block or w in names or any(
+            w.endswith(s) and len(w) - len(s) >= MIN_LEN and w[: -len(s)] in words for s in cfg["inflections"]
+        ):
+            del words[w]
+            kind.pop(w, None)
 
     # Inflected forms are not added as puzzle words; they only feed their lemma's frequency.
     freq = lemma_freq(words, read_freq(dialect), cfg["suffixes"])

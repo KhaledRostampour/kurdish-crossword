@@ -18,7 +18,8 @@ class Phase {
     required this.accent,
     required this.levelStart,
     required this.levelEnd,
-  });
+    String? image,
+  }) : image = image ?? id;
 
   factory Phase.fromJson(Map<String, dynamic> j) => Phase(
     id: j['id'] as String,
@@ -33,6 +34,7 @@ class Phase {
     accent: _hex(j['accent'] as String),
     levelStart: j['levelStart'] as int,
     levelEnd: j['levelEnd'] as int,
+    image: j['image'] as String?,
   );
 
   final String id;
@@ -47,10 +49,12 @@ class Phase {
   final Color accent;
   final int levelStart;
   final int levelEnd;
+  /// Picture file name; new places reuse an existing picture until their own art exists.
+  final String image;
 
   int get levelCount => levelEnd - levelStart + 1;
-  String get imageAsset => 'assets/images/phases/$id.jpg';
-  String get thumbAsset => 'assets/images/phases/thumbs/$id.jpg';
+  String get imageAsset => 'assets/images/phases/$image.jpg';
+  String get thumbAsset => 'assets/images/phases/thumbs/$image.jpg';
 
   static Color _hex(String h) => Color(int.parse('FF${h.replaceAll('#', '')}', radix: 16));
 }
