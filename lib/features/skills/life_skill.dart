@@ -11,14 +11,11 @@ class LifeSkill {
   LifeSkill(this.id, this.icon, this.colors, this.text);
 
   factory LifeSkill.fromJson(Map<String, dynamic> j) => LifeSkill(
-        j['id'] as String,
-        j['icon'] as String,
-        [for (final c in (j['colors'] as List).cast<String>()) Color(int.parse('FF${c.substring(1)}', radix: 16))],
-        {
-          Dialect.sorani: (j['sorani'] as Map).cast<String, String>(),
-          Dialect.kurmanji: (j['kurmanji'] as Map).cast<String, String>(),
-        },
-      );
+    j['id'] as String,
+    j['icon'] as String,
+    [for (final c in (j['colors'] as List).cast<String>()) Color(int.parse('FF${c.substring(1)}', radix: 16))],
+    {Dialect.sorani: (j['sorani'] as Map).cast<String, String>(), Dialect.kurmanji: (j['kurmanji'] as Map).cast<String, String>()},
+  );
 
   final String id;
   final String icon;

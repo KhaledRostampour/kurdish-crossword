@@ -18,7 +18,10 @@ import '../../state/providers.dart';
 import '../journey/cultural_info_sheet.dart';
 import '../journey/phase_screens.dart';
 import '../settings/settings_sheet.dart';
+import '../skills/life_skill.dart';
+import '../skills/life_skill_screen.dart';
 import '../sponsor/ad_arbitrator.dart';
+import '../sponsor/sponsor_screen.dart';
 import '../store/store_screen.dart';
 import 'bonus_words_sheet.dart';
 import 'game_session.dart';
@@ -510,8 +513,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     final o = _outcome;
     if (o == null) return;
     final nav = Navigator.of(context);
-    // Ad / sponsor break between levels (never on the same transition).
-    await runAdBreakIfDue(context, ref);
+    // Ad / sponsor break between levels; a finished place has its own sequence instead.
+    if (!o.phaseDone) await runAdBreakIfDue(context, ref);
     if (!mounted) return;
     if (o.phaseDone) {
       await nav.push(
@@ -519,6 +522,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
           child: PhaseCompleteScreen(phase: o.phase, content: widget.content),
         ),
       );
+      if (!mounted) return;
+      await _lifeSkillBreak(o.phase.order);
       if (!mounted) return;
     }
     if (o.allDone) {
@@ -535,6 +540,27 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       _levelNumber = o.nextLevel;
       _load(_levelNumber);
     });
+  }
+
+  /// After every second place: a life-skill card; after every fourth card, a full-screen ad slot.
+  Future<void> _lifeSkillBreak(int phaseOrder) async {
+    if (!SkillSchedule.skillDueAfter(phaseOrder)) return;
+    final nav = Navigator.of(context);
+    final all = await ref.read(lifeSkillsProvider.future).catchError((_) => <LifeSkill>[]);
+    final seen = ref.read(userProvider).skillsSeen;
+    final skill = SkillSchedule.next(all, seen);
+    if (skill == null || !mounted) return;
+    final number = seen.length + 1;
+    ref.read(userProvider.notifier).update((u) => u.skillsSeen.add(skill.id));
+    await nav.push(FadeScaleRoute(child: LifeSkillScreen(skill: skill, number: number, total: all.length)));
+    final u = ref.read(userProvider);
+    final cfg = ref.read(sponsorConfigProvider).value;
+    if (!mounted || cfg == null || u.adFree || !SkillSchedule.adDueAfter(u.skillsSeen.length)) return;
+    ref.read(userProvider.notifier).update((u) {
+      u.levelsSinceSponsor = 0;
+      u.lastInterruptMs = DateTime.now().millisecondsSinceEpoch;
+    });
+    await nav.push(FadeScaleRoute(child: SponsorScreen(config: cfg)));
   }
 
   // ------------------------------------------------------------ build
