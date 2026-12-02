@@ -121,6 +121,12 @@ class S {
         return _s ? 'شاکاری ئەدەبی' : 'Berhema klasîk';
       case 'culture':
         return _s ? 'کەلەپوور و نەریت' : 'Çand û kevneşopî';
+      case 'music':
+        return _s ? 'مۆسیقا و دەنگ' : 'Muzîk û deng';
+      case 'food':
+        return _s ? 'خوان و نەریت' : 'Sifre û kevneşopî';
+      case 'wildlife':
+        return _s ? 'ئاژەڵ و ڕووەک' : 'Ajal û riwek';
       default:
         return 'Kurdistan';
     }
