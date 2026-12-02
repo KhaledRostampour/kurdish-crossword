@@ -567,13 +567,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
                 child: Column(
                   children: [
                     _topBar(u.stars, u.gems, str),
-                    Padding(
-                      padding: const EdgeInsets.only(top: 2),
-                      child: Text(
-                        widget.daily ? str.dailyPuzzle : '${phase.title}  •  ${str.levelShort(_level.number)}',
-                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: Colors.white70),
-                      ),
-                    ),
+                    _titleRow(phase, str),
                     Expanded(
                       flex: 52,
                       child: Padding(
@@ -677,19 +671,71 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     if (ok && mounted) showToast(context, ref.read(stringsProvider).captionCopied);
   }
 
+  /// "place • level" with two small buttons at its end: place info and "ask friends" share.
+  Widget _titleRow(Phase phase, S str) {
+    Widget mini(IconData icon, VoidCallback? onTap) => Pressable(
+      onTap: onTap,
+      child: Container(
+        width: 30,
+        height: 30,
+        margin: const EdgeInsetsDirectional.only(start: 6),
+        decoration: BoxDecoration(
+          color: const Color(0x55101828),
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white.withValues(alpha: 0.35)),
+        ),
+        child: Icon(icon, size: 17, color: Colors.white),
+      ),
+    );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 4, 12, 0),
+      child: Row(
+        children: [
+          const SizedBox(width: 72), // balances the two buttons so the title stays centred
+          Expanded(
+            child: Text(
+              widget.daily ? str.dailyPuzzle : '${phase.title}  •  ${str.levelShort(_level.number)}',
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: Colors.white70),
+            ),
+          ),
+          mini(Icons.museum_rounded, () => showCulturalInfo(context, phase)),
+          if (widget.daily)
+            const SizedBox(width: 36)
+          else
+            mini(Icons.ios_share_rounded, _outcome != null ? null : () => _shareScreen(str.shareStuckLevel(_level.number))),
+        ],
+      ),
+    );
+  }
+
   Widget _topBar(int stars, int gems, S str) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
+      // Home and settings always stay visible: the currency pills shrink for big numbers.
+      // The place-info and share buttons live on the title line below (see _titleRow).
       child: Row(
         children: [
           RoundButton(icon: Icons.home_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
-          CurrencyPill(value: stars, gem: false, pillKey: _starPillKey, onTap: () => showStore(context)),
-          const SizedBox(width: 6),
-          CurrencyPill(value: gems, gem: true, onTap: () => showStore(context)),
-          const Spacer(),
-          if (!widget.daily)
-            RoundButton(icon: Icons.ios_share_rounded, size: 40, onTap: _outcome != null ? null : () => _shareScreen(str.shareStuckLevel(_level.number))),
-          RoundButton(icon: Icons.museum_rounded, size: 40, onTap: () => showCulturalInfo(context, widget.content.phaseForLevel(_level.number))),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CurrencyPill(value: stars, gem: false, pillKey: _starPillKey, onTap: () => showStore(context)),
+                    const SizedBox(width: 6),
+                    CurrencyPill(value: gems, gem: true, onTap: () => showStore(context)),
+                  ],
+                ),
+              ),
+            ),
+          ),
           RoundButton(icon: Icons.settings_rounded, size: 40, onTap: () => showSettingsSheet(context)),
         ],
       ),
