@@ -261,6 +261,16 @@ def load_dictionary(dialect: str) -> list[tuple]:
     return rows
 
 
+def productive(w: str, pos: str, dialect: str) -> bool:
+    """Unattested words built by a productive pattern (Kurmanji bi-...-î / bê-..., Sorani
+    negated or conjugated verb forms) read as made up in a grid, so they stay bonus-only."""
+    if dialect == "kurmanji":
+        return (w.startswith("BI") and w.endswith("Î")) or w.startswith("BÊ") or w.endswith(("BÛYÎ", "KIRÎ"))
+    if pos in ("verb", "verb_noun", "lex") and w[:2] in ("نە", "مە"):
+        return True
+    return w.endswith(("ت", "یت", "ێت", "تە", "مان", "تان"))
+
+
 def sig(w) -> str:
     return "".join(sorted(w))
 
@@ -298,7 +308,7 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
     # Everything else is bonus-only.
     main = {r[0] for r in rows if r[2] > 0 or r[3] == "core"}
     # Unattested dictionary words are valid but rarer: they come in the second half of the curve.
-    extra = {r[0] for r in rows if r[0] not in main}
+    extra = {r[0] for r in rows if r[0] not in main and not productive(r[0], r[4], dialect)}
     grid_rows = sorted((r for r in rows if r[0] in main or r[0] in extra), key=lambda r: (r[0] in extra, r[1]))
     q = {r[0]: i / max(1, len(grid_rows) - 1) for i, r in enumerate(grid_rows)}  # 0 = easiest
     grid_by_sig: dict = {}

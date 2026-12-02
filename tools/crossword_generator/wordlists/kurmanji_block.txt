@@ -30,3 +30,5 @@ GLOBAL
 REFORM
 OPERA
 INTERNET
+# productive bi- adjectives (dictionary v3 review)
+bipûrt
