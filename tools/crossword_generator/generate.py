@@ -524,7 +524,10 @@ def main():
         od = Path(args.out) / d
         od.mkdir(parents=True, exist_ok=True)
         (od / "phases.json").write_text(json.dumps(phases, ensure_ascii=False, indent=1), encoding="utf-8")
-        (od / "levels.json").write_text(json.dumps(levels, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        # one level per line: still a JSON array, and the app decodes a level only when needed
+        (od / "levels.json").write_text(
+            "[\n" + ",\n".join(json.dumps(lv, ensure_ascii=False, separators=(",", ":")) for lv in levels) + "\n]\n",
+            encoding="utf-8")
         nw = [len(l["words"]) for l in levels]
         print(f"[OK] {d}: {len(levels)} levels, words/level avg {sum(nw)/len(nw):.1f} (min {min(nw)}, max {max(nw)})")
 
