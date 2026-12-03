@@ -909,7 +909,7 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
         ),
         child: Row(
           children: [
-            const Icon(Icons.gavel_rounded, color: AppColors.gold),
+            const Icon(Icons.hardware_rounded, color: AppColors.gold),
             const SizedBox(width: 10),
             Expanded(
               child: Text(str.targetBanner, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),

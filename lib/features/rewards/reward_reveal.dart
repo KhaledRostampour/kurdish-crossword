@@ -74,7 +74,7 @@ class RewardChips extends ConsumerWidget {
         if (reward.stars > 0) chip(const StarIcon(size: 28), reward.stars),
         if (reward.gems > 0) chip(const GemIcon(size: 28), reward.gems),
         if (reward.hints > 0) chip(const Icon(Icons.lightbulb_rounded, color: AppColors.gold, size: 28), reward.hints),
-        if (reward.hammers > 0) chip(const Icon(Icons.gavel_rounded, color: AppColors.goldDeep, size: 26), reward.hammers),
+        if (reward.hammers > 0) chip(const Icon(Icons.hardware_rounded, color: AppColors.goldDeep, size: 26), reward.hammers),
         if (reward.rockets > 0) chip(const Icon(Icons.rocket_launch_rounded, color: AppColors.ruby, size: 26), reward.rockets),
       ],
     );

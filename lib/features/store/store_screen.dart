@@ -107,7 +107,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                                 label: '×${num(10)}',
                               ),
                               _ItemTile(
-                                icon: const Icon(Icons.gavel_rounded, color: AppColors.goldDeep, size: 32),
+                                icon: const Icon(Icons.hardware_rounded, color: AppColors.goldDeep, size: 32),
                                 label: '×${num(6)}',
                               ),
                               _ItemTile(
@@ -148,7 +148,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                         ),
                         Expanded(
                           child: _BundleCard(
-                            icon: const Icon(Icons.gavel_rounded, color: AppColors.goldDeep, size: 36),
+                            icon: const Icon(Icons.hardware_rounded, color: AppColors.goldDeep, size: 36),
                             count: '×${num(5)}',
                             price: num(45),
                             onTap: () => _buyWithGems(45, () => n.update((u) => u.hammers += 5)),
