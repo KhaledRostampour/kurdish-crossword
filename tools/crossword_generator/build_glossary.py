@@ -19,7 +19,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from kurdish import normalize, read_list, to_display
+from kurdish import normalize, to_display
+from verify import verified_set
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -92,7 +93,7 @@ def glossary(d: str, words, mean, drafts, reviewed) -> dict:
     return out
 
 
-def review_sheet(d: str, first, uses, dic, mean, drafts):
+def review_sheet(d: str, first, uses, dic, mean, drafts, verified):
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
     from openpyxl.worksheet.datavalidation import DataValidation
@@ -102,38 +103,44 @@ def review_sheet(d: str, first, uses, dic, mean, drafts):
     ws.title = "Puzzle words"
     if d == "sorani":
         ws.sheet_view.rightToLeft = True
-    head = ["word", "first_level", "grid_uses", "tier", "difficulty", "part_of_speech", "source", "corpus_freq",
-            "english (Wiktionary)", "kurdish (Wiktionary)", "draft_en (TO VERIFY)", "draft_ku (TO VERIFY)",
-            "suspect (my flag)", "wiktionary", "wikipedia",
-            "VERDICT: OK / Remove / Fix", "corrected spelling", "corrected meaning (Kurdish)", "corrected meaning (English)",
-            "notes"]
+    head = ["word", "status", "first_level", "grid_uses", "tier", "difficulty", "part_of_speech", "source",
+            "corpus_freq", "english (dictionaries)", "kurdish (dictionaries)", "meaning sources",
+            "draft_en (TO VERIFY)", "draft_ku (TO VERIFY)", "suspect (my flag)", "wiktionary", "wikipedia",
+            "VERDICT: OK / Remove / Fix", "corrected spelling", "corrected meaning (Kurdish)",
+            "corrected meaning (English)", "notes"]
     ws.append(head)
     for c in ws[1]:
         c.font = Font(bold=True, color="FFFFFF")
         c.fill = PatternFill("solid", fgColor="13804F")
         c.alignment = Alignment(wrap_text=True, vertical="center")
-    for c in ws[1][10:13]:
+    for c in ws[1][12:15]:
         c.fill = PatternFill("solid", fgColor="D9891A")  # my drafts / flags in orange
-    for c in ws[1][15:20]:
+    for c in ws[1][17:22]:
         c.fill = PatternFill("solid", fgColor="1F78B4")  # reviewer's columns in blue
-    rows = sorted(first, key=lambda w: (first[w], w))
-    for w in rows:
-        r = dic.get(w, [w, "", "", "", "", ""])
-        m = mean.get(w, [""] * 7)
-        dr = drafts.get(w, ["", "", "", ""])
-        ws.append([to_display(w, d), first[w], uses.get(w, 0), r[1], float(r[2] or 0), r[5], r[4], int(r[3] or 0),
-                   m[3], m[4], dr[1], dr[2], dr[3], m[5], m[6], "", "", "", "", ""])
-        i = ws.max_row
-        for col, url in ((14, m[5]), (15, m[6])):
-            if url:
-                cell = ws.cell(row=i, column=col)
-                cell.hyperlink = url
-                cell.value = "open"
-                cell.font = Font(color="1F78B4", underline="single")
+    pale = PatternFill("solid", fgColor="FDE7C8")
+    # 1) puzzle words, in the order players meet them; 2) unverified words (bonus only), most frequent first
+    puzzle = sorted(first, key=lambda w: (first[w], w))
+    unver = sorted((w for w in dic if w not in first and w not in verified), key=lambda w: -int(dic[w][3] or 0))
+    for status, rows in (("puzzle", puzzle), ("unverified (bonus only)", unver)):
+        for w in rows:
+            r = dic.get(w, [w, "", "", "", "", ""])
+            m = (mean.get(w, []) + [""] * 8)[:8]
+            dr = drafts.get(w, ["", "", "", ""])
+            ws.append([to_display(w, d), status, first.get(w, ""), uses.get(w, 0), r[1], float(r[2] or 0), r[5], r[4],
+                       int(r[3] or 0), m[3], m[4], m[7], dr[1], dr[2], dr[3], m[5], m[6], "", "", "", "", ""])
+            i = ws.max_row
+            if status != "puzzle":
+                ws.cell(row=i, column=2).fill = pale
+            for col, url in ((16, m[5]), (17, m[6])):
+                if url:
+                    cell = ws.cell(row=i, column=col)
+                    cell.hyperlink = url
+                    cell.value = "open"
+                    cell.font = Font(color="1F78B4", underline="single")
     dv = DataValidation(type="list", formula1='"' + ",".join(VERDICTS) + '"', allow_blank=True)
     ws.add_data_validation(dv)
-    dv.add(f"P2:P{ws.max_row}")
-    widths = [16, 8, 7, 5, 8, 10, 8, 9, 30, 40, 26, 34, 18, 9, 9, 14, 16, 34, 30, 20]
+    dv.add(f"R2:R{ws.max_row}")
+    widths = [16, 12, 8, 7, 5, 8, 10, 8, 9, 30, 40, 18, 26, 34, 18, 9, 9, 14, 16, 34, 30, 20]
     for i, wdt in enumerate(widths):
         ws.column_dimensions[chr(65 + i)].width = wdt
     ws.freeze_panes = "B2"
@@ -141,7 +148,8 @@ def review_sheet(d: str, first, uses, dic, mean, drafts):
 
     help_ws = wb.create_sheet("How to review")
     for line in [
-        "One row per word that appears in a puzzle, in the order players meet them (first_level).",
+        "First the words that appear in puzzles, in the order players meet them (first_level).",
+        "Then words marked UNVERIFIED (no dictionary knows them): bonus words only for now. OK puts one back in puzzles.",
         "Columns in ORANGE were written by Claude as DRAFTS (no dictionary had a meaning). Check them first.",
         "'suspect' = Claude thinks it may not be a real/base Kurdish word (inflected form, fragment, name...).",
         "Fill the BLUE columns: VERDICT = OK (keep), Remove (take out of the game), Fix (wrong spelling or meaning).",
@@ -155,7 +163,7 @@ def review_sheet(d: str, first, uses, dic, mean, drafts):
     out = ROOT / "docs" / "word_review" / f"{d}_review.xlsx"
     out.parent.mkdir(parents=True, exist_ok=True)
     wb.save(out)
-    return out, len(rows)
+    return out, ws.max_row - 1
 
 
 def main():
@@ -171,7 +179,7 @@ def main():
         ku = sum(has(w, "ku") for w in grid)
         dr = sum(has(w, "draft") for w in grid)
         link = sum(has(w, "wikt") or has(w, "wiki") for w in grid)
-        sheet, n = review_sheet(d, first, uses, dic, mean, drafts)
+        sheet, n = review_sheet(d, first, uses, dic, mean, drafts, verified_set(d))
         print(f"{d}: glossary {len(g)} words ({out.stat().st_size / 1e6:.2f} MB); grid {len(grid)}: "
               f"english {en} ({en / len(grid):.0%}), kurdish {ku} ({ku / len(grid):.0%}), drafts {dr}, "
               f"link {link} ({link / len(grid):.0%}); review sheet {n} rows -> {sheet.name}")

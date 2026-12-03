@@ -35,6 +35,7 @@ BLOCK_FILES = {"sorani": "wordlists/sorani_block.txt", "kurmanji": "wordlists/ku
 # Levels per dialect: sized so most of the dictionary appears in some grid.
 # Long words mostly enter a grid as their own wheel, so coverage needs many big-wheel levels.
 LEVEL_COUNTS = {"sorani": 3000, "kurmanji": 4500}
+VERIFY_DIALECTS = {"sorani"}  # grids use only words verify.py confirms (Kurmanji sources are already strong)
 FIRST_PHASE_LEN = 9  # early phases are short (quick sense of progress); later ones grow
 REPEAT_GAP = 100  # a grid word is never reused within this many levels (hard rule; tested)
 def max_uses(w: str) -> int:
@@ -311,7 +312,15 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
     main = {r[0] for r in rows if r[2] > 0 or r[3] == "core"}
     # Unattested dictionary words are valid but rarer: they come in the second half of the curve.
     extra = {r[0] for r in rows if r[0] not in main and not productive(r[0], r[4], dialect)}
-    grid_rows = sorted((r for r in rows if r[0] in main or r[0] in extra), key=lambda r: (r[0] in extra, r[1]))
+    if dialect in VERIFY_DIALECTS:
+        # Only verified real words go in grids; the rest stay bonus-only until reviewed (verify.py).
+        from verify import verified_set
+
+        ok = verified_set(dialect)
+        before = len(main) + len(extra)
+        main, extra = main & ok, extra & ok
+        print(f"  {dialect}: {before - len(main) - len(extra)} unverified words kept bonus-only")
+    grid_rows =sorted((r for r in rows if r[0] in main or r[0] in extra), key=lambda r: (r[0] in extra, r[1]))
     q = {r[0]: i / max(1, len(grid_rows) - 1) for i, r in enumerate(grid_rows)}  # 0 = easiest
     pos_of = {r[0]: r[4] for r in rows}
 
@@ -372,11 +381,14 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
             cap = min(1.0, qmax + 0.07 * relax)
             min_fresh = 0.55  # hard rule: never reuse a grid word within REPEAT_GAP levels
             need = max(3, lo_words - relax // 2)
-            for n in (sp["wheel"], sp["wheel"] - 1, sp["wheel"] + 1):
+            sizes = (sp["wheel"], sp["wheel"] - 1, sp["wheel"] + 1, sp["wheel"] - 2)
+            if relax >= 6:  # last resort (few verified long words): any wheel size
+                sizes += tuple(range(10, 4, -1))
+            for n in sizes:
                 seeds = by_len.get(n, [])
                 if (lvl - 1) / max(1, total - 1) >= 0.25:
                     seeds = seeds + by_len_rare.get(n, [])
-                pool = [w for w in seeds if q[w] <= cap and w not in used_seeds and fresh(w) > min_fresh
+                pool = [w for w in seeds if q[w] <= cap and (w not in used_seeds or relax >= 4) and fresh(w) > min_fresh
                         and uses[w] < max_uses(w)]
                 if not pool:
                     continue

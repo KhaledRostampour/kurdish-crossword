@@ -43,7 +43,8 @@ void main() {
       });
       test('most grid words are new: many distinct words across the game', () {
         final distinct = <String>{for (final l in levels) for (final w in l.words) w.word};
-        expect(distinct.length, greaterThan(d == Dialect.sorani ? 9000 : 14000));
+        // Sorani grids use only dictionary-verified words (tools/crossword_generator/verify.py)
+        expect(distinct.length, greaterThan(d == Dialect.sorani ? 5000 : 14000));
       });
       test('difficulty rises: bigger wheels and more words later on', () {
         double avg(Iterable<num> xs) => xs.fold<num>(0, (a, b) => a + b) / xs.length;
