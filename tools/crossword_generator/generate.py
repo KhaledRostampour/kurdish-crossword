@@ -40,7 +40,7 @@ REPEAT_GAP = 100  # a grid word is never reused within this many levels (hard ru
 def max_uses(w: str) -> int:
     """A grid word appears in at most this many levels (unless nothing else fits): short words
     are needed often to link grids, longer ones should mostly appear once or twice."""
-    return 4 if len(w) <= 4 else (3 if len(w) == 5 else 2)
+    return 4 if len(w) <= 4 else (3 if len(w) == 5 else (2 if len(w) <= 8 else 1))
 
 
 def phase_lengths(n: int, total: int) -> list[int]:
@@ -79,10 +79,12 @@ def spec_for(level: int, total: int, rng: random.Random) -> dict:
     elif level <= 40:
         wheel, words, maxdim = (4 if rng.random() < 0.25 else 5), (4, 6), 7
     else:
-        wheel = min(8, pick(5.0 + 3.1 * p ** 0.6))  # 5 letters -> 8 letters
+        # 5 letters -> 9; the hardest 15% mix 9- and 10-letter wheels (Kurdish words carry
+        # their vowels as letters, so long words need big wheels)
+        wheel = min(9, pick(5.0 + 4.0 * p ** 0.7)) if p < 0.85 else pick(9.0 + 0.95 * (p - 0.85) / 0.15)
         lo = round(5 + 5.5 * p ** 0.8)  # 5 words -> ~10-13 words
         words = (lo, min(13, lo + 3))
-        maxdim = min(10, round(8 + 2.5 * p ** 0.5))
+        maxdim = min(11, round(8 + 3 * p ** 0.5))
     # word rarity: quantile ceiling and the average the level aims for
     qmax = min(1.0, 0.10 + 1.05 * p ** 0.75)
     qtarget = 0.04 + 0.62 * p
@@ -311,6 +313,11 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
     extra = {r[0] for r in rows if r[0] not in main and not productive(r[0], r[4], dialect)}
     grid_rows = sorted((r for r in rows if r[0] in main or r[0] in extra), key=lambda r: (r[0] in extra, r[1]))
     q = {r[0]: i / max(1, len(grid_rows) - 1) for i, r in enumerate(grid_rows)}  # 0 = easiest
+    pos_of = {r[0]: r[4] for r in rows}
+
+    def pos_group(w: str) -> str:
+        p = pos_of.get(w, "")
+        return "noun" if p.startswith("noun") or p in ("lex", "core") else ("verb" if p.startswith("verb") else "adj")
     grid_by_sig: dict = {}
     for r in grid_rows:
         grid_by_sig.setdefault(sig(r[0]), []).append(r[0])
@@ -384,8 +391,10 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
                     fr = sum(fresh(w) for w in subs) / len(subs)
                     # coverage: favour wheels that bring dictionary words never used in a grid yet
                     new = min(hi_words, sum(1 for w in subs if w not in uses))
+                    # variety: a level reads better with a mix of nouns, verbs and adjectives
+                    kinds = len({pos_group(w) for w in subs})
                     val = (k * 2.0 + fr * 6 + new * 4.0 - abs(mean_q - qt) * 12 + fresh(seed_w) * 4
-                           + (6 if seed_w not in uses else 0) + rng.random() * 3)
+                           + (6 if seed_w not in uses else 0) + min(kinds, 3) * 1.5 + rng.random() * 3)
                     if best is None or val > best[0]:
                         best = (val, seed_w, subs)
                 if best is not None:
