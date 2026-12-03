@@ -199,20 +199,40 @@ class AudioService {
     }
   }
 
-  Future<void> pauseAll() async {
-    try {
-      await _bgm?.pause();
-    } catch (_) {}
+  /// Lifecycle calls run one after another: Android reports hidden/paused/resumed in quick
+  /// succession and the platform calls must not overtake each other.
+  Future<void> _lifecycle = Future.value();
+  bool _inForeground = true;
+
+  Future<void> pauseAll() {
+    _inForeground = false;
+    return _lifecycle = _lifecycle.then((_) async {
+      if (_inForeground) return; // already back in front
+      try {
+        if (_bgm?.state == PlayerState.playing) await _bgm!.pause();
+      } catch (e) {
+        debugPrint('Audio pause failed: $e');
+      }
+    });
   }
 
   /// Back in the foreground: make sure the music plays again. Android can also pause it on its
   /// own (another app such as a video takes audio focus), so don't rely on our own pause flag.
-  Future<void> resumeAll() async {
-    if (musicEnabled && _bgmStarted && _bgm != null && _bgm!.state != PlayerState.playing) {
+  Future<void> resumeAll() {
+    _inForeground = true;
+    return _lifecycle = _lifecycle.then((_) async {
+      if (!musicEnabled || !_inForeground) return;
       try {
-        await _bgm!.resume();
-      } catch (_) {}
-    }
+        if (_bgm == null || !_bgmStarted) {
+          await startMusic();
+        } else if (_bgm!.state != PlayerState.playing) {
+          await _bgm!.resume();
+        }
+      } catch (e) {
+        debugPrint('Audio resume failed: $e');
+      }
+      debugPrint('Audio resumed: started=$_bgmStarted state=${_bgm?.state}');
+    });
   }
 }
 

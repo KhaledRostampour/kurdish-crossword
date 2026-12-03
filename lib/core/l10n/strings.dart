@@ -208,7 +208,7 @@ class S {
   String get save => _s ? 'پاشەکەوت' : 'Tomar bike';
 
   // ---------------------------------------------------------------- daily puzzle
-  String get dailyLocked => _s ? 'بگە ئاستی ٥ بۆ کردنەوەی پەندی ڕۆژ' : 'Bigihîje asta 5an da ku gotina rojê vebe';
+  String get dailyLocked => _s ? 'بگە ئاستی ٥ بۆ کردنەوەی پەندی ڕۆژ' : 'Ji bo vekirina gotina rojê bigihîje asta 5';
   String get dailySolved => _s ? 'پەندی ئەمڕۆت دۆزییەوە!' : 'Te gotina îro dît!';
   String get dailyCome => _s ? 'سبەی وەرەوە بۆ پەندێکی نوێ.' : 'Sibê were ji bo gotineke nû.';
 

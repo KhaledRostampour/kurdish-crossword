@@ -49,6 +49,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Future<void> _onEnter() async {
+    // Returning players skip the dialect screen, so the music has to start here.
+    unawaited(ref.read(audioProvider).startMusic());
     final u = ref.read(userProvider);
     if (!u.welcomeClaimed) {
       ref.read(userProvider.notifier).update((u) => u.welcomeClaimed = true);
@@ -290,12 +292,15 @@ class _SideBadge extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
                 decoration: BoxDecoration(color: const Color(0x99000000), borderRadius: BorderRadius.circular(AppRadius.tile)),
-                child: Text(
-                  caption ?? label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 3)]),
+                // long labels ("Gotina rojê") shrink a little instead of being cut off
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    caption ?? label,
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 3)]),
+                  ),
                 ),
               ),
             ),
