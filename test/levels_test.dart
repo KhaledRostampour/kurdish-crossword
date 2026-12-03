@@ -26,7 +26,7 @@ void main() {
     group('${d.name} levels', () {
       final levels = load(d);
       test('thousands of levels numbered in order', () {
-        expect(levels.length, d == Dialect.sorani ? 3000 : 4500);
+        expect(levels.length, d == Dialect.sorani ? 3000 : 7000);
         for (var i = 0; i < levels.length; i++) {
           expect(levels[i].number, i + 1);
         }
@@ -44,7 +44,7 @@ void main() {
       test('most grid words are new: many distinct words across the game', () {
         final distinct = <String>{for (final l in levels) for (final w in l.words) w.word};
         // Sorani grids use only dictionary-verified words (tools/crossword_generator/verify.py)
-        expect(distinct.length, greaterThan(d == Dialect.sorani ? 5000 : 14000));
+        expect(distinct.length, greaterThan(d == Dialect.sorani ? 4500 : 14000));
       });
       test('difficulty rises: bigger wheels and more words later on', () {
         double avg(Iterable<num> xs) => xs.fold<num>(0, (a, b) => a + b) / xs.length;

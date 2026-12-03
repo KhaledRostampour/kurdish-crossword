@@ -55,4 +55,33 @@ def verified_set(d: str) -> set:
     for f, w, pos in rows[:FREQUENT_TOP]:
         if f > 0 and pos != "lex":
             ok.add(w)
-    return ok
+    # words flagged while writing meanings (fragments, verb forms, function words...) are not
+    # puzzle words, whatever the rules above say; approved/reviewed words win over the flags
+    reviewed_ok = set()
+    for name in (f"approved_{d}.txt",):
+        p = HERE / "wordlists" / name
+        if p.exists():
+            reviewed_ok |= {_key(w, d) for w in read_list(p)} - {None}
+    return (ok - flagged(d)) | reviewed_ok
+
+
+KEEP_FLAGS = ("dialect form", "loan word", "derived form", "also a name")
+
+
+def draft_rows(d: str):
+    """All draft files for a dialect: wordlists/drafts_<d>.tsv, drafts_<d>_2.tsv, ..."""
+    for p in sorted((HERE / "wordlists").glob(f"drafts_{d}*.tsv")):
+        for line in p.read_text(encoding="utf-8").splitlines():
+            if line.strip() and not line.startswith("#"):
+                yield (line.split("\t") + ["", "", "", ""])[:4]
+
+
+def flagged(d: str) -> set:
+    out = set()
+    for w, _en, _ku, flag in draft_rows(d):
+        f = flag.strip()
+        if f and f not in KEEP_FLAGS:
+            k = _key(w, d)
+            if k:
+                out.add(k)
+    return out

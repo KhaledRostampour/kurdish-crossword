@@ -12,7 +12,16 @@ class WordInfo {
   const WordInfo({this.ku, this.en, this.wikt, this.wiki, this.vejin, this.draft = false});
 
   factory WordInfo.fromJson(Map<String, dynamic> j) =>
-      WordInfo(ku: j['ku'] as String?, en: j['en'] as String?, wikt: j['wikt'] as String?, wiki: j['wiki'] as String?, draft: j['draft'] as bool? ?? false);
+      WordInfo(
+        ku: j['ku'] as String?,
+        en: j['en'] as String?,
+        wikt: j['wikt'] as String?,
+        wiki: j['wiki'] as String?,
+        vejin: j['vejin'] as String?,
+        draft: j['draft'] as bool? ?? false,
+      );
+
+  WordInfo withVejin(String url) => WordInfo(ku: ku, en: en, wikt: wikt, wiki: wiki, vejin: vejin ?? url, draft: draft);
 
   final String? ku;
   final String? en;
@@ -33,7 +42,15 @@ class Glossary {
   final Dialect dialect;
   final Map<String, WordInfo> _entries;
 
-  WordInfo lookup(String word) => _entries[word] ?? const WordInfo();
+  /// Every word gets an online-dictionary search link (built from the word, so the
+  /// bundled file stays small); an explicit "vejin" value in the data wins.
+  WordInfo lookup(String word) => (_entries[word] ?? const WordInfo()).withVejin(vejinUri(word).toString());
+
+  Uri vejinUri(String word) => Uri.https(
+    'lex.vejin.net',
+    dialect == Dialect.sorani ? '/ck/search' : '/nk/search',
+    {'t': KurdishText.display(word, dialect), 'f': '0'},
+  );
 
   int get length => _entries.length;
 

@@ -49,10 +49,12 @@ def load(d: str):
     dic = {r[0]: r for r in read_tsv(HERE / "wordlists" / f"{d}_dictionary.tsv")}
     mean = {r[0]: r for r in read_tsv(HERE / "sources" / f"meanings_{d}.tsv")}
     drafts = {}
-    for r in read_tsv(HERE / "wordlists" / f"drafts_{d}.tsv"):
+    from verify import draft_rows
+
+    for r in draft_rows(d):
         k = key(r[0], d)
         if k:
-            drafts[k] = (r + ["", "", "", ""])[:4]
+            drafts[k] = r
     reviewed = {}
     for r in read_tsv(HERE / "wordlists" / f"reviewed_{d}.tsv"):
         k = key(r[0], d)

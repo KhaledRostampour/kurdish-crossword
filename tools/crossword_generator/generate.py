@@ -34,7 +34,7 @@ BLOCK_FILES = {"sorani": "wordlists/sorani_block.txt", "kurmanji": "wordlists/ku
 # ---------------------------------------------------------------- difficulty
 # Levels per dialect: sized so most of the dictionary appears in some grid.
 # Long words mostly enter a grid as their own wheel, so coverage needs many big-wheel levels.
-LEVEL_COUNTS = {"sorani": 3000, "kurmanji": 4500}
+LEVEL_COUNTS = {"sorani": 3000, "kurmanji": 7000}
 VERIFY_DIALECTS = {"sorani"}  # grids use only words verify.py confirms (Kurmanji sources are already strong)
 FIRST_PHASE_LEN = 9  # early phases are short (quick sense of progress); later ones grow
 REPEAT_GAP = 100  # a grid word is never reused within this many levels (hard rule; tested)
