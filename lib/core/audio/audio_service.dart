@@ -47,7 +47,6 @@ class AudioService {
   bool musicEnabled = true;
   bool hapticsEnabled = true;
   bool _bgmStarted = false;
-  bool _paused = false;
 
   static String _file(Sfx s) {
     switch (s) {
@@ -201,18 +200,17 @@ class AudioService {
   }
 
   Future<void> pauseAll() async {
-    _paused = true;
     try {
       await _bgm?.pause();
     } catch (_) {}
   }
 
+  /// Back in the foreground: make sure the music plays again. Android can also pause it on its
+  /// own (another app such as a video takes audio focus), so don't rely on our own pause flag.
   Future<void> resumeAll() async {
-    if (!_paused) return;
-    _paused = false;
-    if (musicEnabled && _bgmStarted) {
+    if (musicEnabled && _bgmStarted && _bgm != null && _bgm!.state != PlayerState.playing) {
       try {
-        await _bgm?.resume();
+        await _bgm!.resume();
       } catch (_) {}
     }
   }

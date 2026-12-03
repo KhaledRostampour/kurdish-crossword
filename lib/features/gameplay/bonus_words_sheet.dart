@@ -30,7 +30,7 @@ class _BonusWords extends ConsumerWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.auto_stories_rounded, size: 56, color: AppColors.purple),
+          const Icon(Icons.savings_rounded, size: 56, color: AppColors.purple),
           const SizedBox(height: 6),
           Text(s.bonusDesc, textAlign: TextAlign.center, style: AppText.body),
           const SizedBox(height: 10),
