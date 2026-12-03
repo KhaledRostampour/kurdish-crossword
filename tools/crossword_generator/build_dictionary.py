@@ -30,7 +30,7 @@ sys.path.insert(0, str(HERE))
 from kurdish import normalize, read_list, to_display  # noqa: E402
 
 SRC = HERE / "sources"
-MIN_LEN, MAX_LEN = 3, 8  # the wheel holds at most 8 letters (late levels)
+MIN_LEN, MAX_LEN = 3, 10  # the wheel holds up to 10 letters in the hardest levels
 
 CFG = {
     "sorani": dict(dic="ckb-Arab", klpt="lexicon_ckb_arab.json", core="sorani_core.txt",

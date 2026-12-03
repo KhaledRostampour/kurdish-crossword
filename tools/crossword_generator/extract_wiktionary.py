@@ -57,7 +57,7 @@ def add(out: dict, code: str, raw: str, pos: str, src: str):
     if not WORD_RE[code].match(raw):
         return
     w = normalize(raw, "kurmanji" if code == "kmr" else "sorani")
-    if w and 3 <= len(w) <= 8:
+    if w and 3 <= len(w) <= 10:
         out.setdefault(w, (pos, src))
 
 

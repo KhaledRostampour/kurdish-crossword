@@ -14,6 +14,8 @@
 | Wikipedia word-form counts (`sources/ckb_wikidump_counts.tsv`, `sources/kmr_wikidump_counts.tsv`; counts only, made by `count_corpus.py`) | ckb.wikipedia.org, ku.wikipedia.org dumps (dumps.wikimedia.org) | CC BY-SA 4.0 |
 | Wiktionary lemma headwords (`sources/wiktionary_*_lemmas.tsv`, made by `extract_wiktionary.py`) | ku.wiktionary.org, ckb.wiktionary.org dumps; en.wiktionary via kaikki.org | CC BY-SA 4.0 |
 | Not used | `sources/ckb_hunspell_freq.txt` is kept for reference but not read: it is built partly from the AsoSoft corpus (non-commercial licence) | - |
+| Word meanings and links (`tools/crossword_generator/sources/meanings_*.tsv` -> `assets/data/*/glossary.json`; made by `extract_meanings.py` + `build_glossary.py`) | English glosses: en.wiktionary via kaikki.org (wiktextract); Kurdish definitions: ku.wiktionary.org and ckb.wiktionary.org dumps; English equivalents from their translation tables; article links: ckb/ku.wikipedia title lists | CC BY-SA 4.0 (Wiktionary and Wikipedia contributors): credit in the app and link the page (URLs are kept per word) |
+| Draft meanings (`tools/crossword_generator/wordlists/drafts_*.tsv`) | Written for this project as drafts to verify, shown in the app as 'draft, under review' | Project-owned |
 | Core word lists, phase texts | Hand-curated for this project | Project-owned, needs native-speaker review |
 
 Regenerate everything:
