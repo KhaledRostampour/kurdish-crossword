@@ -49,7 +49,7 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
   Offset? _finger;
 
   int get n => widget.letters.length;
-  double get _radius => widget.size * (n <= 4 ? 0.30 : 0.33);
+  double get _radius => widget.size * (n <= 4 ? 0.30 : (n <= 7 ? 0.33 : 0.36));
   double get _node => math.min(widget.size * 0.26, (2 * math.pi * _radius / n) * 0.78);
 
   List<double> _angles() {

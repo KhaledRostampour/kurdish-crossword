@@ -212,6 +212,23 @@ class S {
   String get dailySolved => _s ? 'پەندی ئەمڕۆت دۆزییەوە!' : 'Te gotina îro dît!';
   String get dailyCome => _s ? 'سبەی وەرەوە بۆ پەندێکی نوێ.' : 'Sibê were ji bo gotineke nû.';
 
+  // ---- glossary
+  String get kurdishMeaning => _s ? 'واتا بە کوردی' : 'Wate bi kurdî';
+  String get englishMeaning => _s ? 'واتا بە ئینگلیزی' : 'Wate bi îngilîzî';
+  String get noMeaningYet => _s ? 'هێشتا واتای ئەم وشەیە نەنووسراوە. لە فەرهەنگ بیگەڕێ.' : 'Wateya vê peyvê hêj nehatiye nivîsandin. Di ferhengê de lê bigere.';
+  String get openWiktionary => _s ? 'فەرهەنگ (ویکیفەرهەنگ)' : 'Ferheng (Wîkîferheng)';
+  String get openWikipedia => _s ? 'ویکیپیدیا' : 'Wîkîpediya';
+  String get searchDictionary => _s ? 'لە فەرهەنگ بگەڕێ' : 'Di ferhengê de bigere';
+  String get addToMyWords => _s ? 'زیادکردن بۆ وشەکانم' : 'Li peyvên min zêde bike';
+  String get inMyWords => _s ? 'لە وشەکانمدایە' : 'Di peyvên min de ye';
+  String get myWords => _s ? 'وشەکانم' : 'Peyvên min';
+  String get myWordsEmpty => _s
+      ? 'هێشتا هیچ وشەیەکت هەڵنەگرتووە. لە کاتی یاریکردندا دەست لە وشەیەکی دۆزراوە بدە بۆ بینینی واتاکەی و هەڵگرتنی.'
+      : 'Te hêj tu peyv tomar nekirine. Di lîstikê de li peyveke dîtî bixe da ku wateya wê bibînî û tomar bikî.';
+  String get tapWordTip => _s ? 'دەست لە وشەیەکی دۆزراوە بدە بۆ بینینی واتاکەی' : 'Ji bo wateyê li peyveke dîtî bixe';
+  String get draftMeaning => _s ? 'ئەم واتایە ڕەشنووسە و هێشتا پێداچوونەوەی بۆ دەکرێت.' : 'Ev wate reşnivîs e û hêj tê kontrolkirin.';
+  String get removeWord => _s ? 'لابردن' : 'Rake';
+
   // ---------------------------------------------------------------- life skills
   String get lifeSkill => _s ? 'توانای ژیان' : 'Jêhatiya jiyanê';
   String get lifeSkills => _s ? 'تواناکانی ژیان' : 'Jêhatiyên jiyanê';

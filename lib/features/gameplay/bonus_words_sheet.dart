@@ -7,6 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../state/providers.dart';
+import '../glossary/word_info_sheet.dart';
 import 'game_session.dart';
 import 'level_flow.dart';
 
@@ -31,11 +32,7 @@ class _BonusWords extends ConsumerWidget {
         children: [
           const Icon(Icons.auto_stories_rounded, size: 56, color: AppColors.purple),
           const SizedBox(height: 6),
-          Text(
-            s.bonusDesc,
-            textAlign: TextAlign.center,
-            style: AppText.body,
-          ),
+          Text(s.bonusDesc, textAlign: TextAlign.center, style: AppText.body),
           const SizedBox(height: 10),
           Container(
             width: double.infinity,
@@ -48,11 +45,7 @@ class _BonusWords extends ConsumerWidget {
             ),
             child: words.isEmpty
                 ? Center(
-                    child: Text(
-                      s.noBonusYet,
-                      textAlign: TextAlign.center,
-                      style: AppText.body,
-                    ),
+                    child: Text(s.noBonusYet, textAlign: TextAlign.center, style: AppText.body),
                   )
                 : SingleChildScrollView(
                     child: Wrap(
@@ -60,12 +53,15 @@ class _BonusWords extends ConsumerWidget {
                       runSpacing: 8,
                       children: [
                         for (final w in words)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                            decoration: BoxDecoration(color: const Color(0xFFEDE3FF), borderRadius: BorderRadius.circular(10)),
-                            child: Text(
-                              KurdishText.display(w, d),
-                              style: const TextStyle(color: AppColors.purple, fontWeight: FontWeight.w800, fontSize: 17),
+                          Pressable(
+                            onTap: () => showWordInfo(context, w),
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                              decoration: BoxDecoration(color: const Color(0xFFEDE3FF), borderRadius: BorderRadius.circular(10)),
+                              child: Text(
+                                KurdishText.display(w, d),
+                                style: const TextStyle(color: AppColors.purple, fontWeight: FontWeight.w800, fontSize: 17),
+                              ),
                             ),
                           ),
                       ],
@@ -73,10 +69,7 @@ class _BonusWords extends ConsumerWidget {
                   ),
           ),
           const SizedBox(height: 6),
-          Text(
-            s.bonusAvailable(words.length, session.level.bonus.length),
-            style: AppText.caption,
-          ),
+          Text(s.bonusAvailable(words.length, session.level.bonus.length), style: AppText.caption),
           const SizedBox(height: 10),
           Row(
             children: [
@@ -106,13 +99,18 @@ class _BonusWords extends ConsumerWidget {
           ),
           if (full) ...[
             const SizedBox(height: 10),
-            GlossyButton(label: '${s.claim}  +${KurdishText.number(Economy.bonusJarReward, d)}', onTap: () {
+            GlossyButton(
+              label: '${s.claim}  +${KurdishText.number(Economy.bonusJarReward, d)}',
+              onTap: () {
                 ref.read(userProvider.notifier).update((u) {
                   u.prog(d).bonusJar -= Economy.bonusJarTarget;
                   u.stars += Economy.bonusJarReward;
                 });
                 ref.read(audioProvider).play(Sfx.coin);
-              }, kind: ButtonKind.primary, size: ButtonSize.medium),
+              },
+              kind: ButtonKind.primary,
+              size: ButtonSize.medium,
+            ),
           ],
         ],
       ),

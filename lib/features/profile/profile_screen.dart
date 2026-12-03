@@ -7,6 +7,7 @@ import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../data/content_repository.dart';
 import '../../state/providers.dart';
+import '../glossary/my_words_screen.dart';
 
 /// Kurdish-motif avatars: (icon, background color).
 const avatars = <(IconData, Color)>[
@@ -164,6 +165,14 @@ class ProfileScreen extends ConsumerWidget {
                           ),
                       ],
                     ),
+                  ),
+                  const SizedBox(height: 14),
+                  GlossyButton(
+                    label: '${s.myWords} (${KurdishText.number(u.learnWords.where((k) => k.startsWith('${d.name}:')).length, d)})',
+                    icon: Icons.bookmarks_rounded,
+                    kind: ButtonKind.secondary,
+                    size: ButtonSize.medium,
+                    onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const MyWordsScreen())),
                   ),
                   const SizedBox(height: 16),
                   Text(s.achievements, style: AppTheme.title(d, 20)),
