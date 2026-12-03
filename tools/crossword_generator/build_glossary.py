@@ -63,6 +63,21 @@ def load(d: str):
     return levels, first, uses, bonus, dic, mean, drafts, reviewed
 
 
+def tidy_en(en: str) -> str:
+    """Drop a gloss that only repeats the start of a fuller one: "new; new (recently made)" ->
+    "new (recently made)"; also drops exact duplicates (case-insensitive)."""
+    parts = [p.strip() for p in en.split(";") if p.strip()]
+    keep = []
+    for p in parts:
+        pl = p.lower()
+        if any(q != p and q.lower().startswith(pl + " (") for q in parts):
+            continue
+        if any(pl == k.lower() for k in keep):
+            continue
+        keep.append(p)
+    return "; ".join(keep)
+
+
 def glossary(d: str, words, mean, drafts, reviewed) -> dict:
     out = {}
     for w in sorted(words):
@@ -70,7 +85,7 @@ def glossary(d: str, words, mean, drafts, reviewed) -> dict:
         m = mean.get(w)
         if m:
             if m[3]:
-                e["en"] = m[3]
+                e["en"] = tidy_en(m[3])
             if m[4]:
                 e["ku"] = m[4]
             if m[5]:
