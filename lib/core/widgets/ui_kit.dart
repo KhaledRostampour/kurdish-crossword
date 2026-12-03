@@ -216,8 +216,12 @@ class RoundButton extends StatelessWidget {
     this.bottomTag,
     this.dot = false,
     this.glow = false,
+    this.label,
   });
   final IconData? icon;
+
+  /// Spoken by screen readers (icon-only buttons have no text of their own).
+  final String? label;
   final VoidCallback? onTap;
   final double size;
   final String? badge;
@@ -230,7 +234,10 @@ class RoundButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Pressable(
+    return Semantics(
+      button: true,
+      label: label,
+      child: Pressable(
       onTap: onTap,
       child: SizedBox(
         width: size + 12,
@@ -289,6 +296,7 @@ class RoundButton extends StatelessWidget {
           ],
         ),
       ),
+    ),
     );
   }
 }

@@ -73,7 +73,7 @@ class _SponsorScreenState extends ConsumerState<SponsorScreen> {
                           decoration: BoxDecoration(color: const Color(0x66000000), borderRadius: BorderRadius.circular(AppRadius.pill)),
                           child: Text('${s.skip} (${KurdishText.number(_left, d)})', style: AppText.onDarkLabel),
                         )
-                      : RoundButton(icon: Icons.close_rounded, size: 40, onTap: () => Navigator.of(context).pop()),
+                      : RoundButton(icon: Icons.close_rounded, size: 40, label: s.close, onTap: () => Navigator.of(context).pop()),
                 ),
               ),
             ),
