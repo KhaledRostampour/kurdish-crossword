@@ -15,6 +15,7 @@ import '../../core/widgets/ui_kit.dart';
 import '../../data/content_repository.dart';
 import '../../data/models.dart';
 import '../../state/providers.dart';
+import '../glossary/word_info_sheet.dart';
 import '../journey/cultural_info_sheet.dart';
 import '../journey/phase_screens.dart';
 import '../settings/settings_sheet.dart';
@@ -288,6 +289,12 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     final pw = r.word!;
     audio.play(Sfx.wordSuccess);
     audio.haptic(HapticKind.medium);
+    if (!widget.daily && _level.number >= 3 && !_seen('meaning')) {
+      _markSeen('meaning');
+      Future.delayed(const Duration(milliseconds: 900), () {
+        if (mounted) showToast(context, s.tapWordTip);
+      });
+    }
     if (_coach != null && _coachAction == null) {
       _markSeen('swipe');
       setState(() {
@@ -437,7 +444,11 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   }
 
   void _onTapCell(Cell c) {
-    if (!_targetMode || _s.filled.contains(c)) return;
+    if (!_targetMode) {
+      _showMeaningAt(c);
+      return;
+    }
+    if (_s.filled.contains(c)) return;
     final u = ref.read(userProvider);
     if (!_pay(tokens: u.hammers, cost: Economy.hammerCost(_level.number), useToken: () => ref.read(userProvider.notifier).update((u) => u.hammers -= 1))) {
       setState(() => _targetMode = false);
@@ -450,6 +461,18 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     _sparkle({c});
     _handleCascade(results);
   }
+
+  /// Tapping a found word opens its meaning; where two found words cross, taps alternate between them.
+  void _showMeaningAt(Cell c) {
+    final found = [for (final w in _level.words) if (_s.found.contains(w.word) && w.cells.contains(c)) w.word];
+    if (found.isEmpty) return;
+    _meaningFlip = !_meaningFlip;
+    final word = found.length > 1 && _meaningFlip ? found[1] : found[0];
+    audio.play(Sfx.tap);
+    showWordInfo(context, word);
+  }
+
+  bool _meaningFlip = true;
 
   void _useRocket() {
     if (_s.complete || _outcome != null) return;

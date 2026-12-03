@@ -98,6 +98,7 @@ class UserData {
       ..rated = j['rated'] as bool? ?? false
       ..tutorials = ((j['tutorials'] as List?) ?? []).cast<String>().toSet()
       ..skillsSeen = ((j['skillsSeen'] as List?) ?? []).cast<String>()
+      ..learnWords = ((j['learnWords'] as List?) ?? []).cast<String>()
       ..mysteryReadyAt = (j['mysteryReadyAt'] as List?)?.cast<int>() ?? []
       ..eventDate = j['eventDate'] as String?
       ..eventLevels = j['eventLevels'] as int? ?? 0
@@ -136,6 +137,9 @@ class UserData {
   /// Life-skill cards already shown, in order (shared by both dialects).
   List<String> skillsSeen = [];
 
+  /// Words saved to learn later, as `dialect:WORD`, newest last.
+  List<String> learnWords = [];
+
   /// Ready times (epoch ms) of unopened mystery boxes.
   List<int> mysteryReadyAt = [];
 
@@ -171,6 +175,7 @@ class UserData {
     'rated': rated,
     'tutorials': tutorials.toList(),
     'skillsSeen': skillsSeen,
+    'learnWords': learnWords,
     'mysteryReadyAt': mysteryReadyAt,
     'eventDate': eventDate,
     'eventLevels': eventLevels,

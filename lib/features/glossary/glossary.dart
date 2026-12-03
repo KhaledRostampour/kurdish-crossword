@@ -1,0 +1,50 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/l10n/dialect.dart';
+import '../../core/l10n/kurdish_text.dart';
+
+/// What we know about one word: a Kurdish definition, an English gloss and
+/// links to Wiktionary / Wikipedia (all from openly licensed sources).
+class WordInfo {
+  const WordInfo({this.ku, this.en, this.wikt, this.wiki, this.draft = false});
+
+  factory WordInfo.fromJson(Map<String, dynamic> j) =>
+      WordInfo(ku: j['ku'] as String?, en: j['en'] as String?, wikt: j['wikt'] as String?, wiki: j['wiki'] as String?, draft: j['draft'] as bool? ?? false);
+
+  final String? ku;
+  final String? en;
+  final String? wikt;
+  final String? wiki;
+
+  /// The meaning is a draft written for the game, still waiting for review.
+  final bool draft;
+
+  bool get hasMeaning => (ku?.isNotEmpty ?? false) || (en?.isNotEmpty ?? false);
+}
+
+class Glossary {
+  Glossary(this.dialect, this._entries);
+  final Dialect dialect;
+  final Map<String, WordInfo> _entries;
+
+  WordInfo lookup(String word) => _entries[word] ?? const WordInfo();
+
+  int get length => _entries.length;
+
+  /// A search page that works for any word, used when there is no direct link.
+  Uri searchUri(String word) => Uri.https('ku.wiktionary.org', '/w/index.php', {'search': KurdishText.display(word, dialect)});
+}
+
+/// Bundled per dialect as `assets/data/DIALECT/glossary.json`; an empty glossary
+/// when the file is missing, so the meaning card still offers a lookup link.
+final glossaryProvider = FutureProvider.family<Glossary, Dialect>((ref, d) async {
+  try {
+    final raw = jsonDecode(await rootBundle.loadString('assets/data/${d.assetFolder}/glossary.json')) as Map<String, dynamic>;
+    return Glossary(d, {for (final e in raw.entries) e.key: WordInfo.fromJson(e.value as Map<String, dynamic>)});
+  } catch (_) {
+    return Glossary(d, {});
+  }
+});
