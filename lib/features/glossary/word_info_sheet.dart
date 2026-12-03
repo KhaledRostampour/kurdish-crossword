@@ -105,7 +105,8 @@ class _WordInfo extends ConsumerWidget {
                           _LinkChip(icon: Icons.menu_book_rounded, label: s.openWiktionary, onTap: () => open(Uri.parse(info.wikt!)))
                         else if (g != null)
                           _LinkChip(icon: Icons.search_rounded, label: s.searchDictionary, onTap: () => open(g.searchUri(word))),
-                        if (info.wiki != null) _LinkChip(icon: Icons.public_rounded, label: s.openWikipedia, onTap: () => open(Uri.parse(info.wiki!))),
+                        if (info.vejin != null) _LinkChip(icon: Icons.translate_rounded, label: s.openOnlineDictionary, onTap: () => open(Uri.parse(info.vejin!))),
+                  if (info.wiki != null) _LinkChip(icon: Icons.public_rounded, label: s.openWikipedia, onTap: () => open(Uri.parse(info.wiki!))),
                       ],
                     ),
                     const SizedBox(height: 16),

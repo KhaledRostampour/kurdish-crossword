@@ -9,7 +9,7 @@ import '../../core/l10n/kurdish_text.dart';
 /// What we know about one word: a Kurdish definition, an English gloss and
 /// links to Wiktionary / Wikipedia (all from openly licensed sources).
 class WordInfo {
-  const WordInfo({this.ku, this.en, this.wikt, this.wiki, this.draft = false});
+  const WordInfo({this.ku, this.en, this.wikt, this.wiki, this.vejin, this.draft = false});
 
   factory WordInfo.fromJson(Map<String, dynamic> j) =>
       WordInfo(ku: j['ku'] as String?, en: j['en'] as String?, wikt: j['wikt'] as String?, wiki: j['wiki'] as String?, draft: j['draft'] as bool? ?? false);
@@ -18,6 +18,9 @@ class WordInfo {
   final String? en;
   final String? wikt;
   final String? wiki;
+
+  /// Link to the word on an online Kurdish dictionary.
+  final String? vejin;
 
   /// The meaning is a draft written for the game, still waiting for review.
   final bool draft;
