@@ -85,7 +85,8 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   final List<_StarFlight> _stars = [];
   AnimationController? _flightC;
   AnimationController? _starC;
-  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 700))..repeat(reverse: true);
+  // glow for hammer target mode and the tutorial spotlight; runs only while one is showing
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 700));
   late final AnimationController _jarBounce = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
 
   LevelOutcome? _outcome;
@@ -589,6 +590,12 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
   // ------------------------------------------------------------ build
   @override
   Widget build(BuildContext context) {
+    final needPulse = _targetMode || (_coach != null && _coachTarget != null);
+    if (needPulse && !_pulse.isAnimating) {
+      _pulse.repeat(reverse: true);
+    } else if (!needPulse && _pulse.isAnimating) {
+      _pulse.stop();
+    }
     final u = ref.watch(userProvider);
     final str = ref.watch(stringsProvider);
     final phase = widget.content.phaseForLevel(_level.number);

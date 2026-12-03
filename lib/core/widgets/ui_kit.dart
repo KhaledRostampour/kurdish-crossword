@@ -241,25 +241,21 @@ class RoundButton extends StatelessWidget {
           children: [
             Positioned(
               top: 4,
-              child: ClipOval(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
-                  child: Container(
-                    width: size,
-                    height: size,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color(0x55101828),
-                      border: Border.all(color: Colors.white.withValues(alpha: glow ? 0.9 : 0.35), width: glow ? 2.5 : 1.5),
-                      gradient: RadialGradient(
-                        colors: [Colors.white.withValues(alpha: 0.18), Colors.black.withValues(alpha: 0.25)],
-                        center: const Alignment(-0.3, -0.5),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: child ?? Icon(icon, color: iconColor, size: size * 0.52),
+              // No live backdrop blur: it had to be recomputed for every button on every frame
+              // (the main cost of the idle home screen). A darker see-through fill reads the same.
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white.withValues(alpha: glow ? 0.9 : 0.35), width: glow ? 2.5 : 1.5),
+                  gradient: const RadialGradient(
+                    colors: [Color(0x66404B5C), Color(0x99101828)],
+                    center: Alignment(-0.3, -0.5),
                   ),
                 ),
+                alignment: Alignment.center,
+                child: child ?? Icon(icon, color: iconColor, size: size * 0.52),
               ),
             ),
             if (badge != null)
@@ -637,6 +633,38 @@ class _PhaseBackdropState extends State<PhaseBackdrop> with SingleTickerProvider
   }
 }
 
+/// One shared slow clock (10 ticks a second) for all decorative motion (motes, the logo sun),
+/// so they redraw together instead of each on its own timer. Runs only while something listens.
+class AmbientClock extends ChangeNotifier {
+  AmbientClock._();
+  static final instance = AmbientClock._();
+  static const fps = 10;
+  Timer? _timer;
+  int tick = 0;
+
+  @override
+  void addListener(VoidCallback listener) {
+    super.addListener(listener);
+    _timer ??= Timer.periodic(const Duration(milliseconds: 1000 ~/ fps), (_) {
+      tick++;
+      notifyListeners();
+    });
+  }
+
+  @override
+  void removeListener(VoidCallback listener) {
+    super.removeListener(listener);
+    if (!hasListeners) {
+      _timer?.cancel();
+      _timer = null;
+    }
+  }
+
+  @override
+  // ignore: must_call_super
+  void dispose() {} // app-wide singleton, never disposed
+}
+
 /// Floating golden motes over backgrounds.
 class AmbientParticles extends StatefulWidget {
   const AmbientParticles({super.key, this.count = 26, this.color = const Color(0xFFFFE8A8)});
@@ -650,25 +678,24 @@ class _AmbientParticlesState extends State<AmbientParticles> {
   // The motes drift slowly (30 s loop), so ~12 updates a second look the same as 60-120
   // and cost a fraction of the battery. Updates pause while the screen is covered.
   static const _period = Duration(seconds: 30);
-  static const _fps = 12;
   final _t = ValueNotifier<double>(0);
-  Timer? _timer;
   final _rnd = math.Random(4);
   late final List<List<double>> _p = List.generate(widget.count, (_) => [_rnd.nextDouble(), _rnd.nextDouble(), _rnd.nextDouble(), _rnd.nextDouble()]);
+
+  void _onTick() {
+    if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+    _t.value = (_t.value + 1 / (_period.inMilliseconds / (1000 / AmbientClock.fps))) % 1.0;
+  }
 
   @override
   void initState() {
     super.initState();
-    final step = 1 / (_period.inMilliseconds / (1000 / _fps));
-    _timer = Timer.periodic(const Duration(milliseconds: 1000 ~/ _fps), (_) {
-      if (!mounted || !TickerMode.valuesOf(context).enabled) return;
-      _t.value = (_t.value + step) % 1.0;
-    });
+    AmbientClock.instance.addListener(_onTick);
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
+    AmbientClock.instance.removeListener(_onTick);
     _t.dispose();
     super.dispose();
   }

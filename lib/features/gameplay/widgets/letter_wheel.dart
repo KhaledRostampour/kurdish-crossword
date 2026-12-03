@@ -44,7 +44,23 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
   late List<double> _fromAngle = _angles();
   late List<double> _toAngle = _angles();
   late final AnimationController _shuffleC = AnimationController(vsync: this, duration: const Duration(milliseconds: 380));
-  late final AnimationController _demoC = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400))..repeat();
+  // runs only while the swipe tutorial shows a demo (an always-on loop kept the screen redrawing)
+  late final AnimationController _demoC = AnimationController(vsync: this, duration: const Duration(milliseconds: 2400));
+
+  void _syncDemo() {
+    final on = widget.demo != null && widget.demo!.length > 1;
+    if (on && !_demoC.isAnimating) {
+      _demoC.repeat();
+    } else if (!on && _demoC.isAnimating) {
+      _demoC.stop();
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _syncDemo();
+  }
   final List<int> _sel = [];
   Offset? _finger;
 
@@ -64,6 +80,7 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
   @override
   void didUpdateWidget(covariant LetterWheel old) {
     super.didUpdateWidget(old);
+    _syncDemo();
     if (old.letters.length != widget.letters.length || old.letters.join() != widget.letters.join()) {
       _slotOf = List.generate(widget.letters.length, (i) => i);
       _fromAngle = _angles();

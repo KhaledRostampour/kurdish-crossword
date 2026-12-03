@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -138,17 +140,35 @@ class _SpinningSun extends StatefulWidget {
   State<_SpinningSun> createState() => _SpinningSunState();
 }
 
-class _SpinningSunState extends State<_SpinningSun> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 40))..repeat();
+class _SpinningSunState extends State<_SpinningSun> {
+  // One turn per 40 s is ~9° a second: 10 updates a second look the same as 60-120 and
+  // keep the home screen from redrawing non-stop (it sat at ~80% CPU when idle).
+  // Updates pause while the screen is covered.
+  final _turn = ValueNotifier<double>(0);
+
+  void _onTick() {
+    if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+    _turn.value = (_turn.value + 1 / (40 * AmbientClock.fps)) % 1.0;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    AmbientClock.instance.addListener(_onTick); // shared with the motes: they redraw together
+  }
+
   @override
   void dispose() {
-    _c.dispose();
+    AmbientClock.instance.removeListener(_onTick);
+    _turn.dispose();
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _c,
-    builder: (_, __) => SunMark(size: widget.size, rotation: _c.value * 6.283),
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: ValueListenableBuilder<double>(
+      valueListenable: _turn,
+      builder: (_, t, __) => SunMark(size: widget.size, rotation: t * 6.283),
+    ),
   );
 }
