@@ -36,13 +36,13 @@ def main():
     def norm(w):
         return normalize(w.lower() if d == "kurmanji" else w, d)
 
-    block, core, reviewed = [], [], []
+    block, core, reviewed, approved = [], [], [], []
     for r in rows:
         word = get(r, "word")
         verdict = get(r, "verdict").lower()
         if not word or not verdict:
             continue
-        fix_sp = get(r, "corrected")  # "corrected spelling"
+        fix_sp = str(r[head.index("corrected spelling")] or "").strip()
         ku = r[head.index("corrected meaning (Kurdish)")] or ""
         en = r[head.index("corrected meaning (English)")] or ""
         if verdict == "remove":
@@ -52,11 +52,13 @@ def main():
                 block.append(word)
                 core.append(fix_sp)
             target = fix_sp or word
+            approved.append(target)
             if ku or en:
                 reviewed.append((target, str(en).strip(), str(ku).strip()))
         elif verdict == "ok":
+            approved.append(word)  # a real word: allowed in puzzle grids (verify.py)
             dr_en, dr_ku = get(r, "draft_en"), get(r, "draft_ku")
-            has_wikt = get(r, "english") or get(r, "kurdish")
+            has_wikt = get(r, "english") or get(r, "kurdish")  # dictionary meaning present
             if not has_wikt and (dr_en or dr_ku):
                 reviewed.append((word, dr_en, dr_ku))
     wl = HERE / "wordlists"
@@ -66,6 +68,9 @@ def main():
     if core:
         with open(wl / f"{d}_core.txt", "a", encoding="utf-8", newline="\n") as f:
             f.write(f"\n# added in review ({Path(path).name})\n" + "\n".join(core) + "\n")
+    if approved:
+        with open(wl / f"approved_{d}.txt", "a", encoding="utf-8", newline="\n") as f:
+            f.write(f"\n# approved in review ({Path(path).name})\n" + "\n".join(approved) + "\n")
     if reviewed:
         p = wl / f"reviewed_{d}.tsv"
         new = not p.exists()
@@ -74,7 +79,8 @@ def main():
                 f.write("# word\tenglish\tkurdish   (confirmed by the reviewer)\n")
             for w, e, k in reviewed:
                 f.write(f"{w}\t{e}\t{k}\n")
-    print(f"{d}: removed {len(block)}, new spellings {len(core)}, confirmed meanings {len(reviewed)}")
+    print(f"{d}: removed {len(block)}, new spellings {len(core)}, approved {len(approved)}, "
+          f"confirmed meanings {len(reviewed)}")
 
 
 if __name__ == "__main__":

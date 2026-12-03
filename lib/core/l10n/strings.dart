@@ -217,6 +217,7 @@ class S {
   String get englishMeaning => _s ? 'واتا بە ئینگلیزی' : 'Wate bi îngilîzî';
   String get noMeaningYet => _s ? 'هێشتا واتای ئەم وشەیە نەنووسراوە. لە فەرهەنگ بیگەڕێ.' : 'Wateya vê peyvê hêj nehatiye nivîsandin. Di ferhengê de lê bigere.';
   String get openWiktionary => _s ? 'فەرهەنگ (ویکیفەرهەنگ)' : 'Ferheng (Wîkîferheng)';
+  String get openOnlineDictionary => _s ? 'فەرهەنگی ئۆنلاین' : 'Ferhenga online';
   String get openWikipedia => _s ? 'ویکیپیدیا' : 'Wîkîpediya';
   String get searchDictionary => _s ? 'لە فەرهەنگ بگەڕێ' : 'Di ferhengê de bigere';
   String get addToMyWords => _s ? 'زیادکردن بۆ وشەکانم' : 'Li peyvên min zêde bike';

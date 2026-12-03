@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/l10n/dialect.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
@@ -30,7 +29,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
     final u = ref.read(userProvider);
     ref.read(sponsorConfigProvider.future).ignore();
     try {
-      await Future.wait([ref.read(contentProvider(Dialect.sorani).future), ref.read(contentProvider(Dialect.kurmanji).future)]);
+      // Only the player's dialect: the other one loads if they switch (saves memory and start time).
+      if (u.dialect != null) await ref.read(contentProvider(u.dialect!).future);
     } catch (e) {
       debugPrint('content load failed: $e');
     }

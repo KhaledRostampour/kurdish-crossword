@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui';
 
@@ -106,7 +107,7 @@ class _GlossyButtonState extends State<GlossyButton> with SingleTickerProviderSt
   @override
   void initState() {
     super.initState();
-    if (widget.pulse) _c.repeat(reverse: true);
+    if (widget.pulse) _c.repeat(reverse: true, count: 6); // a few pulses, then rest (saves battery)
   }
 
   @override
@@ -555,7 +556,9 @@ class CoachCard extends StatelessWidget {
 
 /// Full-bleed phase artwork with slow Ken Burns drift and optional darkening.
 class PhaseBackdrop extends StatefulWidget {
-  const PhaseBackdrop({super.key, required this.asset, this.dim = 0.0, this.accent = const Color(0xFF2C6E63), this.drift = true, this.blur = 0});
+  // drift is off by default: a full-screen image moving every frame keeps the phone redrawing
+  // (and re-blurring the frosted buttons) 60-120 times a second, which drains the battery.
+  const PhaseBackdrop({super.key, required this.asset, this.dim = 0.0, this.accent = const Color(0xFF2C6E63), this.drift = false, this.blur = 0});
   final String asset;
 
   /// Gaussian blur sigma; used behind the puzzle so scenery never reads as tiles.
@@ -643,22 +646,40 @@ class AmbientParticles extends StatefulWidget {
   State<AmbientParticles> createState() => _AmbientParticlesState();
 }
 
-class _AmbientParticlesState extends State<AmbientParticles> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 30))..repeat();
+class _AmbientParticlesState extends State<AmbientParticles> {
+  // The motes drift slowly (30 s loop), so ~12 updates a second look the same as 60-120
+  // and cost a fraction of the battery. Updates pause while the screen is covered.
+  static const _period = Duration(seconds: 30);
+  static const _fps = 12;
+  final _t = ValueNotifier<double>(0);
+  Timer? _timer;
   final _rnd = math.Random(4);
   late final List<List<double>> _p = List.generate(widget.count, (_) => [_rnd.nextDouble(), _rnd.nextDouble(), _rnd.nextDouble(), _rnd.nextDouble()]);
 
   @override
+  void initState() {
+    super.initState();
+    final step = 1 / (_period.inMilliseconds / (1000 / _fps));
+    _timer = Timer.periodic(const Duration(milliseconds: 1000 ~/ _fps), (_) {
+      if (!mounted || !TickerMode.valuesOf(context).enabled) return;
+      _t.value = (_t.value + step) % 1.0;
+    });
+  }
+
+  @override
   void dispose() {
-    _c.dispose();
+    _timer?.cancel();
+    _t.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) => IgnorePointer(
-        child: AnimatedBuilder(
-          animation: _c,
-          builder: (_, __) => CustomPaint(size: Size.infinite, painter: _MotesPainter(_p, _c.value, widget.color)),
+        child: RepaintBoundary(
+          child: ValueListenableBuilder<double>(
+            valueListenable: _t,
+            builder: (_, t, __) => CustomPaint(size: Size.infinite, painter: _MotesPainter(_p, t, widget.color)),
+          ),
         ),
       );
 }

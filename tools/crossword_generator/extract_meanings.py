@@ -6,6 +6,9 @@ Sources (all CC BY-SA 4.0; credit Wiktionary / Wikipedia contributors and link t
   * ku.wiktionary dump (dumps.wikimedia.org/kuwiktionary) -> Kurmanji definitions (also its Sorani sections)
   * ckb.wiktionary dump (dumps.wikimedia.org/ckbwiktionary) -> Sorani definitions in Sorani
   * ckb/ku.wikipedia "all-titles-in-ns0" lists -> which words have a Wikipedia article
+  * KurdNet, the Sorani WordNet (github.com/sinaahmadi/kurdnet, CC BY-SA 4.0): Sorani definitions +
+    English WordNet glosses (Princeton WordNet licence)
+  * en.wiktionary translation tables (extract_en_translations.py): Kurdish word -> English headword
 
   python tools/crossword_generator/extract_meanings.py --kaikki-kmr kmr.jsonl --kaikki-ckb ckb.jsonl \
       --ku-wikt kuwiktionary.xml.bz2 --ckb-wikt ckbwiktionary.xml.bz2 \
@@ -99,10 +102,69 @@ def definitions(body: str, n: int = 2) -> list[str]:
 
 
 class Entry:
-    __slots__ = ("headword", "pos", "en", "ku", "wikt", "wiki")
+    __slots__ = ("headword", "pos", "en", "ku", "wikt", "wiki", "src")
 
     def __init__(self, headword):
         self.headword, self.pos, self.en, self.ku, self.wikt, self.wiki = headword, "", [], [], {}, ""
+        self.src = set()  # which dictionaries know this word
+
+
+def from_kurdnet(tab_path, glosses_path, ckb):
+    """KurdNet (Sorani WordNet, CC BY-SA 4.0): lemma -> Sorani definition (expert-translated) and the
+    English WordNet synonyms + gloss of the same synset (matched through the Sorani definition)."""
+    english = {}
+    with open(glosses_path, encoding="utf-8") as f:
+        next(f)
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            if len(c) >= 4 and c[3].strip():
+                syn = ", ".join(s.strip() for s in c[1].split(";") if s.strip())[:60]
+                english[c[3].strip()] = f"{syn}: {c[2].strip()}" if syn else c[2].strip()
+    defs, lemmas = {}, {}
+    with open(tab_path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            c = line.rstrip("\n").split("\t")
+            if len(c) >= 4 and c[1] == "ckb:def":
+                defs[c[0]] = c[3].strip()
+            elif len(c) >= 3 and c[1] == "ckb:lemma":
+                lemmas.setdefault(c[0], []).append(c[2].strip())
+    for syn_id, ls in lemmas.items():
+        d = defs.get(syn_id, "")
+        for raw in ls:
+            if not raw or any(ch in raw for ch in " ()"):
+                continue
+            e = get(ckb, "ckb", raw.replace("‌", ""))
+            if e is None:
+                continue
+            e.src.add("KurdNet")
+            e.pos = e.pos or {"n": "noun", "v": "verb", "a": "adj", "s": "adj", "r": "adv"}.get(syn_id[-1], "")
+            if d and d not in e.ku and len(e.ku) < 3:
+                e.ku.append(d)
+            en = english.get(d)
+            if en and en not in e.en and len(e.en) < 3:
+                e.en.append(en)
+
+
+def from_en_translations(path, code, d):
+    """English Wiktionary translation tables (reverse lookup): Kurdish word -> English headword (sense)."""
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            c = line.rstrip("\n").split("\t")
+            if len(c) < 4:
+                continue
+            raw, head, sense, url = c[0], c[1], c[2], c[3]
+            e = get(d, code, raw.replace("‌", ""))
+            if e is None:
+                continue
+            e.src.add("en.wiktionary translations")
+            g = f"{head} ({sense})" if sense and len(sense) < 50 else head
+            if g not in e.en and len(e.en) < 4:
+                e.en.append(g)
+            e.wikt.setdefault("en_tr", url)
 
 
 def get(d: dict, code: str, raw: str):
@@ -131,6 +193,7 @@ def from_kaikki(path, code, d):
         e = get(d, code, j.get("word", ""))
         if e is None:
             continue
+        e.src.add("en.wiktionary")
         e.pos = e.pos or j.get("pos", "")
         for g in glosses:
             if g not in e.en:
@@ -178,6 +241,7 @@ def from_ku_wikt(path, kmr, ckb):
                 if e is None:
                     break
                 e.pos = e.pos or pos
+                e.src.add("ku.wiktionary")
                 for dfn in definitions(parts[i + 1]):
                     # a Sorani entry's "Kurdish meaning" must be in Sorani script
                     if code == "ckb" and not re.search(r"[؀-ۿ]", dfn):
@@ -192,6 +256,7 @@ def from_ku_wikt(path, kmr, ckb):
         src = kmr.get(k) if k else None
         if e is None or src is None:
             continue
+        e.src.add("ku.wiktionary (Kurmanji page)")
         if not e.en:
             add_en(e, src.en)
         e.wikt.setdefault("ku", wiki_url("ku.wiktionary.org", src.headword))
@@ -207,6 +272,7 @@ def from_ckb_wikt(path, ckb):
             if trans:
                 e = get(ckb, "ckb", title)
                 if e is not None:
+                    e.src.add("ckb.wiktionary")
                     add_en(e, trans)
             sub = re.split(r"^===+\s*([^=]+?)\s*===+\s*$", parts[i + 1], flags=re.M)
             for k in range(1, len(sub) - 1, 2):
@@ -217,6 +283,7 @@ def from_ckb_wikt(path, ckb):
                 if e is None:
                     break
                 e.pos = e.pos or pos
+                e.src.add("ckb.wiktionary")
                 for dfn in definitions(sub[k + 1]):
                     if dfn not in e.ku:
                         e.ku.insert(0, dfn)  # Sorani-language definitions first
@@ -244,7 +311,7 @@ def write(code, d, titles, host):
     rows = 0
     out = HERE / "sources" / f"meanings_{dialect}.tsv"
     with open(out, "w", encoding="utf-8", newline="\n") as f:
-        f.write("# word\theadword\tpos\tenglish\tkurdish\twiktionary_url\twikipedia_url"
+        f.write("# word\theadword\tpos\tenglish\tkurdish\twiktionary_url\twikipedia_url\tsources"
                 "   (Wiktionary + Wikipedia, CC BY-SA 4.0; English via kaikki.org/wiktextract)\n")
         keys = set(d) | set(titles)
         for w in sorted(keys):
@@ -254,10 +321,11 @@ def write(code, d, titles, host):
                 e = Entry(titles[w])
             en = clip("; ".join(e.en), EN_MAX)
             ku = clip(" / ".join(e.ku), KU_MAX)
-            wikt = e.wikt.get("ckb") or e.wikt.get("ku") or e.wikt.get("en") or ""
+            wikt = e.wikt.get("ckb") or e.wikt.get("ku") or e.wikt.get("en") or e.wikt.get("en_tr") or ""
+            srcs = sorted(e.src | ({"wikipedia"} if wiki else set()))
             if not (en or ku or wikt or wiki):
                 continue
-            cells = [w, e.headword, e.pos, en, ku, wikt, wiki]
+            cells = [w, e.headword, e.pos, en, ku, wikt, wiki, ", ".join(srcs)]
             f.write("\t".join(c.replace("\t", " ").replace("\n", " ") for c in cells) + "\n")
             rows += 1
     print(f"{dialect}: {rows} rows -> {out.name}")
@@ -267,12 +335,22 @@ def main():
     ap = argparse.ArgumentParser()
     for a in ("--kaikki-kmr", "--kaikki-ckb", "--ku-wikt", "--ckb-wikt", "--ckb-titles", "--ku-titles"):
         ap.add_argument(a, required=True)
+    ap.add_argument("--kurdnet-tab")  # KurdNet ckb/wn-data-ckb.tab
+    ap.add_argument("--kurdnet-glosses")  # KurdNet Translated_Glosses.tsv
+    ap.add_argument("--en-trans-ckb")  # sources/en_translations_ckb.tsv (extract_en_translations.py)
+    ap.add_argument("--en-trans-kmr")
     a = ap.parse_args()
     kmr, ckb = {}, {}
     from_kaikki(a.kaikki_kmr, "kmr", kmr)
     from_kaikki(a.kaikki_ckb, "ckb", ckb)
     from_ku_wikt(a.ku_wikt, kmr, ckb)
     from_ckb_wikt(a.ckb_wikt, ckb)
+    if a.kurdnet_tab and a.kurdnet_glosses:
+        from_kurdnet(a.kurdnet_tab, a.kurdnet_glosses, ckb)
+    if a.en_trans_ckb:
+        from_en_translations(a.en_trans_ckb, "ckb", ckb)
+    if a.en_trans_kmr:
+        from_en_translations(a.en_trans_kmr, "kmr", kmr)
     write("kmr", kmr, wiki_titles(a.ku_titles, "kmr"), "ku.wikipedia.org")
     write("ckb", ckb, wiki_titles(a.ckb_titles, "ckb"), "ckb.wikipedia.org")
 
