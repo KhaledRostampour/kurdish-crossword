@@ -106,6 +106,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           fit: StackFit.expand,
           children: [
             PhaseBackdrop(asset: phase.imageAsset, dim: 0.18, accent: phase.accent),
+            // soft dark edges so the side buttons and their labels read on any picture
+            const IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [Color(0x8C000000), Color(0x00000000), Color(0x00000000), Color(0x8C000000)], stops: [0.0, 0.28, 0.72, 1.0]),
+                ),
+              ),
+            ),
             const AmbientParticles(),
             SafeArea(
               child: Column(
@@ -164,7 +172,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 trailing: _MiniPostcard(asset: phase.thumbAsset, color: phase.accent),
                               ),
                               const SizedBox(height: 16),
-                              GlossyButton(label: finished ? s.completed : s.levelN(level), width: 260, pulse: !finished, onTap: finished ? null : () => _play(content), kind: ButtonKind.primary, size: ButtonSize.hero),
+                              GlossyButton(
+                                label: finished ? s.completed : s.levelN(level),
+                                width: 260,
+                                pulse: !finished,
+                                onTap: finished ? null : () => _play(content),
+                                kind: ButtonKind.primary,
+                                size: ButtonSize.hero,
+                              ),
                             ],
                           ),
                         ),
@@ -267,12 +282,17 @@ class _SideBadge extends StatelessWidget {
               opacity: locked ? 0.55 : 1,
               child: RoundButton(icon: locked ? Icons.lock_rounded : icon, size: 48, dot: dot, onTap: onTap, child: locked ? null : custom),
             ),
-            Text(
-              caption ?? label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 4)]),
+            const SizedBox(height: 3),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1.5),
+              decoration: BoxDecoration(color: const Color(0x99000000), borderRadius: BorderRadius.circular(AppRadius.tile)),
+              child: Text(
+                caption ?? label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 3)]),
+              ),
             ),
           ],
         ),
@@ -393,10 +413,16 @@ class _WelcomeGift extends ConsumerWidget {
             style: const TextStyle(color: AppColors.brownSoft, fontSize: 15, height: 1.45),
           ),
           const SizedBox(height: 14),
-          GlossyButton(label: s.collect, width: 200, onTap: () {
+          GlossyButton(
+            label: s.collect,
+            width: 200,
+            onTap: () {
               ref.read(audioProvider).play(Sfx.coin);
               Navigator.of(context).pop();
-            }, kind: ButtonKind.primary, size: ButtonSize.medium),
+            },
+            kind: ButtonKind.primary,
+            size: ButtonSize.medium,
+          ),
         ],
       ),
     );
