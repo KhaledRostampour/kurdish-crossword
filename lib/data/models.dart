@@ -49,12 +49,12 @@ class Phase {
   final Color accent;
   final int levelStart;
   final int levelEnd;
-  /// Picture file name; new places reuse an existing picture until their own art exists.
+  /// Picture file name (WebP) under assets/images/phases/ and its postcard crop under thumbs/.
   final String image;
 
   int get levelCount => levelEnd - levelStart + 1;
-  String get imageAsset => 'assets/images/phases/$image.jpg';
-  String get thumbAsset => 'assets/images/phases/thumbs/$image.jpg';
+  String get imageAsset => 'assets/images/phases/$image.webp';
+  String get thumbAsset => 'assets/images/phases/thumbs/$image.webp';
 
   static Color _hex(String h) => Color(int.parse('FF${h.replaceAll('#', '')}', radix: 16));
 }

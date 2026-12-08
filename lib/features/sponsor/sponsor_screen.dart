@@ -12,7 +12,7 @@ import '../../state/providers.dart';
 import 'ad_arbitrator.dart';
 
 /// Background of the sample ad (an existing place picture, shown full-bleed).
-const _sampleBackground = 'assets/images/phases/phase_11_gali_ali_beg.jpg';
+const _sampleBackground = 'assets/images/phases/phase_11_gali_ali_beg.webp';
 
 /// Full-screen ad slot: an active campaign, or a sample that shows advertisers how
 /// their ad would look (full-bleed picture, headline, text, their action buttons).
