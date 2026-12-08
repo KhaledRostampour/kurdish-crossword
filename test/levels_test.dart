@@ -31,6 +31,20 @@ void main() {
           expect(levels[i].number, i + 1);
         }
       });
+      test('no blocked word (names, crude words) appears in a puzzle or as a bonus word', () {
+        final block = File('tools/crossword_generator/wordlists/${d.name}_block.txt')
+            .readAsLinesSync()
+            .map((l) => l.trim())
+            .where((l) => l.isNotEmpty && !l.startsWith('#'))
+            .toSet();
+        final raw = jsonDecode(File('assets/data/${d.name}/levels.json').readAsStringSync()) as List;
+        for (final l in raw.cast<Map<String, dynamic>>()) {
+          final words = [for (final w in (l['words'] as List)) (w as Map)['w'] as String, ...(l['bonus'] as List).cast<String>()];
+          for (final w in words) {
+            expect(block.contains(w), isFalse, reason: 'level ${l['n']}: $w');
+          }
+        }
+      });
       test('phases cover every level exactly once, in order', () {
         final raw = jsonDecode(File('assets/data/${d.name}/phases.json').readAsStringSync()) as List;
         var next = 1;
@@ -42,7 +56,10 @@ void main() {
         expect(next - 1, levels.length);
       });
       test('most grid words are new: many distinct words across the game', () {
-        final distinct = <String>{for (final l in levels) for (final w in l.words) w.word};
+        final distinct = <String>{
+          for (final l in levels)
+            for (final w in l.words) w.word,
+        };
         // Sorani grids use only dictionary-verified words (tools/crossword_generator/verify.py)
         expect(distinct.length, greaterThan(d == Dialect.sorani ? 4500 : 14000));
       });

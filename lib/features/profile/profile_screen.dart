@@ -108,7 +108,7 @@ class ProfileScreen extends ConsumerWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 14),
                   Center(
                     child: Text(
                       s.nickname.toUpperCase(),
@@ -150,17 +150,8 @@ class ProfileScreen extends ConsumerWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Icon(st.$1, color: AppColors.brownSoft),
-                              Text(
-                                st.$3,
-                                style: AppText.cardTitle,
-                              ),
-                              Text(
-                                st.$2,
-                                textAlign: TextAlign.center,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: AppText.caption,
-                              ),
+                              Text(st.$3, style: AppText.cardTitle),
+                              Text(st.$2, textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.caption),
                             ],
                           ),
                       ],
@@ -256,11 +247,16 @@ class ProfileScreen extends ConsumerWidget {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
               ),
             ),
-            GlossyButton(label: s.save, onTap: () {
+            GlossyButton(
+              label: s.save,
+              onTap: () {
                 final v = ctrl.text.trim();
                 ref.read(userProvider.notifier).update((u) => u.nickname = v.isEmpty ? null : v);
                 Navigator.pop(ctx);
-              }, kind: ButtonKind.primary, size: ButtonSize.medium),
+              },
+              kind: ButtonKind.primary,
+              size: ButtonSize.medium,
+            ),
           ],
         ),
       ),

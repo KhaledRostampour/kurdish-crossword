@@ -4,7 +4,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Sound effect ids (files: assets/audio/sfx/<id>.wav).
+/// Sound effect ids (files: `assets/audio/sfx/<id>.wav`).
 enum Sfx {
   tap,
   letter1,

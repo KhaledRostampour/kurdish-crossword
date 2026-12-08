@@ -298,7 +298,9 @@ def cached_sub_sigs(letters: str) -> set:
     return s
 
 
-def generate(dialect: str, count: int | None = None, seed: int = 7):
+def generate(dialect: str, count: int | None = None, seed: int = 7, keep: list | None = None):
+    """keep: the current levels. Levels whose grid uses no blocked word are kept exactly (blocked
+    bonus words dropped), so players' puzzles stay stable; only the others are rebuilt."""
     rng = random.Random(seed + (1 if dialect == "sorani" else 2))
     block = set()
     bf = HERE / BLOCK_FILES[dialect]
@@ -357,7 +359,24 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
     last_used: dict = {}
     uses = Counter()
     levels = []
+    kept_lv: dict = {}
+    future: dict = {}  # word -> sorted levels where a kept level uses it
+    if keep:
+        for lv in keep:
+            if lv["n"] <= total and not any(w["w"] in block for w in lv["words"]):
+                kept_lv[lv["n"]] = {**lv, "bonus": [b for b in lv["bonus"] if b not in block]}
+                for w in lv["words"]:
+                    future.setdefault(w["w"], []).append(lv["n"])
+        print(f"  {dialect}: keeping {len(kept_lv)} levels, rebuilding {total - len(kept_lv)}")
     for lvl in range(1, total + 1):
+        if lvl in kept_lv:
+            lv = kept_lv[lvl]
+            for w in lv["words"]:
+                last_used[w["w"]] = lvl
+                uses[w["w"]] += 1
+            used_seeds.add(max((w["w"] for w in lv["words"]), key=len))
+            levels.append(lv)
+            continue
         sp = spec_for(lvl, total, rng)
         qmax, qt = sp["qmax"], sp["qtarget"]
         lo_words, hi_words = sp["words"]
@@ -372,6 +391,9 @@ def generate(dialect: str, count: int | None = None, seed: int = 7):
 
         def fresh(w):
             gap = lvl - last_used.get(w, -10_000)
+            nxt = next((n for n in future.get(w, ()) if n > lvl), None)
+            if nxt is not None:
+                gap = min(gap, nxt - lvl)
             return 1.0 if gap > REPEAT_GAP else max(0.0, gap / REPEAT_GAP) * 0.5
 
         best = None
@@ -513,10 +535,14 @@ def main():
     ap.add_argument("--dialect", choices=["sorani", "kurmanji", "both"], default="both")
     ap.add_argument("--count", type=int, default=None)
     ap.add_argument("--out", default=str(ROOT / "assets" / "data"))
+    ap.add_argument("--keep", action="store_true", help="keep current levels that use no blocked word; rebuild only the rest")
     args = ap.parse_args()
     from validate import validate
     for d in (["sorani", "kurmanji"] if args.dialect == "both" else [args.dialect]):
-        phases, levels = generate(d, args.count)
+        keep = None
+        if args.keep:
+            keep = json.loads((Path(args.out) / d / "levels.json").read_text(encoding="utf-8"))
+        phases, levels = generate(d, args.count, keep=keep)
         errs = validate(levels, d)
         if errs:
             print("\n".join(errs[:30]))

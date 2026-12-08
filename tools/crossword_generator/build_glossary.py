@@ -184,10 +184,12 @@ def review_sheet(d: str, first, uses, dic, mean, drafts, verified):
 
 
 def main():
+    from family_filter import clean_glossary
+
     for d in ("sorani", "kurmanji"):
         levels, first, uses, bonus, dic, mean, drafts, reviewed = load(d)
         words = set(first) | bonus
-        g = glossary(d, words, mean, drafts, reviewed)
+        g = clean_glossary(d, glossary(d, words, mean, drafts, reviewed))
         out = ROOT / "assets" / "data" / d / "glossary.json"
         out.write_text(json.dumps(g, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         grid = set(first)
