@@ -12,39 +12,103 @@ import '../proverbs/proverb.dart';
 import '../proverbs/proverb_screen.dart';
 import '../rewards/reward_reveal.dart';
 
-/// Monthly calendar of daily puzzles with streak trophies (7 / 14 / 25 days).
-class DailyPuzzleScreen extends ConsumerWidget {
+/// Proverb calendar: two proverbs a day, earlier days playable from the calendar,
+/// a streak and monthly trophies (7 / 14 / 25 days).
+///
+/// Pops with `true` when the player chose to continue the main game.
+class DailyPuzzleScreen extends ConsumerStatefulWidget {
   const DailyPuzzleScreen({super.key, required this.content});
   final Content content;
 
   static const trophyDays = [7, 14, 25];
 
+  /// Stars for a proverb of an earlier day (today's give [Economy.proverbReward]).
+  static const archiveReward = 15;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DailyPuzzleScreen> createState() => _DailyPuzzleScreenState();
+}
+
+class _DailyPuzzleScreenState extends ConsumerState<DailyPuzzleScreen> {
+  late DateTime _today = _dateOnly(DateTime.now());
+  late DateTime _month = DateTime(_today.year, _today.month);
+  late DateTime _selected = _today;
+
+  static DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
+  DateTime get _oldest => _today.subtract(const Duration(days: proverbArchiveDays));
+
+  Future<void> _open(int slot) async {
+    final d = ref.read(dialectProvider);
+    final s = ref.read(stringsProvider);
+    final all = await ref.read(proverbsProvider(d).future);
+    if (!mounted || all.isEmpty) return;
+    final isToday = _selected == _today;
+    final day = dayKey(_selected);
+    final before = ref.read(userProvider).prog(d).dailyDates.contains(dayKey(_today));
+    final cont = await Navigator.of(context).push<bool>(
+      FadeScaleRoute(
+        child: ProverbScreen(
+          proverb: proverbFor(all, _selected, slot),
+          day: day,
+          slot: slot,
+          reward: isToday ? Economy.proverbReward : DailyPuzzleScreen.archiveReward,
+          title: isToday ? null : '${s.dailyPuzzle} · ${KurdishText.number(_selected.day, d)}/${KurdishText.number(_selected.month, d)}',
+        ),
+      ),
+    );
+    if (!mounted) return;
+    // first proverb solved today may complete a monthly trophy
+    final pp = ref.read(userProvider).prog(d);
+    if (isToday && !before && pp.dailyDates.contains(dayKey(_today))) {
+      final count = pp.dailyDates.where((k) => k.startsWith(dayKey(_today).substring(0, 7))).length;
+      if (DailyPuzzleScreen.trophyDays.contains(count)) {
+        await showRewardReveal(
+          context,
+          reward: Reward(stars: count * 10, gems: count),
+          title: s.monthlyTrophies,
+          boxColor: AppColors.gold,
+        );
+        if (!mounted) return;
+      }
+    }
+    if (cont == true) Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
     final p = ref.watch(userProvider).prog(d);
     final now = DateTime.now();
-    final first = DateTime(now.year, now.month, 1);
-    final daysInMonth = DateTime(now.year, now.month + 1, 0).day;
-    final solvedThisMonth = p.dailyDates.where((k) => k.startsWith(dayKey(now).substring(0, 7))).length;
+    if (_dateOnly(now) != _today) _today = _dateOnly(now); // past midnight while open
+    final daysInMonth = DateTime(_month.year, _month.month + 1, 0).day;
+    final solvedThisMonth = p.dailyDates.where((k) => k.startsWith(dayKey(_today).substring(0, 7))).length;
     final unlocked = p.level > Economy.dailyPuzzleUnlock;
-    final doneToday = p.dailyDates.contains(dayKey(now));
+    final doneToday = p.dailyDates.contains(dayKey(_today));
     var streak = 0;
     for (var i = doneToday ? 0 : 1; i < 400; i++) {
-      if (p.dailyDates.contains(dayKey(now.subtract(Duration(days: i))))) {
+      if (p.dailyDates.contains(dayKey(_today.subtract(Duration(days: i))))) {
         streak++;
       } else {
         break;
       }
     }
-    final lead = (first.weekday - 1) % 7; // Monday-first grid
+    int solvedOn(DateTime day) => [for (var k = 0; k < proverbsPerDay; k++) proverbKey(dayKey(day), k)].where(p.proverbsSolved.contains).length;
+    final lead = (_month.weekday - 1) % 7; // Monday-first grid
+    final canBack = _month.isAfter(DateTime(_oldest.year, _oldest.month));
+    final canNext = _month.isBefore(DateTime(_today.year, _today.month));
+    final isToday = _selected == _today;
+    final reward = isToday ? Economy.proverbReward : DailyPuzzleScreen.archiveReward;
+    final back = d.isRtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded;
+    final fwd = d.isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded;
+
     return Directionality(
       textDirection: d.textDirection,
       child: Scaffold(
         backgroundColor: AppColors.night,
         body: SafeArea(
-          child: Column(
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 24),
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 6, 8, 0),
@@ -62,57 +126,108 @@ class DailyPuzzleScreen extends ConsumerWidget {
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(20)),
+                decoration: BoxDecoration(color: AppColors.cream, borderRadius: BorderRadius.circular(AppRadius.card)),
                 child: Column(
                   children: [
                     Row(
                       children: [
                         const Icon(Icons.local_fire_department_rounded, color: AppColors.ruby),
                         const SizedBox(width: 6),
-                        Text(
-                          s.daysStreak(streak),
-                          style: AppText.cardTitle,
-                        ),
-                        const Spacer(),
-                        Text(
-                          '${KurdishText.number(now.year, d)} / ${KurdishText.number(now.month, d)}',
-                          style: AppText.sectionLabel,
-                        ),
+                        Expanded(child: Text(s.daysStreak(streak), style: AppText.cardTitle)),
+                        _MonthArrow(icon: back, enabled: canBack, onTap: () => setState(() => _month = DateTime(_month.year, _month.month - 1))),
+                        Text('${KurdishText.number(_month.year, d)} / ${KurdishText.number(_month.month, d)}', style: AppText.sectionLabel),
+                        _MonthArrow(icon: fwd, enabled: canNext, onTap: () => setState(() => _month = DateTime(_month.year, _month.month + 1))),
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Directionality(
-                      textDirection: d.textDirection,
-                      child: GridView.count(
-                        crossAxisCount: 7,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        mainAxisSpacing: 6,
-                        crossAxisSpacing: 6,
-                        children: [
-                          for (final w in s.weekdaysShort)
-                            Center(
-                              child: Text(
-                                w,
-                                style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w900, fontSize: 12),
-                              ),
+                    GridView.count(
+                      crossAxisCount: 7,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: 6,
+                      crossAxisSpacing: 6,
+                      children: [
+                        for (final w in s.weekdaysShort)
+                          Center(
+                            child: Text(
+                              w,
+                              style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w900, fontSize: 12),
                             ),
-                          for (var i = 0; i < lead; i++) const SizedBox(),
-                          for (var day = 1; day <= daysInMonth; day++)
-                            _DayCell(day: day, now: now, solved: p.dailyDates.contains(dayKey(DateTime(now.year, now.month, day)))),
-                        ],
-                      ),
+                          ),
+                        for (var i = 0; i < lead; i++) const SizedBox(),
+                        for (var day = 1; day <= daysInMonth; day++)
+                          () {
+                            final date = DateTime(_month.year, _month.month, day);
+                            final playable = unlocked && !date.isAfter(_today) && !date.isBefore(_oldest);
+                            return _DayCell(
+                              day: day,
+                              solved: solvedOn(date),
+                              today: date == _today,
+                              selected: date == _selected,
+                              enabled: playable,
+                              onTap: () => setState(() => _selected = date),
+                            );
+                          }(),
+                      ],
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
-              Text(s.monthlyTrophies, style: AppTheme.title(d, 18)),
+              const SizedBox(height: 16),
+              if (!unlocked)
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(
+                    s.dailyLocked,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  ),
+                )
+              else ...[
+                Center(
+                  child: Text(
+                    isToday
+                        ? s.today
+                        : '${KurdishText.number(_selected.day, d)} / ${KurdishText.number(_selected.month, d)} / ${KurdishText.number(_selected.year, d)}',
+                    style: AppTheme.title(d, 20),
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    children: [
+                      for (var k = 0; k < proverbsPerDay; k++) ...[
+                        if (k > 0) const SizedBox(width: 12),
+                        Expanded(
+                          child: _ProverbTile(
+                            label: s.proverbNumber(k + 1),
+                            solved: p.proverbsSolved.contains(proverbKey(dayKey(_selected), k)),
+                            reward: reward,
+                            onTap: () => _open(k),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: Text(
+                    isToday && solvedOn(_today) == proverbsPerDay ? '${s.dailyAllDone} ${s.dailyCome}' : s.archiveHint,
+                    textAlign: TextAlign.center,
+                    style: AppText.onDarkCaption,
+                  ),
+                ),
+              ],
+              const SizedBox(height: 18),
+              Center(child: Text(s.monthlyTrophies, style: AppTheme.title(d, 18))),
               const SizedBox(height: 8),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  for (final t in trophyDays)
+                  for (final t in DailyPuzzleScreen.trophyDays)
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       child: Column(
@@ -127,52 +242,6 @@ class DailyPuzzleScreen extends ConsumerWidget {
                     ),
                 ],
               ),
-              const Spacer(),
-              if (!unlocked)
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Text(
-                    s.dailyLocked,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-                  ),
-                )
-              else if (doneToday)
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    children: [
-                      Text(s.dailySolved, style: AppTheme.title(d, 20)),
-                      Text(s.dailyCome, style: const TextStyle(color: Colors.white70)),
-                      const SizedBox(height: 12),
-                      GlossyButton(label: s.seeProverb, width: 240, onTap: () => _openProverb(context, ref), kind: ButtonKind.secondary, size: ButtonSize.medium),
-                    ],
-                  ),
-                )
-              else
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 30),
-                  child: GlossyButton(label: s.play, width: 240, pulse: true, trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const StarIcon(size: 22),
-                        Text(' ${KurdishText.number(Economy.proverbReward, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
-                      ],
-                    ), onTap: () async {
-                      await _openProverb(context, ref);
-                      final pp = ref.read(userProvider).prog(d);
-                      final month = dayKey(DateTime.now()).substring(0, 7);
-                      final count = pp.dailyDates.where((k) => k.startsWith(month)).length;
-                      if (trophyDays.contains(count) && pp.dailyDates.contains(dayKey(DateTime.now())) && context.mounted) {
-                        await showRewardReveal(
-                          context,
-                          reward: Reward(stars: count * 10, gems: count),
-                          title: s.monthlyTrophies,
-                          boxColor: AppColors.gold,
-                        );
-                      }
-                    }, kind: ButtonKind.primary, size: ButtonSize.medium),
-                ),
             ],
           ),
         ),
@@ -181,35 +250,98 @@ class DailyPuzzleScreen extends ConsumerWidget {
   }
 }
 
-Future<void> _openProverb(BuildContext context, WidgetRef ref) async {
-  final d = ref.read(dialectProvider);
-  final all = await ref.read(proverbsProvider(d).future);
-  if (!context.mounted || all.isEmpty) return;
-  await Navigator.of(context).push(FadeScaleRoute(child: ProverbScreen(proverb: proverbOfDay(all, DateTime.now()))));
+class _MonthArrow extends StatelessWidget {
+  const _MonthArrow({required this.icon, required this.enabled, required this.onTap});
+  final IconData icon;
+  final bool enabled;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Pressable(
+    onTap: enabled ? onTap : null,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      child: Icon(icon, size: 28, color: enabled ? AppColors.brown : AppColors.creamDeep),
+    ),
+  );
 }
 
-class _DayCell extends ConsumerWidget {
-  const _DayCell({required this.day, required this.now, required this.solved});
-  final int day;
-  final DateTime now;
+class _ProverbTile extends ConsumerWidget {
+  const _ProverbTile({required this.label, required this.solved, required this.reward, required this.onTap});
+  final String label;
   final bool solved;
+  final int reward;
+  final VoidCallback onTap;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final d = ref.watch(dialectProvider);
-    final today = day == now.day;
-    return Container(
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: solved ? AppColors.emerald : (today ? AppColors.gold : Colors.white),
-        border: Border.all(color: AppColors.creamDeep, width: 1.5),
+    return Pressable(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+        decoration: BoxDecoration(
+          color: solved ? AppColors.emerald.withValues(alpha: 0.18) : AppColors.cream,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: solved ? AppColors.emerald : AppColors.gold, width: 2.5),
+          boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 10, offset: Offset(0, 5))],
+        ),
+        child: Column(
+          children: [
+            Icon(solved ? Icons.check_circle_rounded : Icons.format_quote_rounded, size: 34, color: solved ? AppColors.emerald : AppColors.goldDeep),
+            const SizedBox(height: 4),
+            Text(label, style: AppText.cardTitle.copyWith(color: solved ? Colors.white : AppColors.brown)),
+            const SizedBox(height: 4),
+            if (!solved)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const StarIcon(size: 18),
+                  const SizedBox(width: 4),
+                  Text(
+                    '+${KurdishText.number(reward, d)}',
+                    style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900),
+                  ),
+                ],
+              )
+            else
+              const Icon(Icons.visibility_rounded, size: 18, color: Colors.white70),
+          ],
+        ),
       ),
-      alignment: Alignment.center,
-      child: solved
-          ? const Icon(Icons.check_rounded, color: Colors.white, size: 18)
-          : Text(
-              KurdishText.number(day, d),
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: day > now.day ? AppColors.brownSoft.withValues(alpha: 0.5) : AppColors.brown),
-            ),
+    );
+  }
+}
+
+class _DayCell extends ConsumerWidget {
+  const _DayCell({required this.day, required this.solved, required this.today, required this.selected, required this.enabled, required this.onTap});
+  final int day;
+
+  /// How many of the day's proverbs are solved.
+  final int solved;
+  final bool today;
+  final bool selected;
+  final bool enabled;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final d = ref.watch(dialectProvider);
+    final all = solved >= proverbsPerDay;
+    final some = solved > 0 && !all;
+    return Pressable(
+      onTap: enabled ? onTap : null,
+      child: Container(
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: all ? AppColors.emerald : (today ? AppColors.gold : Colors.white),
+          border: Border.all(color: selected ? AppColors.ruby : (some ? AppColors.emerald : AppColors.creamDeep), width: selected || some ? 3 : 1.5),
+        ),
+        alignment: Alignment.center,
+        child: all
+            ? const Icon(Icons.check_rounded, color: Colors.white, size: 18)
+            : Text(
+                KurdishText.number(day, d),
+                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 13, color: enabled ? AppColors.brown : AppColors.brownSoft.withValues(alpha: 0.45)),
+              ),
+      ),
     );
   }
 }

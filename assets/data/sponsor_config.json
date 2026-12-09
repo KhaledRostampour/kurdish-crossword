@@ -1,8 +1,10 @@
 {
   "enabled": true,
   "cadenceLevels": 6,
+  "minGapLevels": 2,
+  "maxGapLevels": 10,
   "minLevel": 5,
-  "cooldownSeconds": 90,
+  "cooldownSeconds": 40,
   "adMobEvery": 3,
   "closeButtonDelaySeconds": 2,
   "whatsappNumber": "+9647500000000",

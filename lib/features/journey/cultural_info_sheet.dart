@@ -7,6 +7,7 @@ import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../data/models.dart';
 import '../../state/providers.dart';
+import 'place_viewer.dart';
 
 /// Slide-up story card for a phase (landmark / poet / book / tradition).
 Future<void> showCulturalInfo(BuildContext context, Phase phase) {
@@ -40,80 +41,89 @@ class _CulturalInfo extends ConsumerWidget {
         ),
         child: ClipRRect(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const KilimStrip(height: 9),
-            // header row: grab handle + close
-            SizedBox(
-              height: 44,
-              child: Stack(alignment: Alignment.center, children: [
-                Container(
-                  width: 44,
-                  height: 5,
-                  decoration: BoxDecoration(color: AppColors.creamDeep, borderRadius: BorderRadius.circular(3)),
-                ),
-                PositionedDirectional(
-                  end: 10,
-                  child: Pressable(
-                    onTap: () => Navigator.of(context).pop(),
-                    child: Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(color: AppColors.creamDeep.withValues(alpha: 0.7), shape: BoxShape.circle),
-                      child: const Icon(Icons.close_rounded, color: AppColors.brown, size: 22),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const KilimStrip(height: 9),
+              // header row: grab handle + close
+              SizedBox(
+                height: 44,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 5,
+                      decoration: BoxDecoration(color: AppColors.creamDeep, borderRadius: BorderRadius.circular(3)),
                     ),
-                  ),
+                    PositionedDirectional(
+                      end: 10,
+                      child: Pressable(
+                        onTap: () => Navigator.of(context).pop(),
+                        child: Container(
+                          width: 34,
+                          height: 34,
+                          decoration: BoxDecoration(color: AppColors.creamDeep.withValues(alpha: 0.7), shape: BoxShape.circle),
+                          child: const Icon(Icons.close_rounded, color: AppColors.brown, size: 22),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ]),
-            ),
-            Flexible(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + mq.padding.bottom),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  _Postcard(phase: phase, height: h * 0.27),
-                  const SizedBox(height: 18),
-                  Text(
-                    phase.title,
-                    textAlign: TextAlign.center,
-                    style: AppTheme.title(d, 26, color: AppColors.brown),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
+              ),
+              Flexible(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + mq.padding.bottom),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      _Tag(icon: Icons.category_rounded, text: s.category(phase.category), color: phase.accent, filled: true),
-                      if (phase.regionTag.isNotEmpty) _Tag(icon: Icons.place_rounded, text: phase.regionTag, color: AppColors.brownSoft),
+                      _Postcard(phase: phase, height: h * 0.42),
+                      const SizedBox(height: 18),
+                      Text(
+                        phase.title,
+                        textAlign: TextAlign.center,
+                        style: AppTheme.title(d, 26, color: AppColors.brown),
+                      ),
+                      const SizedBox(height: 10),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          _Tag(icon: Icons.category_rounded, text: s.category(phase.category), color: phase.accent, filled: true),
+                          if (phase.regionTag.isNotEmpty) _Tag(icon: Icons.place_rounded, text: phase.regionTag, color: AppColors.brownSoft),
+                        ],
+                      ),
+                      const SizedBox(height: 18),
+                      // teaser as a highlighted quote
+                      Container(
+                        padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
+                        decoration: BoxDecoration(
+                          color: phase.accent.withValues(alpha: 0.10),
+                          borderRadius: BorderRadius.circular(14),
+                          border: BorderDirectional(start: BorderSide(color: phase.accent, width: 4)),
+                        ),
+                        child: Text(phase.shortTeaser, style: AppText.bodyStrong),
+                      ),
+                      const SizedBox(height: 14),
+                      Text(phase.fullStory, style: AppText.body),
+                      const SizedBox(height: 22),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        child: GlossyButton(
+                          label: s.share,
+                          icon: Icons.ios_share_rounded,
+                          onTap: () => SharePlus.instance.share(ShareParams(text: s.shareText(phase.title))),
+                          kind: ButtonKind.secondary,
+                          size: ButtonSize.medium,
+                        ),
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 18),
-                  // teaser as a highlighted quote
-                  Container(
-                    padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
-                    decoration: BoxDecoration(
-                      color: phase.accent.withValues(alpha: 0.10),
-                      borderRadius: BorderRadius.circular(14),
-                      border: BorderDirectional(start: BorderSide(color: phase.accent, width: 4)),
-                    ),
-                    child: Text(
-                      phase.shortTeaser,
-                      style: AppText.bodyStrong,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    phase.fullStory,
-                    style: AppText.body,
-                  ),
-                  const SizedBox(height: 22),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: GlossyButton(label: s.share, icon: Icons.ios_share_rounded, onTap: () => SharePlus.instance.share(ShareParams(text: s.shareText(phase.title))), kind: ButtonKind.secondary, size: ButtonSize.medium),
-                  ),
-                ]),
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
         ),
       ),
     );
@@ -135,13 +145,23 @@ class _Postcard extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 14, offset: Offset(0, 6))],
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: Image.asset(
-          phase.imageAsset,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => ColoredBox(color: phase.accent),
-        ),
+      // whole landmark, sky cropped; tap for the full picture
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          PlacePicture(phase: phase, radius: 12),
+          const PositionedDirectional(
+            top: 8,
+            end: 8,
+            child: IgnorePointer(
+              child: CircleAvatar(
+                radius: 16,
+                backgroundColor: Color(0x66000000),
+                child: Icon(Icons.fullscreen_rounded, color: Colors.white, size: 20),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -163,11 +183,17 @@ class _Tag extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: color, width: 1.5),
       ),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, size: 16, color: fg),
-        const SizedBox(width: 5),
-        Text(text, style: TextStyle(color: fg, fontWeight: FontWeight.w800, fontSize: 14)),
-      ]),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: fg),
+          const SizedBox(width: 5),
+          Text(
+            text,
+            style: TextStyle(color: fg, fontWeight: FontWeight.w800, fontSize: 14),
+          ),
+        ],
+      ),
     );
   }
 }

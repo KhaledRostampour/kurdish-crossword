@@ -79,7 +79,10 @@ class Content {
 /// One entry per level from a levels.json written one level per line. Falls back to a
 /// full decode (re-encoding each level on its own line) for a file in another layout.
 List<String> splitLevelLines(String raw) {
-  final lines = [for (final l in const LineSplitter().convert(raw)) if (l.startsWith('{')) l];
+  final lines = [
+    for (final l in const LineSplitter().convert(raw))
+      if (l.startsWith('{')) l,
+  ];
   if (lines.length > 1 || (lines.length == 1 && !raw.trimLeft().startsWith('[{'))) return lines;
   return [for (final l in jsonDecode(raw) as List) jsonEncode(l)];
 }

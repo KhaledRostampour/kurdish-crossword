@@ -64,6 +64,9 @@ final purchaseServiceProvider = Provider<PurchaseService>((ref) => MockPurchaseS
 /// Rewarded/interstitial ads abstraction (AdMob in production).
 abstract class AdService {
   bool get rewardedReady;
+
+  /// A real interstitial is loaded (the mock has none, so the sponsor card is the only break).
+  bool get interstitialReady;
   Future<bool> showRewarded();
   Future<void> showInterstitial();
 }
@@ -71,6 +74,8 @@ abstract class AdService {
 class MockAdService implements AdService {
   @override
   bool get rewardedReady => true;
+  @override
+  bool get interstitialReady => false;
   @override
   Future<bool> showRewarded() async {
     await Future<void>.delayed(const Duration(milliseconds: 1200));

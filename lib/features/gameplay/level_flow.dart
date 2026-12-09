@@ -69,6 +69,7 @@ LevelOutcome commitLevel(WidgetRef ref, Content content, GameSession s) {
     u.totalLevels += 1;
     u.levelsSinceAd += 1;
     u.levelsSinceSponsor += 1;
+    u.levelsSinceSkill += 1;
     if (u.eventDate != today) {
       u.eventDate = today;
       u.eventLevels = 0;

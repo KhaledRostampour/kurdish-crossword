@@ -169,12 +169,19 @@ class _LevelCompleteViewState extends ConsumerState<LevelCompleteView> with Tick
                 const Spacer(),
                 stage(
                   0.5,
-                  GlossyButton(label: o.allDone ? s.home : s.levelN(o.nextLevel), width: 260, pulse: true, onTap: _busy
+                  GlossyButton(
+                    label: o.allDone ? s.home : s.levelN(o.nextLevel),
+                    width: 260,
+                    pulse: true,
+                    onTap: _busy
                         ? null
                         : () {
                             setState(() => _busy = true);
                             o.allDone ? widget.onHome() : widget.onNext();
-                          }, kind: ButtonKind.primary, size: ButtonSize.large),
+                          },
+                    kind: ButtonKind.primary,
+                    size: ButtonSize.large,
+                  ),
                 ),
                 const SizedBox(height: 14),
                 Padding(
@@ -225,10 +232,16 @@ class DailyCompleteView extends ConsumerWidget {
             const SizedBox(height: 8),
             Text(s.dailyCome, style: const TextStyle(color: Colors.white70, fontSize: 16)),
             const SizedBox(height: 28),
-            GlossyButton(label: s.home, width: 220, onTap: () {
+            GlossyButton(
+              label: s.home,
+              width: 220,
+              onTap: () {
                 ref.read(audioProvider).play(Sfx.tap);
                 onHome();
-              }, kind: ButtonKind.primary, size: ButtonSize.large),
+              },
+              kind: ButtonKind.primary,
+              size: ButtonSize.large,
+            ),
           ],
         ),
       ),

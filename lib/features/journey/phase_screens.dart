@@ -12,6 +12,7 @@ import '../../data/models.dart';
 import '../../state/providers.dart';
 import '../gameplay/level_flow.dart';
 import '../rewards/reward_reveal.dart';
+import 'place_viewer.dart';
 
 /// Unobstructed reveal of a new phase's artwork with its title and teaser.
 class PhaseIntroScreen extends ConsumerStatefulWidget {
@@ -49,61 +50,85 @@ class _PhaseIntroScreenState extends ConsumerState<PhaseIntroScreen> with Single
       parent: _c,
       curve: Interval(a, b, curve: Curves.easeOutCubic),
     );
+    final pad = MediaQuery.paddingOf(context);
+    // The picture fills the space above the panel and is cropped from the (empty) sky, so the
+    // landmark is always whole and nothing is drawn over it.
     return Directionality(
       textDirection: d.textDirection,
       child: Scaffold(
-        body: Stack(
-          fit: StackFit.expand,
+        backgroundColor: AppColors.night,
+        body: Column(
           children: [
-            PhaseBackdrop(asset: p.imageAsset, accent: p.accent),
-            const AmbientParticles(),
-            SafeArea(
-              child: Column(
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
                 children: [
-                  const SizedBox(height: 40),
-                  FadeTransition(
-                    opacity: iv(0.1, 0.45),
-                    child: Text(p.title, textAlign: TextAlign.center, style: AppTheme.title(d, 36)),
-                  ),
-                  const SizedBox(height: 6),
-                  FadeTransition(
-                    opacity: iv(0.25, 0.6),
-                    child: Text(p.regionTag, style: AppTheme.title(d, 18).copyWith(fontWeight: FontWeight.w700)),
-                  ),
-                  const Spacer(),
-                  FadeTransition(
-                    opacity: iv(0.45, 0.9),
-                    child: SlideTransition(
-                      position: Tween(begin: const Offset(0, 0.3), end: Offset.zero).animate(iv(0.45, 0.9)),
-                      child: Container(
-                        margin: const EdgeInsets.all(18),
-                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                  PlacePicture(phase: p),
+                  const IgnorePointer(child: AmbientParticles(count: 10)),
+                  // soft join into the panel below
+                  const Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 36,
+                    child: IgnorePointer(
+                      child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: const Color(0xCC0B1220),
-                          borderRadius: BorderRadius.circular(22),
-                          border: Border.all(color: Colors.white24),
-                        ),
-                        child: Column(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                              decoration: BoxDecoration(color: p.accent, borderRadius: BorderRadius.circular(10)),
-                              child: Text(s.category(p.category), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
-                            ),
-                            const SizedBox(height: 10),
-                            Text(
-                              p.shortTeaser,
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(fontSize: 17, height: 1.5, fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 16),
-                            GlossyButton(label: s.startJourney, width: 240, pulse: true, onTap: () => Navigator.of(context).pop()),
-                          ],
+                          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0x000F1724), AppColors.night]),
                         ),
                       ),
                     ),
                   ),
+                  Positioned(
+                    top: pad.top + 36,
+                    left: 20,
+                    right: 20,
+                    child: IgnorePointer(
+                      child: Column(
+                        children: [
+                          FadeTransition(
+                            opacity: iv(0.1, 0.45),
+                            child: Text(p.title, textAlign: TextAlign.center, style: AppTheme.title(d, 36)),
+                          ),
+                          const SizedBox(height: 6),
+                          FadeTransition(
+                            opacity: iv(0.25, 0.6),
+                            child: Text(
+                              p.regionTag,
+                              textAlign: TextAlign.center,
+                              style: AppTheme.title(d, 18).copyWith(fontWeight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ],
+              ),
+            ),
+            FadeTransition(
+              opacity: iv(0.45, 0.9),
+              child: Container(
+                width: double.infinity,
+                color: AppColors.night,
+                padding: EdgeInsets.fromLTRB(20, 4, 20, 16 + pad.bottom),
+                child: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                      decoration: BoxDecoration(color: p.accent, borderRadius: BorderRadius.circular(10)),
+                      child: Text(s.category(p.category), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      p.shortTeaser,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 16, height: 1.45, fontWeight: FontWeight.w600),
+                    ),
+                    const SizedBox(height: 12),
+                    GlossyButton(label: s.startJourney, width: 240, pulse: true, onTap: () => Navigator.of(context).pop()),
+                  ],
+                ),
               ),
             ),
           ],
@@ -192,7 +217,10 @@ class _PhaseCompleteScreenState extends ConsumerState<PhaseCompleteScreen> with 
                           child: child,
                         );
                       },
-                      child: Postcard(phase: p, width: math.min(size.width * 0.55, 240), stamped: true),
+                      child: Pressable(
+                        onTap: () => showPlaceViewer(context, p),
+                        child: Postcard(phase: p, width: math.min(size.width * 0.55, 240), stamped: true),
+                      ),
                     ),
                   ),
                   Padding(

@@ -22,7 +22,6 @@ import '../settings/settings_sheet.dart';
 import '../skills/life_skill.dart';
 import '../skills/life_skill_screen.dart';
 import '../sponsor/ad_arbitrator.dart';
-import '../sponsor/sponsor_screen.dart';
 import '../store/store_screen.dart';
 import 'bonus_words_sheet.dart';
 import 'game_session.dart';
@@ -465,7 +464,10 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
 
   /// Tapping a found word opens its meaning; where two found words cross, taps alternate between them.
   void _showMeaningAt(Cell c) {
-    final found = [for (final w in _level.words) if (_s.found.contains(w.word) && w.cells.contains(c)) w.word];
+    final found = [
+      for (final w in _level.words)
+        if (_s.found.contains(w.word) && w.cells.contains(c)) w.word,
+    ];
     if (found.isEmpty) return;
     _meaningFlip = !_meaningFlip;
     final word = found.length > 1 && _meaningFlip ? found[1] : found[0];
@@ -537,9 +539,6 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     final o = _outcome;
     if (o == null) return;
     final nav = Navigator.of(context);
-    // Ad / sponsor break between levels; a finished place has its own sequence instead.
-    if (!o.phaseDone) await runAdBreakIfDue(context, ref);
-    if (!mounted) return;
     if (o.phaseDone) {
       await nav.push(
         FadeScaleRoute(
@@ -547,9 +546,13 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
         ),
       );
       if (!mounted) return;
-      await _lifeSkillBreak(o.phase.order);
-      if (!mounted) return;
     }
+    // One break at most between levels: a life-skill card when its random gap is up,
+    // otherwise the ad / sponsor check (never right after a finished place).
+    final showedSkill = await _lifeSkillBreak();
+    if (!mounted) return;
+    if (!showedSkill && !o.phaseDone) await runAdBreakIfDue(context, ref);
+    if (!mounted) return;
     if (o.allDone) {
       nav.pop();
       return;
@@ -566,25 +569,39 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
     });
   }
 
-  /// After every second place: a life-skill card; after every fourth card, a full-screen ad slot.
-  Future<void> _lifeSkillBreak(int phaseOrder) async {
-    if (!SkillSchedule.skillDueAfter(phaseOrder)) return;
+  /// A life-skill card after a random number of levels. Returns whether one was shown.
+  Future<bool> _lifeSkillBreak() async {
+    final u0 = ref.read(userProvider);
+    if (u0.skillGap == 0) {
+      ref.read(userProvider.notifier).update((u) => u.skillGap = SkillSchedule.drawGap());
+      return false;
+    }
+    if (!SkillSchedule.due(levelsSince: u0.levelsSinceSkill, gap: u0.skillGap)) return false;
     final nav = Navigator.of(context);
     final all = await ref.read(lifeSkillsProvider.future).catchError((_) => <LifeSkill>[]);
-    final seen = ref.read(userProvider).skillsSeen;
-    final skill = SkillSchedule.next(all, seen);
-    if (skill == null || !mounted) return;
-    final number = seen.length + 1;
-    ref.read(userProvider.notifier).update((u) => u.skillsSeen.add(skill.id));
-    await nav.push(FadeScaleRoute(child: LifeSkillScreen(skill: skill, number: number, total: all.length)));
-    final u = ref.read(userProvider);
-    final cfg = ref.read(sponsorConfigProvider).value;
-    if (!mounted || cfg == null || u.adFree || !SkillSchedule.adDueAfter(u.skillsSeen.length)) return;
+    if (all.isEmpty || !mounted) return false;
+    var seen = ref.read(userProvider).skillsSeen;
+    var skill = SkillSchedule.next(all, seen);
+    if (skill == null) {
+      // every card was shown: start a new round
+      ref.read(userProvider.notifier).update((u) => u.skillsSeen.clear());
+      seen = const [];
+      skill = SkillSchedule.next(all, seen)!;
+    }
+    final pick = skill;
+    final number = all.indexOf(pick) + 1;
     ref.read(userProvider.notifier).update((u) {
-      u.levelsSinceSponsor = 0;
+      u.skillsSeen.add(pick.id);
+      u.levelsSinceSkill = 0;
+      u.skillGap = SkillSchedule.drawGap();
       u.lastInterruptMs = DateTime.now().millisecondsSinceEpoch;
     });
-    await nav.push(FadeScaleRoute(child: SponsorScreen(config: cfg)));
+    await nav.push(
+      FadeScaleRoute(
+        child: LifeSkillScreen(skill: pick, number: number, total: all.length),
+      ),
+    );
+    return true;
   }
 
   // ------------------------------------------------------------ build

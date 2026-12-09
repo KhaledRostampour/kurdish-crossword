@@ -132,17 +132,21 @@ class _SampleAd extends ConsumerWidget {
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
     return _FullBleed(
-      background: Image.asset(_sampleBackground, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.nightSoft)),
+      background: Image.asset(
+        _sampleBackground,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.nightSoft),
+      ),
       children: [
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
-            decoration: BoxDecoration(
-              color: AppColors.gold,
-              borderRadius: BorderRadius.circular(AppRadius.pill),
+            decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(AppRadius.pill)),
+            child: Text(
+              s.sampleAdBadge,
+              style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 13),
             ),
-            child: Text(s.sampleAdBadge, style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900, fontSize: 13)),
           ),
         ),
         const SizedBox(height: 14),
@@ -193,7 +197,11 @@ class _Campaign extends ConsumerWidget {
     return _FullBleed(
       background: img == null
           ? const ColoredBox(color: AppColors.nightSoft)
-          : Image.network(img, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.nightSoft)),
+          : Image.network(
+              img,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const ColoredBox(color: AppColors.nightSoft),
+            ),
       children: [
         Align(
           alignment: AlignmentDirectional.centerStart,

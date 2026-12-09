@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -17,6 +18,12 @@ class SponsorConfig {
 
   bool get enabled => json['enabled'] as bool? ?? true;
   int get cadence => json['cadenceLevels'] as int? ?? 6;
+
+  /// The full-screen sponsor card comes after a random number of levels in this range,
+  /// so players can't predict it.
+  int get minGap => json['minGapLevels'] as int? ?? 2;
+  int get maxGap => json['maxGapLevels'] as int? ?? 10;
+  int drawGap([math.Random? rng]) => minGap + (rng ?? math.Random()).nextInt(math.max(1, maxGap - minGap + 1));
   int get minLevel => json['minLevel'] as int? ?? 5;
   int get cooldownMs => (json['cooldownSeconds'] as int? ?? 90) * 1000;
   int get adMobEvery => json['adMobEvery'] as int? ?? 3;
@@ -55,13 +62,14 @@ Interruption decideInterruption({
   required int lastInterruptMs,
   required int levelsSinceSponsor,
   required int levelsSinceAd,
+  int sponsorGap = 0,
   required bool interstitialReady,
   required SponsorConfig cfg,
 }) {
   if (adFree) return Interruption.none;
   if (level < cfg.minLevel) return Interruption.none;
   if (nowMs - lastInterruptMs < cfg.cooldownMs) return Interruption.none;
-  if (cfg.enabled && levelsSinceSponsor >= cfg.cadence) return Interruption.sponsor;
+  if (cfg.enabled && levelsSinceSponsor >= (sponsorGap > 0 ? sponsorGap : cfg.cadence)) return Interruption.sponsor;
   if (levelsSinceAd >= cfg.adMobEvery && interstitialReady) return Interruption.adMob;
   return Interruption.none;
 }
@@ -70,17 +78,19 @@ Interruption decideInterruption({
 Future<void> runAdBreakIfDue(BuildContext context, WidgetRef ref) async {
   final cfg = ref.read(sponsorConfigProvider).value;
   if (cfg == null) return;
+  if (ref.read(userProvider).sponsorGap == 0) ref.read(userProvider.notifier).update((u) => u.sponsorGap = cfg.drawGap());
   final u = ref.read(userProvider);
   final d = ref.read(dialectProvider);
   final now = DateTime.now().millisecondsSinceEpoch;
   final kind = decideInterruption(
+    sponsorGap: u.sponsorGap,
     adFree: u.adFree,
     level: u.prog(d).level,
     nowMs: now,
     lastInterruptMs: u.lastInterruptMs,
     levelsSinceSponsor: u.levelsSinceSponsor,
     levelsSinceAd: u.levelsSinceAd,
-    interstitialReady: true,
+    interstitialReady: ref.read(adServiceProvider).interstitialReady,
     cfg: cfg,
   );
   switch (kind) {
@@ -90,6 +100,7 @@ Future<void> runAdBreakIfDue(BuildContext context, WidgetRef ref) async {
       ref.read(userProvider.notifier).update((u) {
         u.levelsSinceSponsor = 0;
         u.levelsSinceAd = 0;
+        u.sponsorGap = cfg.drawGap();
         u.lastInterruptMs = now;
       });
       await Navigator.of(context).push(FadeScaleRoute(child: SponsorScreen(config: cfg)));

@@ -16,10 +16,12 @@ void main() {
         tester.view.physicalSize = size * 3;
         tester.view.devicePixelRatio = 3;
         addTearDown(tester.view.reset);
-        await tester.pumpWidget(ProviderScope(
-          overrides: [prefsProvider.overrideWithValue(prefs)],
-          child: MaterialApp(home: SponsorScreen(config: SponsorConfig({'closeButtonDelaySeconds': 0, 'whatsappNumber': '+1', 'contactEmail': 'a@b.c'}))),
-        ));
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [prefsProvider.overrideWithValue(prefs)],
+            child: MaterialApp(home: SponsorScreen(config: SponsorConfig({'closeButtonDelaySeconds': 0, 'whatsappNumber': '+1', 'contactEmail': 'a@b.c'}))),
+          ),
+        );
         await tester.pump(const Duration(seconds: 2));
         expect(tester.takeException(), isNull);
         expect(find.byType(SponsorScreen), findsOneWidget);

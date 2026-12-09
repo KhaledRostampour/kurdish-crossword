@@ -143,14 +143,20 @@ class _DailyEventState extends ConsumerState<_DailyEvent> {
                     child: RewardChips(reward: eventRewards[claimed], dark: true),
                   ),
                 const SizedBox(height: 14),
-                GlossyButton(label: canClaim ? s.claim : s.letsGo, width: 220, onTap: () async {
+                GlossyButton(
+                  label: canClaim ? s.claim : s.letsGo,
+                  width: 220,
+                  onTap: () async {
                     if (canClaim) {
                       ref.read(userProvider.notifier).update((u) => u.eventClaimed += 1);
                       await showRewardReveal(context, reward: eventRewards[claimed], title: s.eventName(now.weekday));
                     } else {
                       Navigator.of(context).pop();
                     }
-                  }, kind: ButtonKind.primary, size: ButtonSize.medium),
+                  },
+                  kind: ButtonKind.primary,
+                  size: ButtonSize.medium,
+                ),
                 const SizedBox(height: 10),
                 Text(
                   '${KurdishText.number(claimed, d)}/${KurdishText.number(eventSteps.length, d)}',

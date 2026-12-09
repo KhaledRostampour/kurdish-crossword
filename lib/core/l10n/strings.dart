@@ -248,9 +248,18 @@ class S {
       ? 'پیتەکان بەیەکەوە ببەستە بۆ دۆزینەوەی وشەکانی پەندەکە. دەست لە هەر وشەیەک بدە بۆ هەڵبژاردنی.'
       : 'Tîpan bi hev ve girê bide da ku peyvên gotinê bibînî. Ji bo hilbijartinê li peyvekê bixe.';
   String get proverbSolved => _s ? 'ئافەرین! پەندەکەت دۆزییەوە' : 'Aferîn! Te gotin dît';
+  String get continueGame => _s ? 'درێژە بە یارییەکە بدە' : 'Lîstikê bidomîne';
+  String get moreProverbs => _s ? 'پەندی تر' : 'Gotinên din';
+  String proverbNumber(int n) => _s ? 'پەندی ${KurdishText.number(n, Dialect.sorani)}' : 'Gotin $n';
+  String get earlierProverbs => _s ? 'پەندی ڕۆژانی پێشوو' : 'Gotinên rojên berê';
+  String get today => _s ? 'ئەمڕۆ' : 'Îro';
+  String get dailyAllDone => _s ? 'هەردوو پەندی ئەمڕۆت دۆزییەوە!' : 'Te herdu gotinên îro dîtin!';
+  String get archiveHint => _s ? 'بۆ پەندە کۆنەکان، ڕۆژێک لە ڕۆژژمێرەکە هەڵبژێرە.' : 'Ji bo gotinên berê, rojekê di salnameyê de hilbijêre.';
   String get seeProverb => _s ? 'پەندی ئەمڕۆ ببینە' : 'Gotina îro bibîne';
   String get askFriends => _s ? 'پرسیار لە هاوڕێکانت بکە' : 'Ji hevalan bipirse';
   String get captionCopied => _s ? 'نووسینەکە کۆپی کرا، دەتوانیت لە پۆستەکەتدا دایبنێیت' : 'Nivîs hat kopîkirin, tu dikarî di posta xwe de bi kar bînî';
+  String sharePlace(String place) => _s ? 'لە یاری پەیڤستاندا گەیشتمە $place 🌄 تۆش وەرە!' : 'Ez di lîstika Peyvistanê de gihîştim $place 🌄 Tu jî were!';
+  String get tapToView => _s ? 'بۆ بینینی وێنەکە دەستی لێ بدە' : 'Ji bo dîtina wêneyê lê bixe';
   String get shareBrand => _s ? 'پەیڤستان • یاری وشەی کوردی' : 'Peyvistan • Lîstika peyvên kurdî';
   String shareStuckLevel(int level) => _s
       ? 'لە ئاستی ${n(level)}ی یاریی پەیڤستان گیرم خواردووە! 🤔 دەتوانیت یارمەتیم بدەیت؟ کام وشەیە؟\n#پەیڤستان #کوردی #وشەی_کوردی'

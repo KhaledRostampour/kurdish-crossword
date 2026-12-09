@@ -10,6 +10,7 @@ import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../data/content_repository.dart';
 import '../../state/providers.dart';
+import '../proverbs/proverb.dart';
 import '../daily/daily_puzzle_screen.dart';
 import '../events/daily_event.dart';
 import '../events/mystery_box.dart';
@@ -94,7 +95,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final phaseDone = finished ? phase.levelCount : level - phase.levelStart;
     final chest = (level - 1) % Economy.chestEvery;
     final dailyUnlocked = level > Economy.dailyPuzzleUnlock;
-    final dailyDoneToday = p.dailyDates.contains(dayKey(DateTime.now()));
+    final todayKey = dayKey(DateTime.now());
+    final dailyDoneToday = [for (var k = 0; k < proverbsPerDay; k++) proverbKey(todayKey, k)].every(p.proverbsSolved.contains);
     final now = DateTime.now().millisecondsSinceEpoch;
     final boxes = [...u.mysteryReadyAt]..sort();
     final boxReady = boxes.isNotEmpty && boxes.first <= now;
@@ -196,7 +198,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 label: s.dailyPuzzle,
                                 dot: dailyUnlocked && !dailyDoneToday,
                                 locked: !dailyUnlocked,
-                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: DailyPuzzleScreen(content: content))),
+                                onTap: () async {
+                                  final cont = await Navigator.of(context).push<bool>(FadeScaleRoute(child: DailyPuzzleScreen(content: content)));
+                                  if (cont == true && mounted) _play(content);
+                                },
                               ),
                               _SideBadge(
                                 icon: Icons.celebration_rounded,
@@ -363,35 +368,45 @@ class _AlbumStrip extends ConsumerWidget {
                 ),
               ),
             ),
-            SizedBox(
-              height: 58,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  for (final id in world)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Container(
-                        width: 40,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE9DFC8),
-                          borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: Colors.white, width: 2),
-                          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3)],
+            // every postcard of this world fits the width; big worlds get smaller cards or scroll
+            LayoutBuilder(
+              builder: (context, box) {
+                const gap = 6.0;
+                final n = world.length;
+                final fit = (box.maxWidth - gap * (n + 1)) / n;
+                final w = fit.clamp(28.0, 40.0);
+                final h = w * 1.4;
+                Widget card(String id) => Container(
+                  width: w,
+                  height: h,
+                  margin: const EdgeInsets.symmetric(horizontal: gap / 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFE9DFC8),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: Colors.white, width: 2),
+                    boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 3)],
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: collected.contains(id)
+                      ? Image.asset(
+                          content.phaseById(id).thumbAsset,
+                          fit: BoxFit.cover,
+                          cacheWidth: 120,
+                          errorBuilder: (_, __, ___) => ColoredBox(color: content.phaseById(id).accent),
+                        )
+                      : Icon(Icons.question_mark_rounded, size: w * 0.5, color: const Color(0xFFBFAE8A)),
+                );
+                return SizedBox(
+                  height: h + 4,
+                  child: fit >= 28
+                      ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [for (final id in world) card(id)])
+                      : ListView(
+                          scrollDirection: Axis.horizontal,
+                          padding: const EdgeInsets.symmetric(horizontal: gap),
+                          children: [for (final id in world) card(id)],
                         ),
-                        clipBehavior: Clip.antiAlias,
-                        child: collected.contains(id)
-                            ? Image.asset(
-                                content.phaseById(id).thumbAsset,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => ColoredBox(color: content.phaseById(id).accent),
-                              )
-                            : const Icon(Icons.question_mark_rounded, color: Color(0xFFBFAE8A)),
-                      ),
-                    ),
-                ],
-              ),
+                );
+              },
             ),
           ],
         ),

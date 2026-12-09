@@ -39,6 +39,8 @@ class DialectProgress {
     ..postcards = ((j['postcards'] as List?) ?? []).cast<String>().toSet()
     ..introsSeen = ((j['introsSeen'] as List?) ?? []).cast<String>().toSet()
     ..dailyDates = ((j['dailyDates'] as List?) ?? []).cast<String>().toSet()
+    // before two proverbs a day, a solved day meant its first proverb
+    ..proverbsSolved = ((j['proverbsSolved'] as List?) ?? [for (final k in (j['dailyDates'] as List? ?? [])) '$k#0']).cast<String>().toSet()
     ..wordsFound = j['wordsFound'] as int? ?? 0
     ..bonusFound = j['bonusFound'] as int? ?? 0
     ..birds = j['birds'] as int? ?? 0
@@ -51,7 +53,12 @@ class DialectProgress {
   String? dailyDate;
   Set<String> postcards = {};
   Set<String> introsSeen = {};
+
+  /// Days with at least one proverb solved (streaks and monthly trophies).
   Set<String> dailyDates = {};
+
+  /// Solved proverbs as "yyyy-mm-dd#slot".
+  Set<String> proverbsSolved = {};
   int wordsFound = 0;
   int bonusFound = 0;
   int birds = 0;
@@ -66,6 +73,7 @@ class DialectProgress {
     'postcards': postcards.toList(),
     'introsSeen': introsSeen.toList(),
     'dailyDates': dailyDates.toList(),
+    'proverbsSolved': proverbsSolved.toList(),
     'wordsFound': wordsFound,
     'bonusFound': bonusFound,
     'birds': birds,
@@ -105,6 +113,9 @@ class UserData {
       ..eventClaimed = j['eventClaimed'] as int? ?? 0
       ..levelsSinceAd = j['levelsSinceAd'] as int? ?? 0
       ..levelsSinceSponsor = j['levelsSinceSponsor'] as int? ?? 0
+      ..sponsorGap = j['sponsorGap'] as int? ?? 0
+      ..levelsSinceSkill = j['levelsSinceSkill'] as int? ?? 0
+      ..skillGap = j['skillGap'] as int? ?? 0
       ..lastInterruptMs = j['lastInterruptMs'] as int? ?? 0
       ..totalLevels = j['totalLevels'] as int? ?? 0;
     final p = (j['progress'] as Map<String, dynamic>?) ?? {};
@@ -124,6 +135,7 @@ class UserData {
   bool adFree = false;
   bool sfx = true;
   bool music = true;
+
   /// Background music: 'auto' (follows the place's category) or a track id from AudioService.tracks.
   String musicTrack = 'auto';
   bool haptics = true;
@@ -149,6 +161,11 @@ class UserData {
 
   int levelsSinceAd = 0;
   int levelsSinceSponsor = 0;
+
+  /// Random number of levels until the next full-screen ad / life-skill card (0 = not drawn yet).
+  int sponsorGap = 0;
+  int levelsSinceSkill = 0;
+  int skillGap = 0;
   int lastInterruptMs = 0;
   int totalLevels = 0;
 
@@ -182,6 +199,9 @@ class UserData {
     'eventClaimed': eventClaimed,
     'levelsSinceAd': levelsSinceAd,
     'levelsSinceSponsor': levelsSinceSponsor,
+    'sponsorGap': sponsorGap,
+    'levelsSinceSkill': levelsSinceSkill,
+    'skillGap': skillGap,
     'lastInterruptMs': lastInterruptMs,
     'totalLevels': totalLevels,
     'progress': {for (final e in progress.entries) e.key.name: e.value.toJson()},

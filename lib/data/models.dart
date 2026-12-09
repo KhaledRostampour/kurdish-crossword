@@ -49,6 +49,7 @@ class Phase {
   final Color accent;
   final int levelStart;
   final int levelEnd;
+
   /// Picture file name (WebP) under assets/images/phases/ and its postcard crop under thumbs/.
   final String image;
 

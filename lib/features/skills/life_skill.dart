@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -69,22 +70,23 @@ final lifeSkillsProvider = FutureProvider<List<LifeSkill>>((ref) async {
   return [for (final s in raw) LifeSkill.fromJson(s as Map<String, dynamic>)];
 });
 
-/// How often the in-between screens appear: a skill card after every
-/// [placesPerSkill] finished places, and a full-screen ad slot after every
-/// [skillsPerAd] skill cards.
+/// When a life-skill card appears: after a random number of finished levels (so it is never
+/// predictable), each card once before any repeats, in random order.
 class SkillSchedule {
-  static const placesPerSkill = 2;
-  static const skillsPerAd = 4;
+  static const minGap = 5;
+  static const maxGap = 14;
 
-  static bool skillDueAfter(int phaseOrder) => phaseOrder % placesPerSkill == 0;
+  static int drawGap([math.Random? rng]) => minGap + (rng ?? math.Random()).nextInt(maxGap - minGap + 1);
 
-  /// The next card to show: the first one not yet seen, or null when all were shown.
-  static LifeSkill? next(List<LifeSkill> all, List<String> seen) {
-    for (final s in all) {
-      if (!seen.contains(s.id)) return s;
-    }
-    return null;
+  static bool due({required int levelsSince, required int gap}) => gap > 0 && levelsSince >= gap;
+
+  /// A random card not yet seen; null when every card was shown (the caller starts a new round).
+  static LifeSkill? next(List<LifeSkill> all, List<String> seen, [math.Random? rng]) {
+    final left = [
+      for (final s in all)
+        if (!seen.contains(s.id)) s,
+    ];
+    if (left.isEmpty) return null;
+    return left[(rng ?? math.Random()).nextInt(left.length)];
   }
-
-  static bool adDueAfter(int skillsSeen) => skillsSeen > 0 && skillsSeen % skillsPerAd == 0;
 }

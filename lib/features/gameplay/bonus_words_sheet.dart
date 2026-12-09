@@ -70,8 +70,7 @@ class _BonusWords extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           // "0 of 0 hidden words" reads like a bug: say nothing when this level has none.
-          if (session.level.bonus.isNotEmpty)
-            Text(s.bonusAvailable(words.length, session.level.bonus.length), style: AppText.caption),
+          if (session.level.bonus.isNotEmpty) Text(s.bonusAvailable(words.length, session.level.bonus.length), style: AppText.caption),
           const SizedBox(height: 10),
           Row(
             children: [

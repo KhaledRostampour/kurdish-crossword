@@ -61,11 +61,7 @@ class _MysteryBoxesState extends ConsumerState<_MysteryBoxes> {
       return GamePopup(
         title: s.mysteryBox,
         onClose: () => Navigator.of(context).pop(),
-        child: Text(
-          s.tutBird,
-          textAlign: TextAlign.center,
-          style: AppText.bodyStrong,
-        ),
+        child: Text(s.tutBird, textAlign: TextAlign.center, style: AppText.bodyStrong),
       );
     }
     final left = Duration(milliseconds: boxes.first - now);
@@ -89,27 +85,27 @@ class _MysteryBoxesState extends ConsumerState<_MysteryBoxes> {
             child: GiftBox(size: 130, color: AppColors.purple, lidOpen: ready ? 0.25 : 0),
           ),
           const SizedBox(height: 10),
-          if (boxes.length > 1)
-            Text(
-              '×${KurdishText.number(boxes.length, d)}',
-              style: AppText.cardTitle,
-            ),
+          if (boxes.length > 1) Text('×${KurdishText.number(boxes.length, d)}', style: AppText.cardTitle),
           const SizedBox(height: 6),
           if (ready)
             GlossyButton(label: s.open, width: 220, pulse: true, onTap: () => _open(paid: false), kind: ButtonKind.primary, size: ButtonSize.medium)
           else ...[
-            GlossyButton(label: s.openNow, width: 240, trailing: Row(
+            GlossyButton(
+              label: s.openNow,
+              width: 240,
+              trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const GemIcon(size: 22),
                   Text(' ${KurdishText.number(Economy.mysteryOpenGemCost, d)}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
                 ],
-              ), onTap: () => _open(paid: true), kind: ButtonKind.primary, size: ButtonSize.medium),
-            const SizedBox(height: 10),
-            Text(
-              s.opensIn(t),
-              style: AppText.sectionLabel,
+              ),
+              onTap: () => _open(paid: true),
+              kind: ButtonKind.primary,
+              size: ButtonSize.medium,
             ),
+            const SizedBox(height: 10),
+            Text(s.opensIn(t), style: AppText.sectionLabel),
           ],
         ],
       ),

@@ -6,7 +6,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 
-
 /// Wraps a whole screen so it can be shared as a picture. The shared picture gets a
 /// slim branded strip with the app's name appended below the screen (nothing is covered).
 class ShareCapture extends StatefulWidget {
@@ -68,11 +67,7 @@ class ShareCaptureState extends State<ShareCapture> {
     final canvas = Canvas(rec);
     canvas.drawImage(shot, Offset.zero, Paint());
     final rect = Rect.fromLTWH(0, h, w, strip);
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(colors: [Color(0xFF7B2D12), Color(0xFFD9891A), Color(0xFF7B2D12)]).createShader(rect),
-    );
+    canvas.drawRect(rect, Paint()..shader = const LinearGradient(colors: [Color(0xFF7B2D12), Color(0xFFD9891A), Color(0xFF7B2D12)]).createShader(rect));
     final tp = TextPainter(
       text: TextSpan(
         text: widget.brand,

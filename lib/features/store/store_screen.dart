@@ -209,14 +209,8 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    s.starterPack,
-                                    style: AppText.cardTitle,
-                                  ),
-                                  Text(
-                                    s.starterPackDesc,
-                                    style: AppText.sectionLabel,
-                                  ),
+                                  Text(s.starterPack, style: AppText.cardTitle),
+                                  Text(s.starterPackDesc, style: AppText.sectionLabel),
                                 ],
                               ),
                             ),
@@ -234,10 +228,7 @@ class _StoreScreenState extends ConsumerState<StoreScreen> {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text(
-                                    s.removeAdsTitle,
-                                    style: AppText.cardTitle,
-                                  ),
+                                  Text(s.removeAdsTitle, style: AppText.cardTitle),
                                   Text(s.removeAdsDesc, style: AppText.caption),
                                 ],
                               ),
@@ -357,10 +348,7 @@ class _BundleCard extends StatelessWidget {
     child: Column(
       children: [
         SizedBox(height: 40, child: Center(child: icon)),
-        Text(
-          count,
-          style: AppText.cardTitle,
-        ),
+        Text(count, style: AppText.cardTitle),
         const SizedBox(height: 6),
         _PriceButton(text: price, gem: true, onTap: onTap, compact: true),
       ],
@@ -415,7 +403,14 @@ class _PriceButton extends StatelessWidget {
   final bool gem;
   final bool compact;
   @override
-  Widget build(BuildContext context) => GlossyButton(label: text, width: compact ? null : 118, trailing: gem ? const GemIcon(size: 20) : null, onTap: onTap, kind: ButtonKind.purchase, size: compact ? ButtonSize.small : ButtonSize.medium);
+  Widget build(BuildContext context) => GlossyButton(
+    label: text,
+    width: compact ? null : 118,
+    trailing: gem ? const GemIcon(size: 20) : null,
+    onTap: onTap,
+    kind: ButtonKind.purchase,
+    size: compact ? ButtonSize.small : ButtonSize.medium,
+  );
 }
 
 class _NoAdsBadge extends StatelessWidget {

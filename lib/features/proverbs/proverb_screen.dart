@@ -19,9 +19,19 @@ import 'proverb.dart';
 
 /// Daily proverb puzzle: a riddle-style clue, the proverb as rows of empty
 /// tiles, and a letter wheel holding the letters of the selected word.
+///
+/// Pops with `true` when the player taps "continue the game".
 class ProverbScreen extends ConsumerStatefulWidget {
-  const ProverbScreen({super.key, required this.proverb});
+  const ProverbScreen({super.key, required this.proverb, required this.day, required this.slot, required this.reward, this.title});
   final Proverb proverb;
+
+  /// Calendar day (yyyy-mm-dd) and its slot: which of that day's proverbs this is.
+  final String day;
+  final int slot;
+  final int reward;
+
+  /// Shown instead of "proverb of the day" (e.g. for an earlier day).
+  final String? title;
 
   @override
   ConsumerState<ProverbScreen> createState() => _ProverbScreenState();
@@ -48,8 +58,7 @@ class _ProverbScreenState extends ConsumerState<ProverbScreen> {
   @override
   void initState() {
     super.initState();
-    final today = dayKey(DateTime.now());
-    if (ref.read(userProvider).prog(d).dailyDates.contains(today)) {
+    if (ref.read(userProvider).prog(d).proverbsSolved.contains(proverbKey(widget.day, widget.slot))) {
       _solved.addAll(List.generate(p.words.length, (i) => i));
       _done = true;
     } else {
@@ -155,12 +164,14 @@ class _ProverbScreenState extends ConsumerState<ProverbScreen> {
   }
 
   void _finish() {
-    final today = dayKey(DateTime.now());
-    final already = ref.read(userProvider).prog(d).dailyDates.contains(today);
+    final key = proverbKey(widget.day, widget.slot);
+    final already = ref.read(userProvider).prog(d).proverbsSolved.contains(key);
     if (!already) {
       ref.read(userProvider.notifier).update((u) {
-        u.prog(d).dailyDates.add(today);
-        u.stars += Economy.proverbReward;
+        u.prog(d).proverbsSolved.add(key);
+        // streaks count days played on the day itself
+        if (widget.day == dayKey(DateTime.now())) u.prog(d).dailyDates.add(widget.day);
+        u.stars += widget.reward;
       });
       _earned = true;
     }
@@ -221,7 +232,7 @@ class _ProverbScreenState extends ConsumerState<ProverbScreen> {
                       ),
                     ),
                     const SizedBox(height: 6),
-                    Text(s.dailyPuzzle, style: AppTheme.title(d, 24)),
+                    Text(widget.title ?? s.dailyPuzzle, style: AppTheme.title(d, 24)),
                     const SizedBox(height: 8),
                     _ClueCard(label: s.proverbClue, clue: p.clue, help: s.proverbHowTo),
                     Expanded(
@@ -246,8 +257,10 @@ class _ProverbScreenState extends ConsumerState<ProverbScreen> {
                   child: _SolvedView(
                     proverb: p,
                     earned: _earned,
+                    reward: widget.reward,
                     onShare: () => _share(s.shareSolvedProverb(p.text)),
-                    onHome: () => Navigator.of(context).pop(),
+                    onContinue: () => Navigator.of(context).pop(true),
+                    onBack: () => Navigator.of(context).pop(),
                   ),
                 ),
             ],
@@ -499,11 +512,13 @@ class _Tile extends StatelessWidget {
 
 /// Shown when the proverb is complete: the proverb in full, the reward and a share button.
 class _SolvedView extends ConsumerWidget {
-  const _SolvedView({required this.proverb, required this.earned, required this.onShare, required this.onHome});
+  const _SolvedView({required this.proverb, required this.earned, required this.reward, required this.onShare, required this.onContinue, required this.onBack});
   final Proverb proverb;
   final bool earned;
+  final int reward;
   final VoidCallback onShare;
-  final VoidCallback onHome;
+  final VoidCallback onContinue;
+  final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -567,14 +582,36 @@ class _SolvedView extends ConsumerWidget {
                 children: [
                   const StarIcon(size: 30),
                   const SizedBox(width: 6),
-                  Text('+${KurdishText.number(Economy.proverbReward, d)}', style: AppTheme.title(d, 24)),
+                  Text('+${KurdishText.number(reward, d)}', style: AppTheme.title(d, 24)),
                 ],
               ),
             ],
             const SizedBox(height: 18),
-            GlossyButton(label: s.share, icon: Icons.ios_share_rounded, width: 240, onTap: onShare, kind: ButtonKind.secondary, size: ButtonSize.medium),
+            GlossyButton(
+              label: s.continueGame,
+              icon: Icons.play_arrow_rounded,
+              width: 260,
+              pulse: true,
+              onTap: onContinue,
+              kind: ButtonKind.primary,
+              size: ButtonSize.medium,
+            ),
             const SizedBox(height: 10),
-            GlossyButton(label: s.home, width: 240, onTap: onHome, kind: ButtonKind.primary, size: ButtonSize.medium),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                GlossyButton(label: s.share, icon: Icons.ios_share_rounded, width: 125, onTap: onShare, kind: ButtonKind.secondary, size: ButtonSize.small),
+                const SizedBox(width: 10),
+                GlossyButton(
+                  label: s.moreProverbs,
+                  icon: Icons.calendar_month_rounded,
+                  width: 125,
+                  onTap: onBack,
+                  kind: ButtonKind.neutral,
+                  size: ButtonSize.small,
+                ),
+              ],
+            ),
           ],
         ),
       ),

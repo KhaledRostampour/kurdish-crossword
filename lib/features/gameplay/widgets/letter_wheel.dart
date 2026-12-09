@@ -61,6 +61,7 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
     super.initState();
     _syncDemo();
   }
+
   final List<int> _sel = [];
   Offset? _finger;
 

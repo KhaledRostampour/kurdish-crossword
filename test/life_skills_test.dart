@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:convert';
 import 'dart:io';
 
@@ -25,10 +26,18 @@ void main() {
     }
   });
 
-  test('a skill card after every 2 places, an ad slot after every 4 cards', () {
-    expect([for (var p = 1; p <= 8; p++) SkillSchedule.skillDueAfter(p)], [false, true, false, true, false, true, false, true]);
-    expect([for (var n = 0; n <= 8; n++) SkillSchedule.adDueAfter(n)], [false, false, false, false, true, false, false, false, true]);
-    expect(SkillSchedule.next(all, [all[0].id])!.id, all[1].id);
-    expect(SkillSchedule.next(all, [for (final s in all) s.id]), isNull);
+  test('skill cards come after a random 5-14 levels, each once per round', () {
+    final rng = math.Random(1);
+    final gaps = {for (var i = 0; i < 200; i++) SkillSchedule.drawGap(rng)};
+    expect(gaps.reduce(math.min), SkillSchedule.minGap);
+    expect(gaps.reduce(math.max), SkillSchedule.maxGap);
+    expect(SkillSchedule.due(levelsSince: 4, gap: 5), isFalse);
+    expect(SkillSchedule.due(levelsSince: 5, gap: 5), isTrue);
+    final seen = <String>[];
+    for (var i = 0; i < all.length; i++) {
+      seen.add(SkillSchedule.next(all, seen, rng)!.id);
+    }
+    expect(seen.toSet().length, all.length);
+    expect(SkillSchedule.next(all, seen), isNull);
   });
 }

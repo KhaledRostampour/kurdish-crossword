@@ -647,7 +647,14 @@ class _PhaseBackdropState extends State<PhaseBackdrop> with SingleTickerProvider
             child: ImageFiltered(
               enabled: widget.blur > 0,
               imageFilter: ImageFilter.blur(sigmaX: widget.blur, sigmaY: widget.blur, tileMode: TileMode.clamp),
-              child: Image.asset(widget.asset, fit: BoxFit.cover, width: double.infinity, height: double.infinity, errorBuilder: (_, __, ___) => fallback),
+              child: Image.asset(
+                widget.asset,
+                fit: BoxFit.cover,
+                alignment: Alignment.bottomCenter,
+                width: double.infinity,
+                height: double.infinity,
+                errorBuilder: (_, __, ___) => fallback,
+              ),
             ),
           ),
         ),

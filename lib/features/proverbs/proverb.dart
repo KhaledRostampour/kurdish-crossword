@@ -28,8 +28,21 @@ final proverbsProvider = FutureProvider.family<List<Proverb>, Dialect>((ref, d) 
   return [for (final p in raw) Proverb.fromJson(p as Map<String, dynamic>)];
 });
 
-/// The same proverb for everyone on a given calendar day.
-Proverb proverbOfDay(List<Proverb> all, DateTime day) {
-  final n = DateTime.utc(day.year, day.month, day.day).difference(DateTime.utc(2026, 1, 1)).inDays;
-  return all[n % all.length];
+/// Proverbs a player can solve each day.
+const proverbsPerDay = 2;
+
+/// How far back the archive goes.
+const proverbArchiveDays = 365;
+
+DateTime _day(DateTime d) => DateTime.utc(d.year, d.month, d.day);
+
+/// Days since the list started; the same proverbs for everyone on a given calendar day.
+int proverbDayNumber(DateTime day) => _day(day).difference(DateTime.utc(2026, 12, 1)).inDays;
+
+/// The [slot]-th (0-based) proverb of [day].
+Proverb proverbFor(List<Proverb> all, DateTime day, int slot) {
+  final i = (proverbDayNumber(day) * proverbsPerDay + slot) % all.length;
+  return all[i < 0 ? i + all.length : i];
 }
+
+String proverbKey(String dayKey, int slot) => '$dayKey#$slot';
