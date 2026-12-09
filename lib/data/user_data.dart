@@ -42,6 +42,7 @@ class DialectProgress {
     // before two proverbs a day, a solved day meant its first proverb
     ..proverbsSolved = ((j['proverbsSolved'] as List?) ?? [for (final k in (j['dailyDates'] as List? ?? [])) '$k#0']).cast<String>().toSet()
     ..learnDone = ((j['learnDone'] as List?) ?? []).cast<String>().toSet()
+    ..gulcinFav = ((j['gulcinFav'] as List?) ?? []).cast<String>().toSet()
     ..wordsFound = j['wordsFound'] as int? ?? 0
     ..bonusFound = j['bonusFound'] as int? ?? 0
     ..birds = j['birds'] as int? ?? 0
@@ -63,6 +64,9 @@ class DialectProgress {
 
   /// Finished "Learn Kurdish" lessons (lesson ids).
   Set<String> learnDone = {};
+
+  /// Favourite Gulçin items (ids).
+  Set<String> gulcinFav = {};
   int wordsFound = 0;
   int bonusFound = 0;
   int birds = 0;
@@ -79,6 +83,7 @@ class DialectProgress {
     'dailyDates': dailyDates.toList(),
     'proverbsSolved': proverbsSolved.toList(),
     'learnDone': learnDone.toList(),
+    'gulcinFav': gulcinFav.toList(),
     'wordsFound': wordsFound,
     'bonusFound': bonusFound,
     'birds': birds,
@@ -108,6 +113,7 @@ class UserData {
       ..nickname = j['nickname'] as String?
       ..avatar = j['avatar'] as int? ?? 0
       ..welcomeClaimed = j['welcomeClaimed'] as bool? ?? false
+      ..toursSeen = ((j['toursSeen'] as List?) ?? []).cast<String>().toSet()
       ..rated = j['rated'] as bool? ?? false
       ..tutorials = ((j['tutorials'] as List?) ?? []).cast<String>().toSet()
       ..skillsSeen = ((j['skillsSeen'] as List?) ?? []).cast<String>()
@@ -148,6 +154,9 @@ class UserData {
   String? nickname;
   int avatar = 0;
   bool welcomeClaimed = false;
+
+  /// Home features the guided tour has already introduced.
+  Set<String> toursSeen = {};
   bool rated = false;
   Set<String> tutorials = {};
 
@@ -194,6 +203,7 @@ class UserData {
     'nickname': nickname,
     'avatar': avatar,
     'welcomeClaimed': welcomeClaimed,
+    'toursSeen': toursSeen.toList(),
     'rated': rated,
     'tutorials': tutorials.toList(),
     'skillsSeen': skillsSeen,

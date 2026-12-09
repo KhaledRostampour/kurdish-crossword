@@ -265,6 +265,57 @@ class S {
       ? 'ئەمڕۆ لە پەیڤستان فێری «$title» بووم 📚 تۆش وەرە فێری کوردی ببە!\n#فێربوونی_کوردی #پەیڤستان'
       : 'Îro di Peyvistanê de «$title» hîn bûm 📚 Tu jî were Kurdî hîn bibe!\n#FêrbûnaKurdî #Peyvistan';
 
+  // ---------------------------------------------------------------- home tour
+  String get tourNext => _s ? 'دواتر' : 'Pêşve';
+  String get tourSkip => _s ? 'پەڕاندن' : 'Derbas bike';
+  String get tourDone => _s ? 'تێگەیشتم' : 'Min fêm kir';
+  String get tourHelp => _s ? 'ڕێنمایی' : 'Rêber';
+  String get tourPlayT => _s ? 'یاری بکە' : 'Bilîze';
+  String get tourPlayB => _s
+      ? 'لێرەوە ئاستی دواتر دەست پێ بکە. پیتەکان بەیەکەوە ببەستە و وشەکانی خشتەکە بدۆزەوە.'
+      : 'Asta din ji vir dest pê bike. Tîpan bi hev ve girê bide û peyvên xaçepirsê bibîne.';
+  String get tourDailyT => _s ? 'پەندی ڕۆژ' : 'Gotina rojê';
+  String get tourDailyB => _s
+      ? 'هەموو ڕۆژێک دوو پەندی پێشینانی کوردی. لە ڕۆژژمێرەکەدا پەندە کۆنەکانیش دەدۆزیتەوە.'
+      : 'Her roj du gotinên pêşiyan ên kurdî. Di salnameyê de gotinên berê jî hene.';
+  String get tourLearnT => _s ? 'فێربوونی کوردی' : 'Fêrbûna Kurdî';
+  String get tourLearnB => _s
+      ? 'هەنگاو بە هەنگاو: پیتەکان، خوێندن، ڕێزمان و قسەی ڕۆژانە، لەگەڵ دەنگ و ڕاهێنان.'
+      : 'Gav bi gav: tîp, xwendin, rêziman û axaftina rojane, bi deng û rahênanê.';
+  String get tourGulcinT => _s ? 'گوڵچن' : 'Gulçin';
+  String get tourGulcinB => _s
+      ? 'شیعر و وتەی جوانی کوردی. بیخزێنە بۆ دانەی دواتر، دڵخوازەکانت هەڵبگرە و بیانبەخشە.'
+      : 'Helbest û gotinên xweş ên kurdî. Bikişîne ji bo ya din, yên ku tu hez dikî tomar bike û parve bike.';
+  String get tourEventT => _s ? 'دیاری ڕۆژانە' : 'Diyariya rojane';
+  String get tourEventB => _s ? 'هەموو ڕۆژێک بگەڕێوە و دیارییەکەت وەربگرە.' : 'Her roj vegere û diyariya xwe bistîne.';
+  String get tourJourneyT => _s ? 'گەشت' : 'Rêwîtî';
+  String get tourJourneyB => _s
+      ? 'نەخشەی شوێنەکانی کوردستان. هەر شوێنێک تەواو بکەیت، کارتپۆستاڵەکەی وەردەگریت.'
+      : 'Nexşeya cihên Kurdistanê. Ji bo her cihê ku biqedînî, kartpostala wê werdigirî.';
+  String get tourProfileT => _s ? 'پرۆفایل' : 'Profîl';
+  String get tourProfileB => _s ? 'ئامار، وشەکانت و دەستکەوتەکانت.' : 'Statîstîk, peyvên te û serkeftinên te.';
+  String get tourStoreT => _s ? 'فرۆشگا' : 'Firoşgeh';
+  String get tourStoreB => _s ? 'ئەستێرە و یارمەتیدەر بۆ کاتێک گیر دەخۆیت.' : 'Stêrk û alîkar ji bo dema ku tu asê dimînî.';
+  String get tourInfoT => _s ? 'زانیاری شوێن' : 'Agahiya cih';
+  String get tourInfoB => _s ? 'مێژوو و چیرۆکی ئەو شوێنەی ئێستا تێیدایت.' : 'Dîrok û çîroka cihê ku tu niha lê yî.';
+  String get tourAlbumT => _s ? 'کارتپۆستاڵەکان' : 'Kartpostal';
+  String get tourAlbumB => _s ? 'کۆکراوەی کارتپۆستاڵەکانت. دەستی لێ بدە بۆ بینینیان.' : 'Berhevoka kartpostalên te. Ji bo dîtinê lê bixe.';
+
+  // ---------------------------------------------------------------- Gulçin (poems and sayings)
+  String get gulcin => _s ? 'گوڵچن' : 'Gulçin';
+  String get gulcinSub => _s ? 'شیعر و وتەی جوان' : 'Helbest û gotinên xweş';
+  String get filterAll => _s ? 'هەموو' : 'Hemû';
+  String get filterPoems => _s ? 'شیعر' : 'Helbest';
+  String get filterSayings => _s ? 'وتە' : 'Gotin';
+  String get filterFavs => _s ? 'دڵخوازەکان' : 'Bijarte';
+  String get swipeUp => _s ? 'بۆ دانەی دواتر بیخزێنە سەرەوە' : 'Ji bo ya din ber bi jor ve bikişîne';
+  String get noFavsYet => _s ? 'هێشتا هیچت هەڵنەبژاردووە. دڵەکە دابگرە بۆ پاشەکەوتکردن.' : 'Te hîn tiştek hilnebijartiye. Ji bo tomarkirinê li dil bixe.';
+  String get addedToFavs => _s ? 'خرایە ناو دڵخوازەکان' : 'Hat tomarkirin';
+  String get gulcinComing => _s ? 'شیعر و وتەکان بەم زووانە دێن.' : 'Helbest û gotin di demeke nêzîk de tên.';
+  String shareGulcin(String author) => _s
+      ? '${author.isEmpty ? '' : '— $author\n'}لە گوڵچنی یاریی پەیڤستان 🌸\n#پەیڤستان #شیعری_کوردی'
+      : '${author.isEmpty ? '' : '— $author\n'}Ji Gulçina lîstika Peyvistanê 🌸\n#Peyvistan #HelbestaKurdî';
+
   // ---------------------------------------------------------------- proverbs & sharing
   String get proverbTitle => _s ? 'پەندی پێشینان' : 'Gotinên pêşiyan';
   String get proverbClue => _s ? 'ڕێنمایی' : 'Nîşan';

@@ -16,7 +16,9 @@ import '../events/daily_event.dart';
 import '../events/mystery_box.dart';
 import '../gameplay/gameplay_screen.dart';
 import '../gameplay/level_flow.dart';
+import '../gulcin/gulcin_screen.dart';
 import '../learn/learn_screen.dart';
+import 'feature_tour.dart';
 import '../journey/cultural_info_sheet.dart';
 import '../journey/journey_screen.dart';
 import '../journey/phase_screens.dart';
@@ -34,6 +36,38 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   Timer? _tick;
+  final _kPlay = GlobalKey(), _kDaily = GlobalKey(), _kLearn = GlobalKey(), _kGulcin = GlobalKey(), _kEvent = GlobalKey();
+  final _kJourney = GlobalKey(), _kProfile = GlobalKey(), _kStore = GlobalKey(), _kInfo = GlobalKey(), _kAlbum = GlobalKey();
+  bool _touring = false;
+
+  List<TourStep> _tourSteps() {
+    final s = ref.read(stringsProvider);
+    return [
+      TourStep(id: 'play', target: _kPlay, icon: Icons.play_arrow_rounded, title: s.tourPlayT, body: s.tourPlayB),
+      TourStep(id: 'daily', target: _kDaily, icon: Icons.calendar_month_rounded, title: s.tourDailyT, body: s.tourDailyB),
+      TourStep(id: 'learn', target: _kLearn, icon: Icons.school_rounded, title: s.tourLearnT, body: s.tourLearnB),
+      TourStep(id: 'gulcin', target: _kGulcin, icon: Icons.local_florist_rounded, title: s.tourGulcinT, body: s.tourGulcinB),
+      TourStep(id: 'event', target: _kEvent, icon: Icons.celebration_rounded, title: s.tourEventT, body: s.tourEventB),
+      TourStep(id: 'journey', target: _kJourney, icon: Icons.map_rounded, title: s.tourJourneyT, body: s.tourJourneyB),
+      TourStep(id: 'profile', target: _kProfile, icon: Icons.person_rounded, title: s.tourProfileT, body: s.tourProfileB),
+      TourStep(id: 'store', target: _kStore, icon: Icons.storefront_rounded, title: s.tourStoreT, body: s.tourStoreB),
+      TourStep(id: 'info', target: _kInfo, icon: Icons.menu_book_rounded, title: s.tourInfoT, body: s.tourInfoB),
+      TourStep(id: 'album', target: _kAlbum, icon: Icons.photo_library_rounded, title: s.tourAlbumT, body: s.tourAlbumB),
+    ];
+  }
+
+  /// Introduces the home features: on every visit, the ones not shown yet; with [all], every one.
+  Future<void> _tour({bool all = false}) async {
+    if (_touring || !mounted) return;
+    final seen = ref.read(userProvider).toursSeen;
+    final steps = _tourSteps().where((t) => all || !seen.contains(t.id)).toList();
+    if (steps.isEmpty) return;
+    _touring = true;
+    final s = ref.read(stringsProvider);
+    final shown = await runFeatureTour(context, steps, ref.read(dialectProvider), TourLabels(next: s.tourNext, skip: s.tourSkip, done: s.tourDone));
+    _touring = false;
+    if (mounted && shown.isNotEmpty) ref.read(userProvider.notifier).update((u) => u.toursSeen.addAll(shown));
+  }
 
   @override
   void initState() {
@@ -58,6 +92,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       ref.read(userProvider.notifier).update((u) => u.welcomeClaimed = true);
       await showGamePopup(context, (ctx) => const _WelcomeGift());
     }
+    await Future.delayed(const Duration(milliseconds: 500));
+    await _tour();
   }
 
   Future<void> _play(Content content) async {
@@ -131,6 +167,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         const SizedBox(width: 6),
                         CurrencyPill(value: u.gems, gem: true, onTap: () => showStore(context)),
                         const Spacer(),
+                        RoundButton(icon: Icons.help_outline_rounded, size: 40, onTap: () => _tour(all: true)),
+                        const SizedBox(width: 6),
                         RoundButton(icon: Icons.settings_rounded, size: 40, onTap: () => showSettingsSheet(context)),
                       ],
                     ),
@@ -178,6 +216,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                               const SizedBox(height: 16),
                               GlossyButton(
+                                key: _kPlay,
                                 label: finished ? s.completed : s.levelN(level),
                                 width: 260,
                                 pulse: !finished,
@@ -195,6 +234,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           child: Column(
                             children: [
                               _SideBadge(
+                                key: _kDaily,
                                 icon: Icons.calendar_month_rounded,
                                 label: s.dailyPuzzle,
                                 dot: dailyUnlocked && !dailyDoneToday,
@@ -205,12 +245,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 },
                               ),
                               _SideBadge(
+                                key: _kLearn,
                                 icon: Icons.school_rounded,
                                 label: s.learnShort,
                                 dot: p.learnDone.isEmpty,
                                 onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const LearnScreen())),
                               ),
                               _SideBadge(
+                                key: _kGulcin,
+                                icon: Icons.local_florist_rounded,
+                                label: s.gulcin,
+                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const GulcinScreen())),
+                              ),
+                              _SideBadge(
+                                key: _kEvent,
                                 icon: Icons.celebration_rounded,
                                 label: s.eventName(DateTime.now().weekday),
                                 dot: eventReady,
@@ -225,7 +273,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   caption: boxReady ? s.open : _hms(Duration(milliseconds: boxes.first - now)),
                                   onTap: () => showMysteryBoxes(context),
                                 ),
-                              if (!u.adFree) _SideBadge(custom: const NoAdsBadge(size: 30), label: s.noAds, onTap: () => showStore(context)),
                             ],
                           ),
                         ),
@@ -235,17 +282,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           child: Column(
                             children: [
                               _SideBadge(
+                                key: _kJourney,
                                 icon: Icons.map_rounded,
                                 label: s.journey,
                                 onTap: () => Navigator.of(context).push(FadeScaleRoute(child: JourneyScreen(content: content))),
                               ),
                               _SideBadge(
+                                key: _kProfile,
                                 icon: Icons.person_rounded,
                                 label: s.profile,
                                 onTap: () => Navigator.of(context).push(FadeScaleRoute(child: ProfileScreen(content: content))),
                               ),
-                              _SideBadge(icon: Icons.storefront_rounded, label: s.store, onTap: () => showStore(context)),
-                              _SideBadge(icon: Icons.menu_book_rounded, label: s.info, onTap: () => showCulturalInfo(context, phase)),
+                              _SideBadge(key: _kStore, icon: Icons.storefront_rounded, label: s.store, onTap: () => showStore(context)),
+                              _SideBadge(key: _kInfo, icon: Icons.menu_book_rounded, label: s.info, onTap: () => showCulturalInfo(context, phase)),
+                              if (!u.adFree) _SideBadge(custom: const NoAdsBadge(size: 30), label: s.noAds, onTap: () => showStore(context)),
                             ],
                           ),
                         ),
@@ -253,7 +303,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
                   const SizedBox(height: 14),
-                  _AlbumStrip(content: content, world: world.map((e) => e.id).toList(), collected: p.postcards, title: phase.worldTitle),
+                  _AlbumStrip(key: _kAlbum, content: content, world: world.map((e) => e.id).toList(), collected: p.postcards, title: phase.worldTitle),
                 ],
               ),
             ),
@@ -276,7 +326,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 }
 
 class _SideBadge extends StatelessWidget {
-  const _SideBadge({this.icon, this.custom, required this.label, required this.onTap, this.dot = false, this.locked = false, this.caption});
+  const _SideBadge({super.key, this.icon, this.custom, required this.label, required this.onTap, this.dot = false, this.locked = false, this.caption});
   final IconData? icon;
   final Widget? custom;
   final String label;
@@ -345,7 +395,7 @@ class _MiniPostcard extends StatelessWidget {
 }
 
 class _AlbumStrip extends ConsumerWidget {
-  const _AlbumStrip({required this.content, required this.world, required this.collected, required this.title});
+  const _AlbumStrip({super.key, required this.content, required this.world, required this.collected, required this.title});
   final Content content;
   final List<String> world;
   final Set<String> collected;
