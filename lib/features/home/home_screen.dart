@@ -16,6 +16,7 @@ import '../events/daily_event.dart';
 import '../events/mystery_box.dart';
 import '../gameplay/gameplay_screen.dart';
 import '../gameplay/level_flow.dart';
+import '../learn/learn_screen.dart';
 import '../journey/cultural_info_sheet.dart';
 import '../journey/journey_screen.dart';
 import '../journey/phase_screens.dart';
@@ -202,6 +203,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   final cont = await Navigator.of(context).push<bool>(FadeScaleRoute(child: DailyPuzzleScreen(content: content)));
                                   if (cont == true && mounted) _play(content);
                                 },
+                              ),
+                              _SideBadge(
+                                icon: Icons.school_rounded,
+                                label: s.learnShort,
+                                dot: p.learnDone.isEmpty,
+                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const LearnScreen())),
                               ),
                               _SideBadge(
                                 icon: Icons.celebration_rounded,

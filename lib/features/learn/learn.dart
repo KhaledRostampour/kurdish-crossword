@@ -1,0 +1,91 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/l10n/dialect.dart';
+import '../../core/l10n/kurdish_text.dart';
+
+/// One "Learn Kurdish" lesson: teaching cards, then letter-wheel practice.
+/// Built by tools/learn/build_learn.py into assets/data/DIALECT/learn.json.
+class Lesson {
+  Lesson({required this.id, required this.icon, required this.title, required this.titleEn, required this.review, required this.cards, required this.practice});
+
+  factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
+    id: j['id'] as String,
+    icon: j['icon'] as String,
+    title: j['title'] as String,
+    titleEn: j['titleEn'] as String,
+    review: j['review'] as bool? ?? false,
+    cards: [for (final c in j['cards'] as List) LessonCard(c as Map<String, dynamic>)],
+    practice: [for (final p in j['practice'] as List) PracticeWord.fromJson(p as Map<String, dynamic>)],
+  );
+
+  final String id;
+  final String icon;
+  final String title;
+  final String titleEn;
+
+  /// Review lessons hide the word and give only its meaning.
+  final bool review;
+  final List<LessonCard> cards;
+  final List<PracticeWord> practice;
+
+  IconData get iconData => switch (icon) {
+    'record_voice_over' => Icons.record_voice_over_rounded,
+    'abc' => Icons.abc_rounded,
+    'translate' => Icons.translate_rounded,
+    'hearing' => Icons.hearing_rounded,
+    'link' => Icons.link_rounded,
+    'sync_alt' => Icons.sync_alt_rounded,
+    'forum' => Icons.forum_rounded,
+    'emoji_events' => Icons.emoji_events_rounded,
+    _ => Icons.school_rounded,
+  };
+}
+
+/// A teaching card. [kind] is letter, note, table, pair, build or sentence;
+/// the fields used by each kind are listed in tools/learn/learn_content.py.
+class LessonCard {
+  LessonCard(this.raw);
+  final Map<String, dynamic> raw;
+
+  String get kind => raw['k'] as String;
+  String str(String key) => raw[key] as String? ?? '';
+  List<String> list(String key) => ((raw[key] as List?) ?? const []).cast<String>();
+  List<List<String>> get rows => [for (final r in (raw['rows'] as List? ?? const [])) (r as List).cast<String>()];
+}
+
+class PracticeWord {
+  PracticeWord({required this.word, required this.en, this.context});
+  factory PracticeWord.fromJson(Map<String, dynamic> j) => PracticeWord(word: j['w'] as String, en: j['en'] as String, context: j['ctx'] as String?);
+
+  /// Tile form (uppercase Kurmanji, ھ for Sorani /h/).
+  final String word;
+  final String en;
+
+  /// The sentence the word comes from, for sentence lessons.
+  final String? context;
+
+  List<String> get glyphs => KurdishText.glyphs(word);
+}
+
+final lessonsProvider = FutureProvider.family<List<Lesson>, Dialect>((ref, d) async {
+  final raw = jsonDecode(await rootBundle.loadString('assets/data/${d.assetFolder}/learn.json')) as List;
+  return [for (final l in raw) Lesson.fromJson(l as Map<String, dynamic>)];
+});
+
+/// Sorani letters that never join the letter after them.
+const soraniNonJoining = {'ا', 'د', 'ر', 'ڕ', 'ز', 'ژ', 'و', 'ۆ', 'ە'};
+
+/// The written shapes of a Sorani letter: alone, start, middle, end (two for non-joining letters).
+List<String> soraniForms(String g) {
+  const t = 'ـ';
+  if (g.runes.length != 1) return [g];
+  if (soraniNonJoining.contains(g)) return [g, '$t$g'];
+  return [g, '$g$t', '$t$g$t', '$t$g'];
+}
+
+/// A lesson is open once the one before it is finished.
+bool lessonUnlocked(List<Lesson> all, int i, Set<String> done) => i == 0 || done.contains(all[i - 1].id) || done.contains(all[i].id);

@@ -41,6 +41,7 @@ class DialectProgress {
     ..dailyDates = ((j['dailyDates'] as List?) ?? []).cast<String>().toSet()
     // before two proverbs a day, a solved day meant its first proverb
     ..proverbsSolved = ((j['proverbsSolved'] as List?) ?? [for (final k in (j['dailyDates'] as List? ?? [])) '$k#0']).cast<String>().toSet()
+    ..learnDone = ((j['learnDone'] as List?) ?? []).cast<String>().toSet()
     ..wordsFound = j['wordsFound'] as int? ?? 0
     ..bonusFound = j['bonusFound'] as int? ?? 0
     ..birds = j['birds'] as int? ?? 0
@@ -59,6 +60,9 @@ class DialectProgress {
 
   /// Solved proverbs as "yyyy-mm-dd#slot".
   Set<String> proverbsSolved = {};
+
+  /// Finished "Learn Kurdish" lessons (lesson ids).
+  Set<String> learnDone = {};
   int wordsFound = 0;
   int bonusFound = 0;
   int birds = 0;
@@ -74,6 +78,7 @@ class DialectProgress {
     'introsSeen': introsSeen.toList(),
     'dailyDates': dailyDates.toList(),
     'proverbsSolved': proverbsSolved.toList(),
+    'learnDone': learnDone.toList(),
     'wordsFound': wordsFound,
     'bonusFound': bonusFound,
     'birds': birds,

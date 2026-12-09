@@ -241,6 +241,30 @@ class S {
       ? '«$title»: یەکێک لە تواناکانی ژیان کە هەموومان پێویستمانە 💡 لە یاریی پەیڤستان فێری بووم.\n#پەیڤستان #تواناکانی_ژیان'
       : '"$title": yek ji jêhatiyên jiyanê ku em hemû hewce dikin 💡 Min di lîstika Peyvistanê de fêr bû.\n#Peyvistan #JêhatiyênJiyanê';
 
+  // ---------------------------------------------------------------- learn Kurdish
+  String get learnKurdish => _s ? 'فێربوونی کوردی' : 'Fêrbûna Kurdî';
+  String get learnShort => _s ? 'فێربوون' : 'Fêrbûn';
+  String get learnIntro =>
+      _s ? 'پیت بە پیت، وشە بە وشە. هەر وانەیەک تەواو بکەیت ئەستێرە وەردەگریت.' : 'Tîp bi tîp, peyv bi peyv. Ji bo her dersekê ku biqedînî stêrk werdigirî.';
+  String lessonN(int i) => _s ? 'وانەی ${n(i)}' : 'Dersa $i';
+  String get practice => _s ? 'ڕاهێنان' : 'Rahênan';
+  String get startPractice => _s ? 'دەست بە ڕاهێنان بکە' : 'Dest bi rahênanê bike';
+  String get nextCard => _s ? 'دواتر' : 'Pêşve';
+  String get traceHint => _s ? 'ئەم وشەیە لەسەر بازنەی پیتەکان بنووسە' : 'Vê peyvê li ser çerxa tîpan binivîse';
+  String get hiddenHint => _s ? 'ئەو وشەیە بنووسە کە ئەم واتایەی هەیە' : 'Peyva bi vê wateyê binivîse';
+  String get lessonDone => _s ? 'وانەکە تەواو بوو!' : 'Ders qediya!';
+  String get nextLesson => _s ? 'وانەی دواتر' : 'Dersa din';
+  String get allLessons => _s ? 'هەموو وانەکان' : 'Hemû ders';
+  String get lessonLocked => _s ? 'سەرەتا وانەی پێشوو تەواو بکە' : 'Pêşî dersa berê biqedîne';
+  String get courseDone => _s ? 'هەموو وانەکانت تەواو کرد! دەستخۆش' : 'Te hemû ders qedandin! Destxweş';
+  String get example => _s ? 'نموونە' : 'Mînak';
+  String get otherScript => _s ? 'بە لاتینی' : 'Bi tîpên Erebî';
+  String get letterShapes => _s ? 'شێوەکانی پیتەکە' : 'Tîpa mezin û biçûk';
+  String get joinsNoNext => _s ? 'بە پیتی دواتر نالکێت' : '';
+  String shareLesson(String title) => _s
+      ? 'ئەمڕۆ لە پەیڤستان فێری «$title» بووم 📚 تۆش وەرە فێری کوردی ببە!\n#فێربوونی_کوردی #پەیڤستان'
+      : 'Îro di Peyvistanê de «$title» hîn bûm 📚 Tu jî were Kurdî hîn bibe!\n#FêrbûnaKurdî #Peyvistan';
+
   // ---------------------------------------------------------------- proverbs & sharing
   String get proverbTitle => _s ? 'پەندی پێشینان' : 'Gotinên pêşiyan';
   String get proverbClue => _s ? 'ڕێنمایی' : 'Nîşan';
