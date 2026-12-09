@@ -161,7 +161,10 @@ String? letterClip(String g, Dialect d, Set<String> clips) {
 
 /// Clip for a word (Kurmanji recordings only), or null.
 String? wordClip(String word, Dialect d, Set<String> clips) {
-  if (d != Dialect.kurmanji) return null;
-  final path = 'audio/learn/kmr/${KurdishText.display(word, d)}.ogg';
+  final path = d == Dialect.kurmanji ? 'audio/learn/kmr/${KurdishText.display(word, d)}.ogg' : 'audio/learn/ckb/${soraniClipName(word)}.ogg';
   return clips.contains(path) ? path : null;
 }
+
+/// Sorani clip file name: prose letters (ه not ھ, ی, ک), no ZWNJ or tatweel, _ for spaces.
+String soraniClipName(String word) =>
+    word.trim().replaceAll('ھ', 'ه').replaceAll('ي', 'ی').replaceAll('ك', 'ک').replaceAll(RegExp('[\u200C\u0640]'), '').replaceAll(RegExp(r'\s+'), '_');

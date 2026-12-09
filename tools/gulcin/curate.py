@@ -46,7 +46,9 @@ def ckb():
         if not any(t.startswith(k) for k in MODERN_CKB):
             continue
         out.append([t, r["author"], r.get("work", ""), "copyright - permission needed", "poem"])
+    out += picked_lines("gulcin_new_ckb.tsv", NEW_CKB, kind="poem_modern")
     out += proverbs("sorani.tsv", "sorani_wikipedia.tsv", "پەندی پێشینان", 200)
+    out += translated("ckb_new_translated.tsv")
     out += [r_[:5] for r_ in (l.split("\t") for l in (HERE / "ckb_sayings_translated.tsv").read_text(encoding="utf-8").splitlines()[1:]) if r_[0]]
     write("ckb_gulcin.tsv", out)
 
@@ -305,6 +307,8 @@ def kmr():
     out = [x for x in picked[:KMR_MAX] if not any(x[0].startswith(d) for d in DROP_KMR)]
     # the theme column only spread the picks; it is not a book title
     out = [[x[0].replace("kêrxweş", "kêfxweş"), x[1], x[2] if x[2] == "Gulistan" else ""] + x[3:] for x in out]
+    out += picked_lines("gulcin_new_kmr.tsv", NEW_KMR, kind="saying", work="")
+    out += translated("kmr_new_translated.tsv")
     out += proverbs("kurmanji.tsv", "kurmanji_wiktionary.tsv", "Gotina pêşiyan a kurdî", 80)
     out += [[r["text"], r["author"], r.get("work", ""), "copyright - permission needed", "poem"] for r in rows("kmr_poems_modern.tsv")]
     write("kmr_gulcin.tsv", out)
@@ -326,6 +330,33 @@ def proverbs(own, wiki, author, limit):
             if 12 <= len(t) <= 70 and not PROVERB_SKIP.search(t):
                 out.append([t, author, "", lic, "saying"])
     return out[:limit]
+
+
+# Newer voices, read by hand (file line numbers in the PC's gulcin_new_*.tsv dumps).
+# Sorani: 20th-century poets (Goran, Faiq Bêkes, Sheikh Nuri, Zêwer); riddles, politics, wine and satire left out.
+NEW_CKB = [8, 9, 19, 63, 90, 102, 103, 105, 107, 118, 124, 130, 136, 143, 152, 164, 178, 186, 190, 198, 214, 233, 243, 248,
+           256, 260, 272, 302, 307]
+# Kurmanji: sayings of people born after 1850 (ku.wikiquote); Wilde mostly left out (cynical), gender jokes dropped.
+NEW_KMR = [5, 9, 23, 45, 63, 85, 86, 87, 88, 89, 91, 92, 93, 96, 98, 100, 104, 110, 112, 114, 116, 120, 125, 127, 129, 131, 135,
+           141, 146, 152, 159, 162, 163, 168, 173, 176, 181, 191, 193, 195, 199, 200, 202, 205, 218, 219, 220, 227, 234, 235, 236,
+           238, 241, 242, 244, 245, 248, 250, 255, 259]
+
+
+def picked_lines(name, numbers, kind, work=None):
+    lines = (HERE / name).read_text(encoding="utf-8").splitlines()
+    out = []
+    for n in numbers:
+        c = lines[n - 1].split("\t")
+        text = c[0].strip().strip('"').replace('""', '"').replace("\\n", " / ")
+        text = text[0].upper() + text[1:] if text and text[0].islower() else text
+        out.append([text, c[1].strip(), c[2].strip() if work is None else work, c[3].strip(), kind])
+    return out
+
+
+def translated(name):
+    """Sayings of modern people that we translated from en.wikiquote (CC BY-SA 4.0)."""
+    lines = (HERE / name).read_text(encoding="utf-8").splitlines()[1:]
+    return [l.split("\t")[:5] for l in lines if l.strip()]
 
 
 def write(name, out):

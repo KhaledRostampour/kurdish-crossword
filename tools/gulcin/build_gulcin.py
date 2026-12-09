@@ -57,7 +57,7 @@ def build(dialect, code):
         if kind == "proverb" or author in ("پەندی پێشینان", "Gotina pêşiyan a kurdî"):
             cat = "proverb"
         elif kind.startswith("poem"):
-            cat = "modern" if modern else "poem"
+            cat = "modern" if modern or kind == "poem_modern" else "poem"
         else:
             cat = "wisdom"
         out.append({
