@@ -121,7 +121,8 @@ class LearnScreen extends ConsumerWidget {
                             final isDone = done.contains(l.id);
                             final open = lessonUnlocked(all, i, done);
                             final current = open && !isDone;
-                            return Padding(
+                            final header = l.unitTitle.isNotEmpty && (i == 0 || all[i - 1].unit != l.unit);
+                            final tile = Padding(
                               padding: const EdgeInsets.only(bottom: 10),
                               child: Pressable(
                                 onTap: () => _open(context, ref, all, i),
@@ -185,6 +186,34 @@ class LearnScreen extends ConsumerWidget {
                                   ),
                                 ),
                               ),
+                            );
+                            if (!header) return tile;
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.fromLTRB(4, i == 0 ? 2 : 12, 4, 8),
+                                  child: Row(
+                                    children: [
+                                      const Expanded(child: Divider(color: Colors.white24, thickness: 1.5)),
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                                        child: Column(
+                                          children: [
+                                            Text(l.unitTitle, style: AppTheme.title(d, 18, color: AppColors.gold)),
+                                            Text(
+                                              l.unitEn,
+                                              style: const TextStyle(color: Colors.white60, fontSize: 11.5, fontStyle: FontStyle.italic),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const Expanded(child: Divider(color: Colors.white24, thickness: 1.5)),
+                                    ],
+                                  ),
+                                ),
+                                tile,
+                              ],
                             );
                           },
                         ),

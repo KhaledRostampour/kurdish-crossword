@@ -13,10 +13,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/crossword_generator"))
 from kurdish import normalize  # noqa: E402
 from learn_content import KURMANJI, SORANI  # noqa: E402
+from learn_content_2 import KURMANJI_2, SORANI_2, UNITS  # noqa: E402
 
 def build(dialect, lessons):
     out = []
     for les in lessons:
+        unit = les.get("unit") or ("letters" if les.get("new") else "reading")
         practice = []
         for p in les.get("practice", []):
             w = normalize(p[0], dialect)
@@ -44,7 +46,8 @@ def build(dialect, lessons):
                 assert key not in c or c[key].strip(), (les["id"], c)
         out.append({k: v for k, v in {
             "id": les["id"], "icon": les["icon"], "title": les["title"].replace("ھ", "ه") if dialect == "sorani" else les["title"], "titleEn": les["titleEn"],
-            "review": les.get("review", False), "cards": les["cards"], "practice": practice,
+            "review": les.get("review", False),
+            "unit": unit, "unitTitle": UNITS[unit][0 if dialect == "sorani" else 1], "unitEn": UNITS[unit][2], "cards": les["cards"], "practice": practice,
         }.items()})
         print(dialect, les["id"], " ".join(p["w"] + "=" + p["en"] for p in practice))
     ids = [o["id"] for o in out]
@@ -52,5 +55,5 @@ def build(dialect, lessons):
     (ROOT / f"assets/data/{dialect}/learn.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-build("sorani", SORANI)
-build("kurmanji", KURMANJI)
+build("sorani", SORANI + SORANI_2)
+build("kurmanji", KURMANJI + KURMANJI_2)

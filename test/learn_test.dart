@@ -18,7 +18,7 @@ void main() {
         expect(l.practice, isNotEmpty, reason: l.id);
         for (final p in l.practice) {
           expect(KurdishText.normalize(p.word, d), p.word, reason: '${l.id}: ${p.word}');
-          expect(p.glyphs.length, inInclusiveRange(1, 8), reason: p.word);
+          expect(p.glyphs.length, inInclusiveRange(1, 10), reason: p.word);
         }
       }
       expect(lessonUnlocked(lessons, 0, {}), isTrue);

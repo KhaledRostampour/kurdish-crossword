@@ -290,7 +290,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Widget _practiceView(S s) {
     if (les.practice.isEmpty) return const SizedBox.shrink();
     final pw = _pw;
-    final hidden = les.review && !_solved;
+    final hidden = (les.review || pw.isBlank) && !_solved;
     return Column(
       children: [
         Text(
@@ -311,7 +311,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           child: Column(
             children: [
               Text(
-                les.review ? s.hiddenHint : s.traceHint,
+                les.review || pw.isBlank ? s.hiddenHint : s.traceHint,
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: AppColors.brownSoft, fontSize: 13, fontWeight: FontWeight.w700),
               ),
@@ -334,7 +334,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               if (pw.context != null) ...[
                 const SizedBox(height: 4),
                 Text(
-                  pw.context!,
+                  pw.isBlank ? pw.context!.replaceAll('___', _solved ? KurdishText.display(pw.word, d) : '_____') : pw.context!,
                   style: TextStyle(fontFamily: d.fontFamily, color: AppColors.brown, fontSize: 16, fontWeight: FontWeight.w700),
                 ),
               ],
