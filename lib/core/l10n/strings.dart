@@ -190,8 +190,8 @@ class S {
   String get resetProgress => _s ? 'سڕینەوەی پێشکەوتن' : 'Pêşketinê jê bibe';
   String get resetConfirm => _s ? 'هەموو پێشکەوتنی ئەم زاراوەیە دەسڕدرێتەوە. دڵنیایت؟' : 'Hemû pêşketina vê zaravayê dê were jêbirin. Tu piştrast î?';
   String get creditsBody => _s
-      ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nواتای وشەکان و پەندەکان: ویکیفەرهەنگ و ویکیپیدیا (CC BY-SA 4.0).\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nوێنە، مۆسیقا و دەنگەکان: دروستکراوی تایبەتی پەیڤستان.'
-      : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nWateyên peyvan û gotinên pêşiyan: Wîkîferheng û Wîkîpediya (CC BY-SA 4.0).\nFont: Vazirmatn û Nunito (SIL OFL).\nWêne, muzîk û deng: bi taybetî ji bo Peyvistanê hatine çêkirin.';
+      ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nواتای وشەکان و پەندەکان: ویکیفەرهەنگ و ویکیپیدیا (CC BY-SA 4.0).\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nدەنگی پیت و وشەکان: Pispor، Ebulfîda، Key Mîrza، Dildadil، Mihemed Qers، Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0).\nوێنە، مۆسیقا و دەنگە یارییەکان: دروستکراوی تایبەتی پەیڤستان.'
+      : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nWateyên peyvan û gotinên pêşiyan: Wîkîferheng û Wîkîpediya (CC BY-SA 4.0).\nFont: Vazirmatn û Nunito (SIL OFL).\nDengê tîp û peyvan: Pispor, Ebulfîda, Key Mîrza, Dildadil, Mihemed Qers, Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0).\nWêne, muzîk û dengên lîstikê: bi taybetî ji bo Peyvistanê hatine çêkirin.';
 
   // ---------------------------------------------------------------- profile
   String get nickname => _s ? 'نازناو' : 'Nasnav';
