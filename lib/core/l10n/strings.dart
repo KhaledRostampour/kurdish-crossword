@@ -305,8 +305,10 @@ class S {
   String get gulcin => _s ? 'گوڵچن' : 'Gulçin';
   String get gulcinSub => _s ? 'شیعر و وتەی جوان' : 'Helbest û gotinên xweş';
   String get filterAll => _s ? 'هەموو' : 'Hemû';
-  String get filterPoems => _s ? 'شیعر' : 'Helbest';
-  String get filterSayings => _s ? 'وتە' : 'Gotin';
+  String get filterPoems => _s ? 'شیعری کوردی' : 'Helbesta kurdî';
+  String get filterModern => _s ? 'شاعیرانی نوێ' : 'Helbestvanên nû';
+  String get filterProverbs => _s ? 'پەندی پێشینان' : 'Gotinên pêşiyan';
+  String get filterSayings => _s ? 'وتەی ناوداران' : 'Gotinên navdaran';
   String get filterFavs => _s ? 'دڵخوازەکان' : 'Bijarte';
   String get swipeUp => _s ? 'بۆ دانەی دواتر بیخزێنە سەرەوە' : 'Ji bo ya din ber bi jor ve bikişîne';
   String get noFavsYet => _s ? 'هێشتا هیچت هەڵنەبژاردووە. دڵەکە دابگرە بۆ پاشەکەوتکردن.' : 'Te hîn tiştek hilnebijartiye. Ji bo tomarkirinê li dil bixe.';

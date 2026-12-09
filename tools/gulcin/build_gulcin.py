@@ -51,10 +51,19 @@ def build(dialect, code):
         seen.add(key)
         kind = get("kind") or ("poem" if "\n" in text else "saying")
         iid = hashlib.sha1(text.encode()).hexdigest()[:10]
+        modern = "permission" in get("licence").lower()
+        author = get("author").replace("ھ", "ه")
+        # category chips in the app: Kurdish poems, new poets, proverbs, wise words
+        if kind == "proverb" or author in ("پەندی پێشینان", "Gotina pêşiyan a kurdî"):
+            cat = "proverb"
+        elif kind.startswith("poem"):
+            cat = "modern" if modern else "poem"
+        else:
+            cat = "wisdom"
         out.append({
-            "id": iid, "text": text, "author": get("author").replace("ھ", "ه"), "work": get("work"),
+            "id": iid, "text": text, "author": author, "work": get("work"), "cat": cat,
             "kind": "poem" if kind.startswith("poem") else "saying",
-            "modern": "permission" in get("licence").lower(),
+            "modern": modern,
             "bg": bgs[int(iid, 16) % len(bgs)],
         })
     import random
@@ -70,6 +79,8 @@ def build(dialect, code):
             mixed.append(next(pi) if i in slots else next(oi, None) or next(pi))
         out = mixed
     (ROOT / f"assets/data/{dialect}/gulcin.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    from collections import Counter
+    print(dialect, dict(Counter(o["cat"] for o in out)))
     print(dialect, len(out), "items;", sum(o["modern"] for o in out), "modern;", sum(o["kind"] == "poem" for o in out), "poems")
 
 

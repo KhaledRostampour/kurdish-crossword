@@ -249,7 +249,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 icon: Icons.school_rounded,
                                 label: s.learnShort,
                                 dot: p.learnDone.isEmpty,
-                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const LearnScreen())),
+                                onTap: () async {
+                                  // lessons speak: no background music while they are open
+                                  final audio = ref.read(audioProvider)..holdMusic();
+                                  await Navigator.of(context).push(FadeScaleRoute(child: const LearnScreen()));
+                                  audio.releaseMusic();
+                                },
                               ),
                               _SideBadge(
                                 key: _kGulcin,
@@ -257,6 +262,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 label: s.gulcin,
                                 onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const GulcinScreen())),
                               ),
+                            ],
+                          ),
+                        ),
+                        PositionedDirectional(
+                          top: 4,
+                          end: 0,
+                          child: Column(
+                            children: [
                               _SideBadge(
                                 key: _kEvent,
                                 icon: Icons.celebration_rounded,
@@ -276,29 +289,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ],
                           ),
                         ),
-                        PositionedDirectional(
-                          top: 4,
-                          end: 0,
-                          child: Column(
-                            children: [
-                              _SideBadge(
-                                key: _kJourney,
-                                icon: Icons.map_rounded,
-                                label: s.journey,
-                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: JourneyScreen(content: content))),
-                              ),
-                              _SideBadge(
-                                key: _kProfile,
-                                icon: Icons.person_rounded,
-                                label: s.profile,
-                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: ProfileScreen(content: content))),
-                              ),
-                              _SideBadge(key: _kStore, icon: Icons.storefront_rounded, label: s.store, onTap: () => showStore(context)),
-                              _SideBadge(key: _kInfo, icon: Icons.menu_book_rounded, label: s.info, onTap: () => showCulturalInfo(context, phase)),
-                              if (!u.adFree) _SideBadge(custom: const NoAdsBadge(size: 30), label: s.noAds, onTap: () => showStore(context)),
-                            ],
-                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  // everyday tools sit together in one calm bar instead of a second column of circles
+                  Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 14),
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: const Color(0x8C0F1724),
+                      borderRadius: BorderRadius.circular(AppRadius.pill),
+                      border: Border.all(color: Colors.white24),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        _DockItem(
+                          key: _kJourney,
+                          icon: Icons.map_rounded,
+                          label: s.journey,
+                          onTap: () => Navigator.of(context).push(FadeScaleRoute(child: JourneyScreen(content: content))),
                         ),
+                        _DockItem(
+                          key: _kProfile,
+                          icon: Icons.person_rounded,
+                          label: s.profile,
+                          onTap: () => Navigator.of(context).push(FadeScaleRoute(child: ProfileScreen(content: content))),
+                        ),
+                        _DockItem(key: _kStore, icon: Icons.storefront_rounded, label: s.store, onTap: () => showStore(context)),
+                        _DockItem(key: _kInfo, icon: Icons.menu_book_rounded, label: s.info, onTap: () => showCulturalInfo(context, phase)),
+                        if (!u.adFree) _DockItem(custom: const NoAdsBadge(size: 24), label: s.noAds, onTap: () => showStore(context)),
                       ],
                     ),
                   ),
@@ -323,6 +344,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final h = d.inHours, m = d.inMinutes % 60, s = d.inSeconds % 60;
     return h > 0 ? '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}' : '${m.toString().padLeft(2, '0')}:${s.toString().padLeft(2, '0')}';
   }
+}
+
+/// One tool in the bottom bar: small icon over its label, the whole cell tappable.
+class _DockItem extends StatelessWidget {
+  const _DockItem({super.key, this.icon, this.custom, required this.label, required this.onTap});
+  final IconData? icon;
+  final Widget? custom;
+  final String label;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Pressable(
+      onTap: onTap,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            height: 28,
+            child: Center(child: custom ?? Icon(icon, color: Colors.white, size: 26)),
+          ),
+          const SizedBox(height: 2),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: 1,
+              style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _SideBadge extends StatelessWidget {

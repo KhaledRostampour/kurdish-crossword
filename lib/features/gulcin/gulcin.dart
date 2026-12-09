@@ -12,7 +12,16 @@ const gulcinIncludeModern = true;
 /// One "Gulçin" (anthology) item: a few lines of poetry or a saying, with its author.
 /// Built by tools/gulcin/build_gulcin.py into assets/data/DIALECT/gulcin.json.
 class GulcinItem {
-  GulcinItem({required this.id, required this.text, required this.author, required this.work, required this.kind, required this.modern, required this.bg});
+  GulcinItem({
+    required this.id,
+    required this.text,
+    required this.author,
+    required this.work,
+    required this.kind,
+    required this.modern,
+    required this.bg,
+    this.cat = '',
+  });
 
   factory GulcinItem.fromJson(Map<String, dynamic> j) => GulcinItem(
     id: j['id'] as String,
@@ -22,6 +31,7 @@ class GulcinItem {
     kind: j['kind'] as String? ?? 'poem',
     modern: j['modern'] as bool? ?? false,
     bg: j['bg'] as String,
+    cat: j['cat'] as String? ?? '',
   );
 
   final String id;
@@ -36,6 +46,9 @@ class GulcinItem {
   /// poem or saying.
   final String kind;
   final bool modern;
+
+  /// poem (Kurdish classics), modern (new poets), proverb (Kurdish proverbs) or wisdom (sayings of well-known people).
+  final String cat;
 
   /// Phase picture used as the background.
   final String bg;
@@ -55,7 +68,3 @@ final gulcinProvider = FutureProvider.family<List<GulcinItem>, Dialect>((ref, d)
     return const [];
   }
 });
-
-/// Where today's reading starts: the same item for everyone on a calendar day.
-int gulcinStartIndex(int count, DateTime now) =>
-    count == 0 ? 0 : DateTime.utc(now.year, now.month, now.day).difference(DateTime.utc(2026, 12, 1)).inDays % count;

@@ -9,7 +9,7 @@ import '../../core/widgets/ui_kit.dart';
 import '../../state/providers.dart';
 import 'gulcin.dart';
 
-enum _Filter { all, poems, sayings, favs }
+enum _Filter { all, poems, modern, proverbs, sayings, favs }
 
 /// "Gulçin": poems and beautiful sayings, one per page over a painted landscape.
 /// Swipe up for the next one; each page can be saved or shared.
@@ -22,10 +22,11 @@ class GulcinScreen extends ConsumerStatefulWidget {
 class _GulcinScreenState extends ConsumerState<GulcinScreen> {
   final _capture = GlobalKey<ShareCaptureState>();
   late final Dialect d = ref.read(dialectProvider);
-  _Filter _filter = _Filter.all;
+  late _Filter _filter = _Filter.values.asNameMap()[ref.read(userProvider).prog(d).gulcinAt['_filter']] ?? _Filter.all;
   PageController? _pages;
   int _page = 0;
   bool _chrome = true;
+  bool _moved = false;
 
   @override
   void dispose() {
@@ -35,19 +36,45 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
 
   List<GulcinItem> _visible(List<GulcinItem> all, Set<String> favs) => switch (_filter) {
     _Filter.all => all,
-    _Filter.poems => all.where((g) => g.isPoem).toList(),
-    _Filter.sayings => all.where((g) => !g.isPoem).toList(),
+    _Filter.poems => all.where((g) => g.cat == 'poem').toList(),
+    _Filter.modern => all.where((g) => g.cat == 'modern').toList(),
+    _Filter.proverbs => all.where((g) => g.cat == 'proverb').toList(),
+    _Filter.sayings => all.where((g) => g.cat == 'wisdom').toList(),
     _Filter.favs => all.where((g) => favs.contains(g.id)).toList(),
   };
 
-  void _setFilter(_Filter f, int start) {
+  /// Where reading resumes in a category: the item read last time, else the first one.
+  int _resume(List<GulcinItem> items) {
+    final id = ref.read(userProvider).prog(d).gulcinAt[_filter.name];
+    return id == null ? 0 : items.indexWhere((g) => g.id == id).clamp(0, items.length);
+  }
+
+  void _setFilter(_Filter f, List<GulcinItem> all) {
     ref.read(audioProvider).play(Sfx.tap);
     setState(() {
       _filter = f;
+      final items = _visible(all, ref.read(userProvider).prog(d).gulcinFav);
+      _page = items.isEmpty ? 0 : _resume(items).clamp(0, items.length - 1);
       _pages?.dispose();
-      _pages = PageController(initialPage: start);
-      _page = start;
+      _pages = PageController(initialPage: _page);
     });
+    ref.read(userProvider.notifier).update((u) => u.prog(d).gulcinAt['_filter'] = f.name);
+  }
+
+  void _onPage(List<GulcinItem> items, int i) {
+    setState(() {
+      _page = i;
+      _moved = true;
+    });
+    ref.read(userProvider.notifier).update((u) => u.prog(d).gulcinAt[_filter.name] = items[i].id);
+  }
+
+  int _countOf(List<GulcinItem> all, _Filter f) {
+    final keep = _filter;
+    _filter = f;
+    final n = _visible(all, const {}).length;
+    _filter = keep;
+    return n;
   }
 
   void _toggleFav(GulcinItem g) {
@@ -77,7 +104,7 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
     final all = ref.watch(gulcinProvider(d)).value;
     final items = all == null ? const <GulcinItem>[] : _visible(all, favs);
     if (all != null && _pages == null) {
-      _page = gulcinStartIndex(items.length, DateTime.now());
+      _page = items.isEmpty ? 0 : _resume(items).clamp(0, items.length - 1);
       _pages = PageController(initialPage: _page);
     }
     return Directionality(
@@ -107,7 +134,7 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                   controller: _pages,
                   scrollDirection: Axis.vertical,
                   itemCount: items.length,
-                  onPageChanged: (i) => setState(() => _page = i),
+                  onPageChanged: (i) => _onPage(items, i),
                   itemBuilder: (_, i) => GestureDetector(
                     onDoubleTap: () => _toggleFav(items[i]),
                     child: _Page(item: items[i], dialect: d),
@@ -139,6 +166,20 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                                 ],
                               ),
                             ),
+                            if (items.isNotEmpty)
+                              // where the reader is in this category, so they know they resumed
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: const Color(0x66000000),
+                                  borderRadius: BorderRadius.circular(AppRadius.pill),
+                                  border: Border.all(color: Colors.white24),
+                                ),
+                                child: Text(
+                                  '${s.n(_page.clamp(0, items.length - 1) + 1)} / ${s.n(items.length)}',
+                                  style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900),
+                                ),
+                              ),
                           ],
                         ),
                       ),
@@ -151,37 +192,40 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                             for (final (f, label) in [
                               (_Filter.all, s.filterAll),
                               (_Filter.poems, s.filterPoems),
+                              (_Filter.modern, s.filterModern),
+                              (_Filter.proverbs, s.filterProverbs),
                               (_Filter.sayings, s.filterSayings),
                               (_Filter.favs, s.filterFavs),
                             ])
-                              Padding(
-                                padding: const EdgeInsetsDirectional.only(end: 8),
-                                child: Pressable(
-                                  onTap: () => _setFilter(f, f == _Filter.all && all != null ? gulcinStartIndex(all.length, DateTime.now()) : 0),
-                                  child: AnimatedContainer(
-                                    duration: const Duration(milliseconds: 200),
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-                                    decoration: BoxDecoration(
-                                      color: _filter == f ? AppColors.gold : const Color(0x66000000),
-                                      borderRadius: BorderRadius.circular(AppRadius.pill),
-                                      border: Border.all(color: Colors.white24),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        if (f == _Filter.favs) ...[
-                                          Icon(Icons.favorite_rounded, size: 15, color: _filter == f ? AppColors.brown : Colors.white),
-                                          const SizedBox(width: 4),
+                              if (all != null && (f == _Filter.all || f == _Filter.favs || _countOf(all, f) > 0))
+                                Padding(
+                                  padding: const EdgeInsetsDirectional.only(end: 8),
+                                  child: Pressable(
+                                    onTap: () => _setFilter(f, all),
+                                    child: AnimatedContainer(
+                                      duration: const Duration(milliseconds: 200),
+                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                                      decoration: BoxDecoration(
+                                        color: _filter == f ? AppColors.gold : const Color(0x66000000),
+                                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                                        border: Border.all(color: Colors.white24),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          if (f == _Filter.favs) ...[
+                                            Icon(Icons.favorite_rounded, size: 15, color: _filter == f ? AppColors.brown : Colors.white),
+                                            const SizedBox(width: 4),
+                                          ],
+                                          Text(
+                                            label,
+                                            style: TextStyle(color: _filter == f ? AppColors.brown : Colors.white, fontWeight: FontWeight.w900, fontSize: 13),
+                                          ),
                                         ],
-                                        Text(
-                                          label,
-                                          style: TextStyle(color: _filter == f ? AppColors.brown : Colors.white, fontWeight: FontWeight.w900, fontSize: 13),
-                                        ),
-                                      ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
                           ],
                         ),
                       ),
@@ -203,7 +247,7 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                             ],
                           ),
                         ),
-                      if (items.length > 1 && _page == (_filter == _Filter.all ? gulcinStartIndex(items.length, DateTime.now()) : 0))
+                      if (items.length > 1 && !_moved)
                         Padding(
                           padding: const EdgeInsets.only(bottom: 8),
                           child: Row(
@@ -237,11 +281,21 @@ class _Page extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lines = item.text.split('\n').length;
-    final long = item.text.length > 160;
-    final size = long ? 19.0 : (lines > 2 || item.text.length > 90 ? 23.0 : 27.0);
+    final lines = item.text.split('\n');
+    final longest = lines.fold<int>(0, (m, l) => l.length > m ? l.length : m);
+    // Several short lines (verse): one row each, shrunk to fit. Long prose wraps normally.
+    final fitLines = lines.length > 1 && longest <= 60;
+    final size = fitLines ? (lines.length > 4 ? 19.0 : 21.0) : (item.text.length > 160 ? 17.0 : (item.text.length > 90 ? 20.0 : 23.0));
     // Poems keep their own direction (a Kurmanji excerpt inside the Sorani app reads left to right).
     final rtl = RegExp('[؀-ۿ]').hasMatch(item.text);
+    final style = TextStyle(
+      fontFamily: rtl ? 'Vazirmatn' : 'Nunito',
+      color: Colors.white,
+      fontSize: size,
+      height: fitLines ? 1.9 : 1.7,
+      fontWeight: FontWeight.w800,
+      shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 12, offset: Offset(0, 2))],
+    );
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -258,7 +312,7 @@ class _Page extends StatelessWidget {
         ),
         Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(28, 130, 28, 130),
+            padding: const EdgeInsets.fromLTRB(22, 130, 22, 130),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -266,18 +320,19 @@ class _Page extends StatelessWidget {
                 const SizedBox(height: 14),
                 Directionality(
                   textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-                  child: Text(
-                    item.text,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: rtl ? 'Vazirmatn' : 'Nunito',
-                      color: Colors.white,
-                      fontSize: size,
-                      height: 1.75,
-                      fontWeight: FontWeight.w800,
-                      shadows: const [Shadow(color: Color(0xCC000000), blurRadius: 12, offset: Offset(0, 2))],
-                    ),
-                  ),
+                  child: fitLines
+                      // a verse line stays one line: it shrinks to fit instead of breaking in two
+                      ? Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final l in item.text.split('\n'))
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(l, maxLines: 1, softWrap: false, textAlign: TextAlign.center, style: style),
+                              ),
+                          ],
+                        )
+                      : Text(item.text, textAlign: TextAlign.center, style: style),
                 ),
                 const SizedBox(height: 22),
                 Container(

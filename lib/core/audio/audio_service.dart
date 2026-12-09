@@ -79,7 +79,12 @@ class AudioService {
     unawaited(_play(s, volume));
   }
 
+  /// All effects play at this share of their own volume: players found them too loud next to
+  /// the music and the spoken pronunciation clips.
+  static const sfxScale = 0.45;
+
   Future<void> _play(Sfx s, double volume) async {
+    volume *= sfxScale;
     try {
       final list = _pool.putIfAbsent(s, () => []);
       final i = _next[s] ?? 0;
@@ -158,8 +163,28 @@ class AudioService {
 
   String get _wanted => tracks.contains(musicChoice) ? musicChoice : _autoTrack;
 
+  /// Screens that speak (Learn Kurdish) hold the music: it stops while they are open and
+  /// comes back when the last one closes.
+  int _holds = 0;
+
+  void holdMusic() {
+    _holds++;
+    unawaited(_pauseBgm());
+  }
+
+  void releaseMusic() {
+    if (_holds > 0) _holds--;
+    if (_holds == 0 && _inForeground) unawaited(resumeAll());
+  }
+
+  Future<void> _pauseBgm() async {
+    try {
+      if (_bgm?.state == PlayerState.playing) await _bgm!.pause();
+    } catch (_) {}
+  }
+
   Future<void> startMusic() async {
-    if (!musicEnabled || _bgmStarted) return;
+    if (!musicEnabled || _bgmStarted || _holds > 0) return;
     _bgmStarted = true;
     try {
       _bgm ??= AudioPlayer();
@@ -233,7 +258,7 @@ class AudioService {
   Future<void> resumeAll() {
     _inForeground = true;
     return _lifecycle = _lifecycle.then((_) async {
-      if (!musicEnabled || !_inForeground) return;
+      if (!musicEnabled || !_inForeground || _holds > 0) return;
       try {
         if (_bgm == null || !_bgmStarted) {
           await startMusic();

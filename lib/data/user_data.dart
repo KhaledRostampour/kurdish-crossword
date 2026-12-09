@@ -43,6 +43,7 @@ class DialectProgress {
     ..proverbsSolved = ((j['proverbsSolved'] as List?) ?? [for (final k in (j['dailyDates'] as List? ?? [])) '$k#0']).cast<String>().toSet()
     ..learnDone = ((j['learnDone'] as List?) ?? []).cast<String>().toSet()
     ..gulcinFav = ((j['gulcinFav'] as List?) ?? []).cast<String>().toSet()
+    ..gulcinAt = ((j['gulcinAt'] as Map?) ?? {}).cast<String, String>()
     ..wordsFound = j['wordsFound'] as int? ?? 0
     ..bonusFound = j['bonusFound'] as int? ?? 0
     ..birds = j['birds'] as int? ?? 0
@@ -67,6 +68,9 @@ class DialectProgress {
 
   /// Favourite Gulçin items (ids).
   Set<String> gulcinFav = {};
+
+  /// Last Gulçin item read in each category (category -> item id), so reading resumes there.
+  Map<String, String> gulcinAt = {};
   int wordsFound = 0;
   int bonusFound = 0;
   int birds = 0;
@@ -84,6 +88,7 @@ class DialectProgress {
     'proverbsSolved': proverbsSolved.toList(),
     'learnDone': learnDone.toList(),
     'gulcinFav': gulcinFav.toList(),
+    'gulcinAt': gulcinAt,
     'wordsFound': wordsFound,
     'bonusFound': bonusFound,
     'birds': birds,
