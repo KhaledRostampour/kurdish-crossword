@@ -89,3 +89,37 @@ List<String> soraniForms(String g) {
 
 /// A lesson is open once the one before it is finished.
 bool lessonUnlocked(List<Lesson> all, int i, Set<String> done) => i == 0 || done.contains(all[i - 1].id) || done.contains(all[i].id);
+
+/// Pronunciation clips bundled under assets/audio/learn/ (Lingua Libre recordings, CC BY-SA).
+final voiceClipsProvider = FutureProvider<Set<String>>((ref) async {
+  try {
+    final m = await AssetManifest.loadFromAssetBundle(rootBundle);
+    return {
+      for (final a in m.listAssets())
+        if (a.startsWith('assets/audio/learn/')) a.substring('assets/'.length),
+    };
+  } catch (_) {
+    return {};
+  }
+});
+
+/// The recorded Kurmanji letter that matches a Sorani letter's sound.
+const _soraniSound = {
+  'ا': 'a', 'ە': 'e', 'ێ': 'ê', 'ۆ': 'o', 'و': 'u', 'ی': 'î', 'ب': 'b', 'پ': 'p', 'ت': 't', 'ن': 'n', 'م': 'm', //
+  'د': 'd', 'ر': 'r', 'ڕ': 'r_heavy', 'ز': 'z', 'ژ': 'j', 'س': 's', 'ش': 'ş', 'ک': 'k', 'گ': 'g', 'ق': 'q', //
+  'ف': 'f', 'ڤ': 'v', 'ل': 'l', 'ڵ': 'l_heavy', 'ھ': 'h', 'ج': 'c', 'چ': 'ç', 'خ': 'x', 'غ': 'x_heavy', 'ح': 'h_heavy',
+};
+
+/// Clip for a letter card, or null when none is bundled.
+String? letterClip(String g, Dialect d, Set<String> clips) {
+  final key = d == Dialect.sorani ? _soraniSound[g] : KurdishText.display(g, d);
+  final path = 'audio/learn/letters/$key.ogg';
+  return key != null && clips.contains(path) ? path : null;
+}
+
+/// Clip for a word (Kurmanji recordings only), or null.
+String? wordClip(String word, Dialect d, Set<String> clips) {
+  if (d != Dialect.kurmanji) return null;
+  final path = 'audio/learn/kmr/${KurdishText.display(word, d)}.ogg';
+  return clips.contains(path) ? path : null;
+}

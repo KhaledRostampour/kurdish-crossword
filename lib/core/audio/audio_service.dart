@@ -98,6 +98,18 @@ class AudioService {
     } catch (_) {}
   }
 
+  AudioPlayer? _voice;
+
+  /// Plays a pronunciation clip (path under assets/, e.g. audio/learn/letters/a.ogg).
+  /// Spoken sounds play even with sound effects off: the player asked for them.
+  Future<void> playVoice(String path) async {
+    try {
+      _voice ??= AudioPlayer()..setAudioContext(_sfxContext);
+      await _voice!.stop();
+      await _voice!.play(AssetSource(path), volume: 1);
+    } catch (_) {}
+  }
+
   /// Ascending pentatonic note for the n-th selected wheel letter (1-based).
   void letterNote(int n) => play(Sfx.values[Sfx.letter1.index + (n - 1).clamp(0, 7)], volume: 0.3);
 

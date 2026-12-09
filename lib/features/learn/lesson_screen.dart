@@ -123,7 +123,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   }
 
   void _solve() {
-    audio.play(Sfx.wordSuccess);
+    final clip = wordClip(_pw.word, d, ref.read(voiceClipsProvider).value ?? const {});
+    if (clip != null) {
+      audio.playVoice(clip);
+    } else {
+      audio.play(Sfx.wordSuccess);
+    }
     audio.haptic(HapticKind.light);
     setState(() {
       _solved = true;
@@ -433,6 +438,7 @@ class _CardView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(stringsProvider);
+    final clips = ref.watch(voiceClipsProvider).value ?? const <String>{};
     final d = dialect;
     final ku = TextStyle(fontFamily: d.fontFamily, color: AppColors.brown, fontWeight: FontWeight.w800, fontSize: 18, height: 1.6);
     const en = TextStyle(color: AppColors.brownSoft, fontSize: 14, height: 1.4, fontStyle: FontStyle.italic, fontWeight: FontWeight.w600);
@@ -465,6 +471,7 @@ class _CardView extends ConsumerWidget {
             ),
             child: Text(big, style: AppTheme.title(d, d.isRtl ? 64 : 52, color: AppColors.brown)),
           ),
+          if (letterClip(g, d, clips) case final clip?) _Speaker(path: clip),
           const SizedBox(height: 10),
           _Chip(label: s.otherScript, value: card.str('lat')),
           const SizedBox(height: 8),
@@ -494,7 +501,13 @@ class _CardView extends ConsumerWidget {
             s.example,
             style: const TextStyle(color: AppColors.brownSoft, fontWeight: FontWeight.w800, fontSize: 13),
           ),
-          Text(KurdishText.display(card.str('ex'), d), style: AppTheme.title(d, 34, color: AppColors.brown)),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(KurdishText.display(card.str('ex'), d), style: AppTheme.title(d, 34, color: AppColors.brown)),
+              if (wordClip(card.str('ex'), d, clips) case final clip?) _Speaker(path: clip, size: 34),
+            ],
+          ),
           english(card.str('exEn')),
           if (card.str('note').isNotEmpty) ...[const SizedBox(height: 12), _NoteBox(text: card.str('note'), en: card.str('noteEn'), dialect: d)],
         ]);
@@ -647,6 +660,26 @@ class _CardView extends ConsumerWidget {
 
   /// Table cells mix Arabic-script and Latin text; pick a font that shows each well.
   static String _fontFor(String t) => RegExp('[؀-ۿ]').hasMatch(t) ? 'Vazirmatn' : 'Nunito';
+}
+
+/// Plays a pronunciation clip.
+class _Speaker extends ConsumerWidget {
+  const _Speaker({required this.path, this.size = 40});
+  final String path;
+  final double size;
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Padding(
+    padding: const EdgeInsets.all(6),
+    child: Pressable(
+      onTap: () => ref.read(audioProvider).playVoice(path),
+      child: Container(
+        width: size,
+        height: size,
+        decoration: const BoxDecoration(shape: BoxShape.circle, color: AppColors.sky),
+        child: Icon(Icons.volume_up_rounded, color: Colors.white, size: size * 0.6),
+      ),
+    ),
+  );
 }
 
 class _Chip extends StatelessWidget {
