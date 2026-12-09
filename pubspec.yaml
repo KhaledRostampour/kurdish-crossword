@@ -74,6 +74,7 @@ flutter:
     - assets/audio/bgm/
     - assets/audio/learn/letters/
     - assets/audio/learn/kmr/
+    - assets/audio/learn/ckb/
 
   fonts:
     - family: Vazirmatn
