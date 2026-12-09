@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build assets/data/<dialect>/proverbs.json from tools/proverbs/<dialect>.tsv (hand-written,
-played first) and tools/proverbs/<dialect>_wiktionary.tsv (picked by select_wiktionary.py).
+played first) and tools/proverbs/<dialect>_wiktionary.tsv (picked by select_wiktionary.py) and
+tools/proverbs/<dialect>_wikipedia.tsv (Sorani proverbs listed on ckb.wikipedia, clues in our own words).
 
 Each puzzle word is normalized exactly like the crossword tiles; words of one or two
 letters start revealed. Order is shuffled with a fixed seed so neighbouring days differ.
@@ -46,7 +47,7 @@ def read(path: Path, dialect: str, source: str):
 
 def build(dialect: str, folder: str):
     hand = read(HERE / f"{dialect}.tsv", dialect, "")
-    wikt = read(HERE / f"{dialect}_wiktionary.tsv", dialect, "wikt")
+    wikt = read(HERE / f"{dialect}_wiktionary.tsv", dialect, "wikt") + read(HERE / f"{dialect}_wikipedia.tsv", dialect, "wiki")
     have = {" ".join(p["words"]) for p in hand}
     wikt = [p for p in wikt if " ".join(p["words"]) not in have]
     random.Random(17).shuffle(hand)
@@ -54,7 +55,7 @@ def build(dialect: str, folder: str):
     out = hand + wikt
     dest = ROOT / "assets" / "data" / folder / "proverbs.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{dialect}: {len(out)} proverbs ({len(hand)} hand-written, {len(wikt)} Wiktionary) -> {dest.relative_to(ROOT)}")
+    print(f"{dialect}: {len(out)} proverbs ({len(hand)} hand-written, {len(wikt)} from Wiktionary/Wikipedia) -> {dest.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

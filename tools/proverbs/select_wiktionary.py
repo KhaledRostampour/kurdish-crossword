@@ -17,6 +17,7 @@ from family_filter import BLOCK, KU_BAD  # noqa: E402
 from kurdish import normalize  # noqa: E402
 
 PUNCT = "،,.!?؟:;«»\"'"
+PLACEHOLDER = re.compile(r"^gotin\w* pêşiyan\w*( a| ya| ên)? kurd\w*\.?$", re.I)
 
 
 def main(dialect: str, src: str):
@@ -41,8 +42,14 @@ def main(dialect: str, src: str):
             continue
         if KU_BAD[dialect].search(p) or KU_BAD[dialect].search(m):
             continue
-        clue = re.split(r"(?<=[.!?؟])\s| / ", m)[0].strip()
+        clue = re.split(r"(?<=[.!?؟])\s*| / ", m)[0].strip()
         if not 12 <= len(clue) <= 170:
+            continue
+        # placeholder pages ("Gotineke pêşiyan a kurdî.") and clues that only repeat the proverb
+        if PLACEHOLDER.search(clue):
+            continue
+        cw = {normalize(w.strip(PUNCT), dialect) for w in clue.split()}
+        if len(cw & set(n)) >= 0.6 * len(set(n)):
             continue
         clue = clue[0].upper() + clue[1:]
         key = " ".join(n)
