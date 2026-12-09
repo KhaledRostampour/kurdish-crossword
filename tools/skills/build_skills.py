@@ -6,7 +6,10 @@
 import json
 from pathlib import Path
 
-from skills_content import SKILLS
+from skills_content import SKILLS as SKILLS_1
+from skills_content_2 import SKILLS_2
+
+SKILLS = SKILLS_1 + SKILLS_2
 
 ROOT = Path(__file__).resolve().parents[2]
 ids = set()
