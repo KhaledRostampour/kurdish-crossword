@@ -184,10 +184,12 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
+                      // all filters stay visible (a scrolling row hid the last ones on narrow phones)
+                      Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Row(
+                        child: Wrap(
+                          alignment: WrapAlignment.center,
+                          runSpacing: 6,
                           children: [
                             for (final (f, label) in [
                               (_Filter.all, s.filterAll),
@@ -199,12 +201,12 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                             ])
                               if (all != null && (f == _Filter.all || f == _Filter.favs || _countOf(all, f) > 0))
                                 Padding(
-                                  padding: const EdgeInsetsDirectional.only(end: 8),
+                                  padding: const EdgeInsets.symmetric(horizontal: 3),
                                   child: Pressable(
                                     onTap: () => _setFilter(f, all),
                                     child: AnimatedContainer(
                                       duration: const Duration(milliseconds: 200),
-                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                                       decoration: BoxDecoration(
                                         color: _filter == f ? AppColors.gold : const Color(0x66000000),
                                         borderRadius: BorderRadius.circular(AppRadius.pill),

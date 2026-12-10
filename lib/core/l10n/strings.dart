@@ -190,8 +190,8 @@ class S {
   String get resetProgress => _s ? 'سڕینەوەی پێشکەوتن' : 'Pêşketinê jê bibe';
   String get resetConfirm => _s ? 'هەموو پێشکەوتنی ئەم زاراوەیە دەسڕدرێتەوە. دڵنیایت؟' : 'Hemû pêşketina vê zaravayê dê were jêbirin. Tu piştrast î?';
   String get creditsBody => _s
-      ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nواتای وشەکان و پەندەکان: ویکیفەرهەنگ و ویکیپیدیا (CC BY-SA 4.0).\nگوڵچن: شیعری شاعیرانی کلاسیک لە ویکیسەرچاوە، وتەی بەناوبانگ لە ویکیگۆتن (CC BY-SA 4.0؛ وەرگێڕانی سۆرانی لەلایەن پەیڤستانەوە)؛ کورتە شیعری شاعیرانی نوێ بە ناوی شاعیرەکەوە.\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nدەنگی پیت و وشەکان: Pispor، Ebulfîda، Key Mîrza، Dildadil، Mihemed Qers، Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0)؛ وشە سۆرانییەکان لە SoraniTTS — فەرهاد ڕەحیمی، نەفیسە ئۆستی ئێراقی، هادی ویسی (Mendeley Data، CC BY 4.0).\nوێنە، مۆسیقا و دەنگە یارییەکان: دروستکراوی تایبەتی پەیڤستان.'
-      : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nWateyên peyvan û gotinên pêşiyan: Wîkîferheng û Wîkîpediya (CC BY-SA 4.0).\nGulçin: gotinên navdar ji Wîkîgotinê (CC BY-SA 4.0); kurteberhemên helbestvanên nû bi navê helbestvan.\nFont: Vazirmatn û Nunito (SIL OFL).\nDengê tîp û peyvan: Pispor, Ebulfîda, Key Mîrza, Dildadil, Mihemed Qers, Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0); peyvên soranî ji SoraniTTS — Farhad Rahimi, Nafiseh Osati Eraghi, Hadi Veisi (Mendeley Data, CC BY 4.0).\nWêne, muzîk û dengên lîstikê: bi taybetî ji bo Peyvistanê hatine çêkirin.';
+      ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nواتای وشەکان و پەندەکان: ویکیفەرهەنگ و ویکیپیدیا (CC BY-SA 4.0).\nگوڵچن: شیعری شاعیرانی کلاسیک لە ویکیسەرچاوە، وتەی بەناوبانگ لە ویکیگۆتن (CC BY-SA 4.0؛ وەرگێڕانی سۆرانی لەلایەن پەیڤستانەوە)؛ کورتە شیعری شاعیرانی نوێ بە ناوی شاعیرەکەوە.\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nدەنگی پیت و وشەکان: Pispor، Ebulfîda، Key Mîrza، Dildadil، Mihemed Qers، Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0)؛ وشە سۆرانییەکان لە SoraniTTS — فەرهاد ڕەحیمی، نەفیسە ئۆستی ئێراقی، هادی ویسی (Mendeley Data، CC BY 4.0).\nپرسیارەکانی پێشبڕکێ: لەسەر بنەمای ویکیپیدیا و ویکیگۆتن.\nوێنە، مۆسیقا و دەنگە یارییەکان: دروستکراوی تایبەتی پەیڤستان (مۆسیقا بە ACE-Step، MIT).'
+      : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nWateyên peyvan û gotinên pêşiyan: Wîkîferheng û Wîkîpediya (CC BY-SA 4.0).\nGulçin: gotinên navdar ji Wîkîgotinê (CC BY-SA 4.0); kurteberhemên helbestvanên nû bi navê helbestvan.\nFont: Vazirmatn û Nunito (SIL OFL).\nDengê tîp û peyvan: Pispor, Ebulfîda, Key Mîrza, Dildadil, Mihemed Qers, Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0); peyvên soranî ji SoraniTTS — Farhad Rahimi, Nafiseh Osati Eraghi, Hadi Veisi (Mendeley Data, CC BY 4.0).\nPirsên pêşbaziyê: li ser bingeha Wîkîpediya û Wîkîgotinê.\nWêne, muzîk û dengên lîstikê: bi taybetî ji bo Peyvistanê hatine çêkirin (muzîk bi ACE-Step, MIT).';
 
   // ---------------------------------------------------------------- profile
   String get nickname => _s ? 'نازناو' : 'Nasnav';
@@ -214,7 +214,8 @@ class S {
   String get dailyCome => _s ? 'سبەی وەرەوە بۆ پەندێکی نوێ.' : 'Sibê were ji bo gotineke nû.';
 
   // ---- glossary
-  String get kurdishMeaning => _s ? 'واتا بە کوردی' : 'Wate bi kurdî';
+  String get kurdishMeaning => _s ? 'واتا بە سۆرانی' : 'Wate bi kurmancî';
+  String get otherDialectWord => _s ? 'بە کرمانجی' : 'Bi soranî';
   String get englishMeaning => _s ? 'واتا بە ئینگلیزی' : 'Wate bi îngilîzî';
   String get noMeaningYet => _s ? 'هێشتا واتای ئەم وشەیە نەنووسراوە. لە فەرهەنگ بیگەڕێ.' : 'Wateya vê peyvê hêj nehatiye nivîsandin. Di ferhengê de lê bigere.';
   String get openWiktionary => _s ? 'فەرهەنگ (ویکیفەرهەنگ)' : 'Ferheng (Wîkîferheng)';
@@ -328,6 +329,9 @@ class S {
   String challengeStep(int n, int total) => _s ? 'هەنگاوی ${this.n(n)} لە ${this.n(total)}' : 'Gava $n ji $total';
   String get challengeHow => _s ? 'وەڵامەکە بە بەستنەوەی پیتەکان بنووسە' : 'Bersivê bi girêdana tîpan binivîse';
   String get didYouKnow => _s ? 'دەتزانی؟' : 'Te dizanî?';
+  String get challengeEasy => _s ? 'ئاسان' : 'Hêsan';
+  String get challengeMedium => _s ? 'مامناوەند' : 'Navîn';
+  String get challengeHard => _s ? 'قورس' : 'Dijwar';
   String get nextStep => _s ? 'هەنگاوی دواتر' : 'Gava din';
   String get challengeAllDone => _s ? 'هەموو هەنگاوەکانت تەواو کرد! ئافەرین.' : 'Te hemû gav qedandin! Aferîn.';
   String get challengeEmpty => _s ? 'پرسیارەکان بەم زووانە دێن.' : 'Pirs di demeke nêzîk de tên.';
@@ -344,6 +348,12 @@ class S {
     'science' => _s ? 'زانست' : 'Zanist',
     'nature' => _s ? 'سروشت' : 'Xweza',
     'quote' => _s ? 'ئەم وتەیە هی کێیە؟' : 'Ev gotin a kê ye?',
+    'space' => _s ? 'ئاسمان و ئەستێرە' : 'Asîman û stêrk',
+    'body' => _s ? 'لەشی مرۆڤ' : 'Laşê mirov',
+    'tech' => _s ? 'تەکنەلۆژیا و داهێنان' : 'Teknolojî û dahênan',
+    'geo' => _s ? 'وڵات و جوگرافیا' : 'Welat û erdnîgarî',
+    'food' => _s ? 'خواردن و میوە' : 'Xwarin û fêkî',
+    'mind' => _s ? 'دەروون و ڕەفتار' : 'Derûn û tevger',
     _ => _s ? 'کەلتوور' : 'Çand',
   };
 

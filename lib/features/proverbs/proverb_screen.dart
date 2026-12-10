@@ -274,8 +274,8 @@ class _ProverbScreenState extends ConsumerState<ProverbScreen> {
     return LayoutBuilder(
       builder: (context, box) {
         const btn = 50.0;
-        const gutter = btn + 22;
-        final size = math.min(math.min(box.maxWidth - 2 * gutter, box.maxHeight * 0.94), 330.0);
+        // as big as fits while the corner buttons stay outside the circle
+        final size = fitWheelSize(box.biggest, btn: btn);
         return SizedBox(
           width: box.maxWidth,
           height: box.maxHeight,

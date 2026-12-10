@@ -8,6 +8,19 @@ import '../../../core/theme/app_theme.dart';
 
 /// Circular letter wheel with magnetic circular hit-testing, glowing connector
 /// line, backtrack-to-undo, and animated shuffle (letters orbit to new slots).
+/// The largest wheel that fits [box] while keeping the four corner buttons (size [btn],
+/// [edge] from the sides, [vFrac] of the height from top and bottom) clear of the circle.
+double fitWheelSize(Size box, {double btn = 50, double edge = 4, double vFrac = 0.04, double max = 380}) {
+  var s = math.min(math.min(box.width - 16, box.height * 0.96), max);
+  final c = Offset(box.width / 2, box.height / 2);
+  final b = Offset(edge + 6 + btn / 2, box.height * vFrac + 4 + btn / 2); // RoundButton draws its circle 6 in and 4 down
+  final d = (c - b).distance;
+  while (s > 160 && d < s / 2 + btn / 2 + 18) {
+    s -= 4;
+  }
+  return s;
+}
+
 class LetterWheel extends StatefulWidget {
   const LetterWheel({
     super.key,
@@ -66,8 +79,9 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
   Offset? _finger;
 
   int get n => widget.letters.length;
-  double get _radius => widget.size * (n <= 4 ? 0.30 : (n <= 7 ? 0.33 : 0.36));
-  double get _node => math.min(widget.size * 0.26, (2 * math.pi * _radius / n) * 0.78);
+  // Letters sit close to the rim so that, with many letters, there is room between them.
+  double get _radius => widget.size * (n <= 4 ? 0.30 : (n <= 5 ? 0.33 : (n <= 7 ? 0.36 : 0.385)));
+  double get _node => math.min(widget.size * 0.24, (2 * math.pi * _radius / n) * 0.74);
 
   List<double> _angles() {
     // letter index -> angle of its slot
@@ -134,9 +148,11 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
     return c + Offset(math.cos(a), math.sin(a)) * _radius;
   }
 
-  int? _hit(Offset p) {
+  /// The letter under [p]. While dragging, only the inner part of a letter counts, which
+  /// leaves a gap between neighbours so a swipe can pass by a letter without picking it.
+  int? _hit(Offset p, {bool strict = false}) {
     final angles = _currentAngles();
-    final hitR = _node * 0.62;
+    final hitR = _node * (strict ? 0.47 : 0.62);
     for (var i = 0; i < n; i++) {
       if ((_pos(i, angles) - p).distance <= hitR) return i;
     }
@@ -158,7 +174,7 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
 
   void _move(Offset p) {
     if (_sel.isEmpty) return;
-    final h = _hit(p);
+    final h = _hit(p, strict: true);
     var changed = false;
     if (h != null) {
       if (_sel.length >= 2 && h == _sel[_sel.length - 2]) {

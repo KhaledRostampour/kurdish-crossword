@@ -9,21 +9,25 @@ import '../../core/l10n/kurdish_text.dart';
 /// What we know about one word: a Kurdish definition, an English gloss and
 /// links to Wiktionary / Wikipedia (all from openly licensed sources).
 class WordInfo {
-  const WordInfo({this.ku, this.en, this.wikt, this.wiki, this.vejin, this.draft = false});
+  const WordInfo({this.ku, this.en, this.alt, this.wikt, this.wiki, this.vejin, this.draft = false});
 
   factory WordInfo.fromJson(Map<String, dynamic> j) => WordInfo(
     ku: j['ku'] as String?,
     en: j['en'] as String?,
+    alt: j['alt'] as String?,
     wikt: j['wikt'] as String?,
     wiki: j['wiki'] as String?,
     vejin: j['vejin'] as String?,
     draft: j['draft'] as bool? ?? false,
   );
 
-  WordInfo withVejin(String url) => WordInfo(ku: ku, en: en, wikt: wikt, wiki: wiki, vejin: vejin ?? url, draft: draft);
+  WordInfo withVejin(String url) => WordInfo(ku: ku, en: en, alt: alt, wikt: wikt, wiki: wiki, vejin: vejin ?? url, draft: draft);
 
   final String? ku;
   final String? en;
+
+  /// The same word in the other dialect (Kurmanji for a Sorani word, Sorani for a Kurmanji one).
+  final String? alt;
   final String? wikt;
   final String? wiki;
 
@@ -33,7 +37,7 @@ class WordInfo {
   /// The meaning is a draft written for the game, still waiting for review.
   final bool draft;
 
-  bool get hasMeaning => (ku?.isNotEmpty ?? false) || (en?.isNotEmpty ?? false);
+  bool get hasMeaning => (ku?.isNotEmpty ?? false) || (en?.isNotEmpty ?? false) || (alt?.isNotEmpty ?? false);
 }
 
 class Glossary {

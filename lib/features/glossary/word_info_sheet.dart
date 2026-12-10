@@ -77,7 +77,11 @@ class _WordInfo extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    if (info.ku?.isNotEmpty ?? false) _Meaning(label: s.kurdishMeaning, text: info.ku!, dir: TextDirection.ltr, flag: 'KU'),
+                    // three languages: this dialect, the other dialect, English
+                    if (info.ku?.isNotEmpty ?? false)
+                      _Meaning(label: s.kurdishMeaning, text: info.ku!, dir: TextDirection.ltr, flag: d == Dialect.sorani ? 'SO' : 'KU'),
+                    if (info.alt?.isNotEmpty ?? false)
+                      _Meaning(label: s.otherDialectWord, text: info.alt!, dir: TextDirection.ltr, flag: d == Dialect.sorani ? 'KU' : 'SO'),
                     if (info.en?.isNotEmpty ?? false) _Meaning(label: s.englishMeaning, text: info.en!, dir: TextDirection.ltr, flag: 'EN'),
                     if (info.draft && info.hasMeaning)
                       Padding(

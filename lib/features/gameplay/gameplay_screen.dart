@@ -820,9 +820,9 @@ class _GameplayScreenState extends ConsumerState<GameplayScreen> with TickerProv
       builder: (context, box) {
         // Booster buttons sit in the side gutters, never on the wheel itself, so a
         // swipe across the letters can't brush them.
+        // The wheel grows into the free space between the corner buttons (bigger letters, easier swipes).
         const btn = 50.0;
-        const gutter = btn + 12 + 10; // button box width + edge margin + gap to wheel
-        final wheel = math.min(math.min(box.maxWidth - 2 * gutter, box.maxHeight * 0.94), 330.0);
+        final wheel = fitWheelSize(box.biggest, btn: btn);
         final rocketUnlocked = widget.daily || _level.number >= Economy.rocketUnlockLevel;
         return SizedBox(
           width: box.maxWidth,

@@ -7,9 +7,10 @@ Inputs (per dialect):
   sources/meanings_<d>.tsv                  Wiktionary meanings + Wiktionary/Wikipedia links (extract_meanings.py)
   wordlists/drafts_<d>.tsv                  DRAFT meanings written for review (+ "suspect" flags)
   wordlists/reviewed_<d>.tsv                meanings confirmed by the reviewer (apply_review.py); win over everything
+  wordlists/cross_<d>.tsv                   the word in the other dialect ("alt")
 
 Outputs:
-  assets/data/<d>/glossary.json             {"WORD": {"en", "ku", "wikt", "wiki", "draft": true?}}, empty keys left out
+  assets/data/<d>/glossary.json             {"WORD": {"en", "ku", "alt", "wikt", "wiki", "draft": true?}}, empty keys left out
   docs/word_review/<d>_review.xlsx          one row per puzzle word, sorted by first level, with review columns
 
   python tools/crossword_generator/build_glossary.py
@@ -63,6 +64,18 @@ def load(d: str):
     return levels, first, uses, bonus, dic, mean, drafts, reviewed
 
 
+def load_cross(d: str) -> dict:
+    """wordlists/cross_<d>.tsv: word<TAB>the same word in the other dialect (Kurmanji in Latin
+    script for Sorani words, Sorani script for Kurmanji words); several separated by "; "."""
+    out = {}
+    for r in read_tsv(HERE / "wordlists" / f"cross_{d}.tsv"):
+        if len(r) >= 2 and r[1].strip():
+            k = key(r[0], d)
+            if k:
+                out[k] = r[1].strip()
+    return out
+
+
 def tidy_en(en: str) -> str:
     """Drop a gloss that only repeats the start of a fuller one: "new; new (recently made)" ->
     "new (recently made)"; also drops exact duplicates (case-insensitive)."""
@@ -80,6 +93,7 @@ def tidy_en(en: str) -> str:
 
 def glossary(d: str, words, mean, drafts, reviewed) -> dict:
     out = {}
+    cross = load_cross(d)
     for w in sorted(words):
         e = {}
         m = mean.get(w)
@@ -98,14 +112,21 @@ def glossary(d: str, words, mean, drafts, reviewed) -> dict:
                 e["en"] = rv[0]
             if rv[1]:
                 e["ku"] = rv[1]
-        elif "en" not in e and "ku" not in e:
+        elif "en" not in e or "ku" not in e:
+            # a draft fills whichever meaning the open sources left empty
             dr = drafts.get(w)
-            if dr and not dr[3].strip() and (dr[1] or dr[2]):
-                if dr[1]:
+            if dr and not dr[3].strip():
+                filled = False
+                if dr[1] and "en" not in e:
                     e["en"] = dr[1]
-                if dr[2]:
+                    filled = True
+                if dr[2] and "ku" not in e:
                     e["ku"] = dr[2]
-                e["draft"] = True
+                    filled = True
+                if filled:
+                    e["draft"] = True
+        if cross.get(w):
+            e["alt"] = cross[w]
         out[w] = e
     return out
 
