@@ -14,6 +14,9 @@ sys.path.insert(0, str(ROOT / "tools/crossword_generator"))
 from kurdish import normalize  # noqa: E402
 from learn_content import KURMANJI, SORANI  # noqa: E402
 from learn_content_2 import KURMANJI_2, SORANI_2, UNITS  # noqa: E402
+from learn_content_3 import KURMANJI_3, SORANI_3, UNITS_3  # noqa: E402
+
+UNITS.update(UNITS_3)
 
 def build(dialect, lessons):
     out = []
@@ -55,5 +58,5 @@ def build(dialect, lessons):
     (ROOT / f"assets/data/{dialect}/learn.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-build("sorani", SORANI + SORANI_2)
-build("kurmanji", KURMANJI + KURMANJI_2)
+build("sorani", SORANI + SORANI_2 + SORANI_3)
+build("kurmanji", KURMANJI + KURMANJI_2 + KURMANJI_3)
