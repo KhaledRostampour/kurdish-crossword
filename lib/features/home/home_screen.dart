@@ -16,6 +16,7 @@ import '../events/daily_event.dart';
 import '../events/mystery_box.dart';
 import '../gameplay/gameplay_screen.dart';
 import '../gameplay/level_flow.dart';
+import '../challenge/challenge_screen.dart';
 import '../gulcin/gulcin_screen.dart';
 import '../learn/learn_screen.dart';
 import 'feature_tour.dart';
@@ -36,7 +37,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   Timer? _tick;
-  final _kPlay = GlobalKey(), _kDaily = GlobalKey(), _kLearn = GlobalKey(), _kGulcin = GlobalKey(), _kEvent = GlobalKey();
+  final _kPlay = GlobalKey(), _kDaily = GlobalKey(), _kLearn = GlobalKey(), _kGulcin = GlobalKey(), _kEvent = GlobalKey(), _kChallenge = GlobalKey();
   final _kJourney = GlobalKey(), _kProfile = GlobalKey(), _kStore = GlobalKey(), _kInfo = GlobalKey(), _kAlbum = GlobalKey();
   bool _touring = false;
 
@@ -47,6 +48,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       TourStep(id: 'daily', target: _kDaily, icon: Icons.calendar_month_rounded, title: s.tourDailyT, body: s.tourDailyB),
       TourStep(id: 'learn', target: _kLearn, icon: Icons.school_rounded, title: s.tourLearnT, body: s.tourLearnB),
       TourStep(id: 'gulcin', target: _kGulcin, icon: Icons.local_florist_rounded, title: s.tourGulcinT, body: s.tourGulcinB),
+      TourStep(id: 'challenge', target: _kChallenge, icon: Icons.emoji_events_rounded, title: s.tourChallengeT, body: s.tourChallengeB),
       TourStep(id: 'event', target: _kEvent, icon: Icons.celebration_rounded, title: s.tourEventT, body: s.tourEventB),
       TourStep(id: 'journey', target: _kJourney, icon: Icons.map_rounded, title: s.tourJourneyT, body: s.tourJourneyB),
       TourStep(id: 'profile', target: _kProfile, icon: Icons.person_rounded, title: s.tourProfileT, body: s.tourProfileB),
@@ -185,7 +187,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const BrandLogo(size: 0.72, showSorani: false),
+                  BrandLogo(size: 0.7, only: ref.watch(dialectProvider)),
                   Expanded(
                     child: Stack(
                       children: [
@@ -281,6 +283,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           end: 0,
                           child: Column(
                             children: [
+                              _SideBadge(
+                                key: _kChallenge,
+                                icon: Icons.emoji_events_rounded,
+                                label: s.challenge,
+                                dot: p.challengeAt == 0,
+                                onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const ChallengeScreen())),
+                              ),
                               _SideBadge(
                                 key: _kEvent,
                                 icon: Icons.celebration_rounded,

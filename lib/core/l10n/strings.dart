@@ -318,6 +318,35 @@ class S {
       ? '${author.isEmpty ? '' : '— $author\n'}لە گوڵچنی یاریی پەیڤستان 🌸\n#پەیڤستان #شیعری_کوردی'
       : '${author.isEmpty ? '' : '— $author\n'}Ji Gulçina lîstika Peyvistanê 🌸\n#Peyvistan #HelbestaKurdî';
 
+  // ---------------------------------------------------------------- knowledge challenge
+  String get challenge => _s ? 'پێشبڕکێ' : 'Pêşbazî';
+  String get challengeSub => _s ? 'زانیاریی کوردی و جیهانی' : 'Zanîna kurdî û cîhanî';
+  String get tourChallengeT => _s ? 'پێشبڕکێی زانیاری' : 'Pêşbaziya zanînê';
+  String get tourChallengeB => _s
+      ? 'وتە، شوێن، مێژوو، نووسەر و داهێنان. وەڵامەکە بە بەستنەوەی پیتەکان بنووسە. هەر کاتێک بگەڕێیتەوە لە هەمان شوێن دەست پێ دەکەیتەوە.'
+      : 'Gotin, cih, dîrok, nivîskar û dahênan. Bersivê bi girêdana tîpan binivîse. Her dem tu vegerî, ji heman cihî dest pê dikî.';
+  String challengeStep(int n, int total) => _s ? 'هەنگاوی ${this.n(n)} لە ${this.n(total)}' : 'Gava $n ji $total';
+  String get challengeHow => _s ? 'وەڵامەکە بە بەستنەوەی پیتەکان بنووسە' : 'Bersivê bi girêdana tîpan binivîse';
+  String get didYouKnow => _s ? 'دەتزانی؟' : 'Te dizanî?';
+  String get nextStep => _s ? 'هەنگاوی دواتر' : 'Gava din';
+  String get challengeAllDone => _s ? 'هەموو هەنگاوەکانت تەواو کرد! ئافەرین.' : 'Te hemû gav qedandin! Aferîn.';
+  String get challengeEmpty => _s ? 'پرسیارەکان بەم زووانە دێن.' : 'Pirs di demeke nêzîk de tên.';
+  String get challengeHintCost => _s ? 'هەر یارمەتییەک خەڵاتەکە کەم دەکاتەوە' : 'Her alîkarî xelatê kêm dike';
+  String challengeMilestone(int n) => _s ? '${this.n(n)} هەنگاو! خەڵاتی زیادە' : '$n gav! Xelata zêde';
+  String shareChallenge() =>
+      _s ? 'دەتوانیت وەڵامی ئەم پرسیارە بدەیتەوە؟ 🤔\nلە یاریی پەیڤستان\n#پەیڤستان' : 'Tu dikarî bersiva vê pirsê bidî? 🤔\nJi lîstika Peyvistanê\n#Peyvistan';
+  String challengeCat(String c) => switch (c) {
+    'place' => _s ? 'شوێن' : 'Cih',
+    'history' => _s ? 'مێژوو' : 'Dîrok',
+    'person' => _s ? 'کەسایەتی' : 'Kesayetî',
+    'author' => _s ? 'نووسەر' : 'Nivîskar',
+    'book' => _s ? 'کتێب' : 'Pirtûk',
+    'science' => _s ? 'زانست' : 'Zanist',
+    'nature' => _s ? 'سروشت' : 'Xweza',
+    'quote' => _s ? 'ئەم وتەیە هی کێیە؟' : 'Ev gotin a kê ye?',
+    _ => _s ? 'کەلتوور' : 'Çand',
+  };
+
   // ---------------------------------------------------------------- proverbs & sharing
   String get proverbTitle => _s ? 'پەندی پێشینان' : 'Gotinên pêşiyan';
   String get proverbClue => _s ? 'ڕێنمایی' : 'Nîşan';
