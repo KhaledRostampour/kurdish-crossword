@@ -32,7 +32,8 @@ EN_BAD = re.compile(
 )
 KU_BAD = {
     "kurmanji": re.compile(r"\b(kîr\w*|qûn\w*|gan(an|ê)?|ganîn|qehbe\w*|fahîşe\w*|orispî|s[eê]ks\w*|cinsî|organên cinsî|avis\w*)\b", re.I),
-    "sorani": re.compile(r"(سپێرم|کێر|قوون|گوو|قەحبە|سێکس|جووتبوون|زۆڵ|گەواد|قوز|کوز|سەرەتان)"),
+    # word-start only, so harmless words that merely contain these letters (گووند, گوونی, گووشراو) keep their meaning
+    "sorani": re.compile(r"(?<![\u0600-\u06FF])(سپێرم|کێر|قوون|گوو(?![نشڵر])|قەحبە|سێکس|جووتبوون|زۆڵ|گەواد|قوز|کوز|سەرەتان)"),
 }
 # Plain replacements after the crude senses are gone.
 EN_FIX = {"she-ass": "female donkey", "cock, rooster": "rooster", "bitch (all senses)": "female dog"}
