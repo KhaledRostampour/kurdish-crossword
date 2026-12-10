@@ -263,7 +263,13 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
                 child: Column(
                   children: [
-                    _CatChip(label: s.challengeCat(it.cat), cat: it.cat),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _CatChip(label: s.challengeCat(it.cat), cat: it.cat),
+                        if (it.level.isNotEmpty) ...[const SizedBox(width: 6), _LevelDots(level: it.level, label: _levelLabel(s, it.level))],
+                      ],
+                    ),
                     const SizedBox(height: 8),
                     ConstrainedBox(
                       constraints: BoxConstraints(maxHeight: it.imageAsset != null ? h * 0.14 : h * 0.24),
@@ -307,11 +313,12 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
         child: LayoutBuilder(
           builder: (context, box) {
             const btn = 50.0;
-            const gutter = btn + 22;
-            final size = math.min(math.min(box.maxWidth - 2 * gutter, box.maxHeight * 0.94), 300.0);
+            // as big as fits while the corner buttons stay outside the circle
+            final size = fitWheelSize(box.biggest, btn: btn, max: 330);
             return Stack(
               alignment: Alignment.center,
               children: [
+                SizedBox(width: box.maxWidth, height: box.maxHeight),
                 LetterWheel(
                   key: _wheelKey,
                   letters: _lettersFor(it),
@@ -379,6 +386,22 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                     textAlign: TextAlign.center,
                     style: TextStyle(fontFamily: d.fontFamily, color: Colors.white, fontSize: 15.5, height: 1.45, fontWeight: FontWeight.w600),
                   ),
+                  if (it.info.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Container(height: 1, width: 60, color: Colors.white24),
+                    const SizedBox(height: 8),
+                    Text(
+                      it.info,
+                      textAlign: TextAlign.start,
+                      style: TextStyle(
+                        fontFamily: d.fontFamily,
+                        color: Colors.white.withValues(alpha: 0.88),
+                        fontSize: 14.5,
+                        height: 1.55,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -399,6 +422,46 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
   );
 }
 
+String _levelLabel(S s, String l) => switch (l) {
+  'hard' => s.challengeHard,
+  'medium' => s.challengeMedium,
+  _ => s.challengeEasy,
+};
+
+/// Difficulty: one, two or three dots with a word.
+class _LevelDots extends StatelessWidget {
+  const _LevelDots({required this.level, required this.label});
+  final String level;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final n = switch (level) {
+      'hard' => 3,
+      'medium' => 2,
+      _ => 1,
+    };
+    const c = Color(0xFF8A6A4A);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < 3; i++)
+          Container(
+            width: 6,
+            height: 6,
+            margin: const EdgeInsets.symmetric(horizontal: 1.5),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: i < n ? c : c.withValues(alpha: 0.25)),
+          ),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: const TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w800),
+        ),
+      ],
+    );
+  }
+}
+
 class _CatChip extends StatelessWidget {
   const _CatChip({required this.label, required this.cat});
   final String label;
@@ -413,6 +476,12 @@ class _CatChip extends StatelessWidget {
     'science' => Icons.science_rounded,
     'nature' => Icons.park_rounded,
     'quote' => Icons.format_quote_rounded,
+    'space' => Icons.public_rounded,
+    'body' => Icons.favorite_rounded,
+    'tech' => Icons.lightbulb_rounded,
+    'geo' => Icons.flag_rounded,
+    'food' => Icons.restaurant_rounded,
+    'mind' => Icons.psychology_rounded,
     _ => Icons.auto_awesome_rounded,
   };
 

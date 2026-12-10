@@ -10,7 +10,7 @@ import '../../core/l10n/kurdish_text.dart';
 /// general-knowledge clue) whose one-word answer is spelled on the letter wheel.
 /// Built by tools/challenge/build_challenge.py into assets/data/DIALECT/challenge.json.
 class ChallengeItem {
-  ChallengeItem({required this.id, required this.cat, required this.prompt, required this.answer, this.image, this.fact = ''});
+  ChallengeItem({required this.id, required this.cat, required this.prompt, required this.answer, this.image, this.fact = '', this.info = '', this.level = ''});
 
   factory ChallengeItem.fromJson(Map<String, dynamic> j) => ChallengeItem(
     id: j['id'] as String,
@@ -19,11 +19,13 @@ class ChallengeItem {
     answer: j['a'] as String,
     image: j['img'] as String?,
     fact: j['fact'] as String? ?? '',
+    info: j['info'] as String? ?? '',
+    level: j['lv'] as String? ?? '',
   );
 
   final String id;
 
-  /// place, history, person, author, book, science, culture, nature or quote.
+  /// place, history, person, author, book, science, culture, nature, quote, space, body, tech, geo, food or mind.
   final String cat;
   final String prompt;
 
@@ -35,6 +37,12 @@ class ChallengeItem {
 
   /// A short fact shown once the answer is found.
   final String fact;
+
+  /// A few more sentences of background, shown under the fact.
+  final String info;
+
+  /// easy, medium or hard (empty when unknown).
+  final String level;
 
   List<String> get glyphs => KurdishText.glyphs(answer);
   String? get imageAsset => image == null ? null : 'assets/images/phases/$image.webp';

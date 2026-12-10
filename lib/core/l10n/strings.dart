@@ -214,7 +214,8 @@ class S {
   String get dailyCome => _s ? 'سبەی وەرەوە بۆ پەندێکی نوێ.' : 'Sibê were ji bo gotineke nû.';
 
   // ---- glossary
-  String get kurdishMeaning => _s ? 'واتا بە کوردی' : 'Wate bi kurdî';
+  String get kurdishMeaning => _s ? 'واتا بە سۆرانی' : 'Wate bi kurmancî';
+  String get otherDialectWord => _s ? 'بە کرمانجی' : 'Bi soranî';
   String get englishMeaning => _s ? 'واتا بە ئینگلیزی' : 'Wate bi îngilîzî';
   String get noMeaningYet => _s ? 'هێشتا واتای ئەم وشەیە نەنووسراوە. لە فەرهەنگ بیگەڕێ.' : 'Wateya vê peyvê hêj nehatiye nivîsandin. Di ferhengê de lê bigere.';
   String get openWiktionary => _s ? 'فەرهەنگ (ویکیفەرهەنگ)' : 'Ferheng (Wîkîferheng)';
@@ -328,6 +329,9 @@ class S {
   String challengeStep(int n, int total) => _s ? 'هەنگاوی ${this.n(n)} لە ${this.n(total)}' : 'Gava $n ji $total';
   String get challengeHow => _s ? 'وەڵامەکە بە بەستنەوەی پیتەکان بنووسە' : 'Bersivê bi girêdana tîpan binivîse';
   String get didYouKnow => _s ? 'دەتزانی؟' : 'Te dizanî?';
+  String get challengeEasy => _s ? 'ئاسان' : 'Hêsan';
+  String get challengeMedium => _s ? 'مامناوەند' : 'Navîn';
+  String get challengeHard => _s ? 'قورس' : 'Dijwar';
   String get nextStep => _s ? 'هەنگاوی دواتر' : 'Gava din';
   String get challengeAllDone => _s ? 'هەموو هەنگاوەکانت تەواو کرد! ئافەرین.' : 'Te hemû gav qedandin! Aferîn.';
   String get challengeEmpty => _s ? 'پرسیارەکان بەم زووانە دێن.' : 'Pirs di demeke nêzîk de tên.';
@@ -344,6 +348,12 @@ class S {
     'science' => _s ? 'زانست' : 'Zanist',
     'nature' => _s ? 'سروشت' : 'Xweza',
     'quote' => _s ? 'ئەم وتەیە هی کێیە؟' : 'Ev gotin a kê ye?',
+    'space' => _s ? 'ئاسمان و ئەستێرە' : 'Asîman û stêrk',
+    'body' => _s ? 'لەشی مرۆڤ' : 'Laşê mirov',
+    'tech' => _s ? 'تەکنەلۆژیا و داهێنان' : 'Teknolojî û dahênan',
+    'geo' => _s ? 'وڵات و جوگرافیا' : 'Welat û erdnîgarî',
+    'food' => _s ? 'خواردن و میوە' : 'Xwarin û fêkî',
+    'mind' => _s ? 'دەروون و ڕەفتار' : 'Derûn û tevger',
     _ => _s ? 'کەلتوور' : 'Çand',
   };
 
