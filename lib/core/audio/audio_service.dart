@@ -81,7 +81,7 @@ class AudioService {
 
   /// All effects play at this share of their own volume: players found them too loud next to
   /// the music and the spoken pronunciation clips.
-  static const sfxScale = 0.45;
+  static const sfxScale = 0.3;
 
   Future<void> _play(Sfx s, double volume) async {
     volume *= sfxScale;
@@ -116,7 +116,7 @@ class AudioService {
   }
 
   /// Ascending pentatonic note for the n-th selected wheel letter (1-based).
-  void letterNote(int n) => play(Sfx.values[Sfx.letter1.index + (n - 1).clamp(0, 7)], volume: 0.3);
+  void letterNote(int n) => play(Sfx.values[Sfx.letter1.index + (n - 1).clamp(0, 7)], volume: 0.35);
 
   void haptic([HapticKind kind = HapticKind.selection]) {
     if (!hapticsEnabled || kIsWeb) return;

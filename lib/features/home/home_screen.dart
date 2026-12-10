@@ -67,6 +67,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final shown = await runFeatureTour(context, steps, ref.read(dialectProvider), TourLabels(next: s.tourNext, skip: s.tourSkip, done: s.tourDone));
     _touring = false;
     if (mounted && shown.isNotEmpty) ref.read(userProvider.notifier).update((u) => u.toursSeen.addAll(shown));
+    await _askNotificationsOnce();
+  }
+
+  /// After the first tour, ask once for permission to send the daily reminder (Android 13+).
+  Future<void> _askNotificationsOnce() async {
+    if (!mounted || ref.read(userProvider).notifAsked) return;
+    ref.read(userProvider.notifier).update((u) => u.notifAsked = true);
+    final reminders = ref.read(reminderProvider);
+    await reminders.requestPermission();
+    final u = ref.read(userProvider);
+    await reminders.reschedule(enabled: u.reminder, dialect: ref.read(dialectProvider), playedToday: true);
   }
 
   @override

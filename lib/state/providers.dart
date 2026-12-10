@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/audio/audio_service.dart';
 import '../core/l10n/dialect.dart';
 import '../core/l10n/strings.dart';
+import '../core/notify/reminder_service.dart';
 import '../data/content_repository.dart';
 import '../data/user_data.dart';
 
@@ -16,6 +18,9 @@ final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedEr
 
 /// Overridden in main() with the initialised instance.
 final audioProvider = Provider<AudioService>((ref) => AudioService());
+
+/// Daily reminder notifications.
+final reminderProvider = Provider<ReminderService>((ref) => ReminderService());
 
 final userProvider = NotifierProvider<UserNotifier, UserData>(UserNotifier.new);
 

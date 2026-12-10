@@ -522,7 +522,31 @@ class _CardView extends ConsumerWidget {
           english(card.str('en')),
         ]);
       case 'table':
-        final heads = card.list('heads');
+        // Columns that are empty in every row are left out (they showed as blank strips).
+        final rows = card.rows;
+        final allHeads = card.list('heads');
+        final width = rows.fold<int>(allHeads.length, (m, r) => r.length > m ? r.length : m);
+        final keep = [
+          for (var k = 0; k < width; k++)
+            if (rows.any((r) => k < r.length && r[k].trim().isNotEmpty) || (k < allHeads.length && allHeads[k].trim().isNotEmpty)) k,
+        ];
+        String at(List<String> r, int k) => k < r.length ? r[k] : '';
+        final heads = allHeads.isEmpty ? const <String>[] : [for (final k in keep) at(allHeads, k)];
+        Widget cell(String text, bool main) {
+          final style = main ? AppTheme.title(d, 22, color: AppColors.brown) : ku.copyWith(fontSize: 17, fontWeight: FontWeight.w800);
+          final t = Text(
+            text,
+            textAlign: TextAlign.center,
+            maxLines: text.length <= 16 ? 1 : 3,
+            style: style.copyWith(fontFamily: _fontFor(text)),
+          );
+          // short words never break in the middle: they shrink a little instead
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+            child: text.length <= 16 ? FittedBox(fit: BoxFit.scaleDown, child: t) : t,
+          );
+        }
+
         children.addAll([
           heading(card.str('h')),
           const SizedBox(height: 4),
@@ -546,22 +570,8 @@ class _CardView extends ConsumerWidget {
                       ),
                   ],
                 ),
-              for (final r in card.rows)
-                TableRow(
-                  children: [
-                    for (var k = 0; k < r.length; k++)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 4),
-                        child: Text(
-                          r[k],
-                          textAlign: TextAlign.center,
-                          style: k == 0 || heads.isNotEmpty || r[k].runes.length <= 3
-                              ? AppTheme.title(d, 26, color: AppColors.brown).copyWith(fontFamily: _fontFor(r[k]))
-                              : ku.copyWith(fontSize: 19, fontFamily: _fontFor(r[k])),
-                        ),
-                      ),
-                  ],
-                ),
+              for (final r in rows)
+                TableRow(children: [for (var i = 0; i < keep.length; i++) cell(at(r, keep[i]), i == 0 || (heads.isNotEmpty && at(r, keep[i]).length <= 8))]),
             ],
           ),
         ]);

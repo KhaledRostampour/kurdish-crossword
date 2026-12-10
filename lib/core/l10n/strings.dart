@@ -258,7 +258,7 @@ class S {
   String get lessonLocked => _s ? 'سەرەتا وانەی پێشوو تەواو بکە' : 'Pêşî dersa berê biqedîne';
   String get courseDone => _s ? 'هەموو وانەکانت تەواو کرد! دەستخۆش' : 'Te hemû ders qedandin! Destxweş';
   String get example => _s ? 'نموونە' : 'Mînak';
-  String get otherScript => _s ? 'بە لاتینی' : 'Bi tîpên Erebî';
+  String get otherScript => _s ? 'بە لاتینی' : 'Bi tîpên Soranî';
   String get letterShapes => _s ? 'شێوەکانی پیتەکە' : 'Tîpa mezin û biçûk';
   String get joinsNoNext => _s ? 'بە پیتی دواتر نالکێت' : '';
   String shareLesson(String title) => _s
@@ -331,7 +331,9 @@ class S {
   String get earlierProverbs => _s ? 'پەندی ڕۆژانی پێشوو' : 'Gotinên rojên berê';
   String get today => _s ? 'ئەمڕۆ' : 'Îro';
   String get dailyAllDone => _s ? 'هەردوو پەندی ئەمڕۆت دۆزییەوە!' : 'Te herdu gotinên îro dîtin!';
-  String get archiveHint => _s ? 'بۆ پەندە کۆنەکان، ڕۆژێک لە ڕۆژژمێرەکە هەڵبژێرە.' : 'Ji bo gotinên berê, rojekê di salnameyê de hilbijêre.';
+  String get archiveHint => _s
+      ? 'پەندەکانی ئەمڕۆ بدۆزەرەوە. ئەو ڕۆژانەی پێشتر دۆزیوتەوە لە ڕۆژژمێرەکەدا دەتوانیت دووبارە بیانبینیتەوە.'
+      : 'Gotinên îro bibîne. Rojên ku te berê dîtine, dikarî di salnameyê de dîsa bibînî.';
   String get seeProverb => _s ? 'پەندی ئەمڕۆ ببینە' : 'Gotina îro bibîne';
   String get askFriends => _s ? 'پرسیار لە هاوڕێکانت بکە' : 'Ji hevalan bipirse';
   String get captionCopied => _s ? 'نووسینەکە کۆپی کرا، دەتوانیت لە پۆستەکەتدا دایبنێیت' : 'Nivîs hat kopîkirin, tu dikarî di posta xwe de bi kar bînî';

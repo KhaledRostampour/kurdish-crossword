@@ -54,7 +54,7 @@ class DialectSelectScreen extends ConsumerWidget {
                   const Spacer(),
                   _DialectCard(
                     title: 'سۆرانی',
-                    subtitle: 'کوردیی ناوەندی • ئەلفوبێی عەرەبی',
+                    subtitle: 'کوردیی ناوەندی • لە ڕاستەوە بۆ چەپ',
                     hint: 'لە ڕاستەوە بۆ چەپ',
                     sample: 'کوردستان',
                     rtl: true,

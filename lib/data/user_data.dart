@@ -114,7 +114,9 @@ class UserData {
       ..music = j['music'] as bool? ?? true
       ..musicTrack = j['musicTrack'] as String? ?? 'auto'
       ..haptics = j['haptics'] as bool? ?? true
-      ..reminder = j['reminder'] as bool? ?? false
+      // reminders are on by default; before v2 the switch defaulted to off and nobody turned it on
+      ..reminder = j['reminderV2'] == true ? (j['reminder'] as bool? ?? true) : true
+      ..notifAsked = j['notifAsked'] as bool? ?? false
       ..nickname = j['nickname'] as String?
       ..avatar = j['avatar'] as int? ?? 0
       ..welcomeClaimed = j['welcomeClaimed'] as bool? ?? false
@@ -155,7 +157,10 @@ class UserData {
   /// Background music: 'auto' (follows the place's category) or a track id from AudioService.tracks.
   String musicTrack = 'auto';
   bool haptics = true;
-  bool reminder = false;
+  bool reminder = true;
+
+  /// The notification permission prompt was shown once (Android 13+).
+  bool notifAsked = false;
   String? nickname;
   int avatar = 0;
   bool welcomeClaimed = false;
@@ -205,6 +210,8 @@ class UserData {
     'musicTrack': musicTrack,
     'haptics': haptics,
     'reminder': reminder,
+    'reminderV2': true,
+    'notifAsked': notifAsked,
     'nickname': nickname,
     'avatar': avatar,
     'welcomeClaimed': welcomeClaimed,
