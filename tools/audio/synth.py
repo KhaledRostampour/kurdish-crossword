@@ -152,12 +152,15 @@ def mix_len(d):
 # ------------------------------------------------------------------ sfx
 def build_sfx():
     SFX.mkdir(parents=True, exist_ok=True)
-    x = t(0.08)
-    write_wav("tap", bp(noise(0.08), 1500, 4000) * np.exp(-x * 80) + 0.6 * np.sin(2 * np.pi * 900 * x) * np.exp(-x * 60), 0.55)
+    # Tap and letter notes are heard hundreds of times: pure, rounded tones with no noise
+    # burst and no bright overtones (players found the plucked/bell versions harsh).
+    x = t(0.09)
+    write_wav("tap", lp(np.sin(2 * np.pi * 660 * x) * np.exp(-x * 55) * env(len(x), a=0.004, decay=0), 2500), 0.35)
 
     for i, f in enumerate(KURD):
-        s = pluck(f * 2, 0.9) + 0.18 * bell(f * 4, 0.9, 6)
-        write_wav(f"letter_{i + 1}", reverb(s, 0.8, 0.18), 0.7)
+        x = t(0.7)
+        s = (np.sin(2 * np.pi * f * x) + 0.25 * np.sin(2 * np.pi * f * 2 * x) * np.exp(-x * 6)) * env(len(x), a=0.008, decay=5.5)
+        write_wav(f"letter_{i + 1}", lp(reverb(s, 0.6, 0.12), 3000), 0.45)
 
     s = mix_len(0.4)
     place(s, pluck(KURD[3], 0.35), 0)

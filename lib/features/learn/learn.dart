@@ -10,7 +10,18 @@ import '../../core/l10n/kurdish_text.dart';
 /// One "Learn Kurdish" lesson: teaching cards, then letter-wheel practice.
 /// Built by tools/learn/build_learn.py into assets/data/DIALECT/learn.json.
 class Lesson {
-  Lesson({required this.id, required this.icon, required this.title, required this.titleEn, required this.review, required this.cards, required this.practice});
+  Lesson({
+    required this.id,
+    required this.icon,
+    required this.title,
+    required this.titleEn,
+    required this.review,
+    required this.cards,
+    required this.practice,
+    this.unit = '',
+    this.unitTitle = '',
+    this.unitEn = '',
+  });
 
   factory Lesson.fromJson(Map<String, dynamic> j) => Lesson(
     id: j['id'] as String,
@@ -18,6 +29,9 @@ class Lesson {
     title: j['title'] as String,
     titleEn: j['titleEn'] as String,
     review: j['review'] as bool? ?? false,
+    unit: j['unit'] as String? ?? '',
+    unitTitle: j['unitTitle'] as String? ?? '',
+    unitEn: j['unitEn'] as String? ?? '',
     cards: [for (final c in j['cards'] as List) LessonCard(c as Map<String, dynamic>)],
     practice: [for (final p in j['practice'] as List) PracticeWord.fromJson(p as Map<String, dynamic>)],
   );
@@ -29,6 +43,11 @@ class Lesson {
 
   /// Review lessons hide the word and give only its meaning.
   final bool review;
+
+  /// Unit the lesson belongs to (letters, nouns, verbs…), with its title for headers.
+  final String unit;
+  final String unitTitle;
+  final String unitEn;
   final List<LessonCard> cards;
   final List<PracticeWord> practice;
 
@@ -41,6 +60,27 @@ class Lesson {
     'sync_alt' => Icons.sync_alt_rounded,
     'forum' => Icons.forum_rounded,
     'emoji_events' => Icons.emoji_events_rounded,
+    'label' => Icons.label_rounded,
+    'filter_none' => Icons.filter_none_rounded,
+    'pin' => Icons.pin_rounded,
+    'palette' => Icons.palette_rounded,
+    'family_restroom' => Icons.family_restroom_rounded,
+    'calendar_month' => Icons.calendar_month_rounded,
+    'people' => Icons.people_rounded,
+    'badge' => Icons.badge_rounded,
+    'back_hand' => Icons.back_hand_rounded,
+    'auto_awesome' => Icons.auto_awesome_rounded,
+    'leaderboard' => Icons.leaderboard_rounded,
+    'directions_run' => Icons.directions_run_rounded,
+    'do_not_disturb_on' => Icons.do_not_disturb_on_rounded,
+    'history' => Icons.history_rounded,
+    'restaurant' => Icons.restaurant_rounded,
+    'favorite' => Icons.favorite_rounded,
+    'campaign' => Icons.campaign_rounded,
+    'help' => Icons.help_rounded,
+    'place' => Icons.place_rounded,
+    'emoji_objects' => Icons.emoji_objects_rounded,
+    'update' => Icons.update_rounded,
     _ => Icons.school_rounded,
   };
 }
@@ -65,8 +105,10 @@ class PracticeWord {
   final String word;
   final String en;
 
-  /// The sentence the word comes from, for sentence lessons.
+  /// The sentence the word comes from. With ___ it is a fill-in-the-blank: the word stays hidden.
   final String? context;
+
+  bool get isBlank => context?.contains('___') ?? false;
 
   List<String> get glyphs => KurdishText.glyphs(word);
 }
@@ -89,3 +131,40 @@ List<String> soraniForms(String g) {
 
 /// A lesson is open once the one before it is finished.
 bool lessonUnlocked(List<Lesson> all, int i, Set<String> done) => i == 0 || done.contains(all[i - 1].id) || done.contains(all[i].id);
+
+/// Pronunciation clips bundled under assets/audio/learn/ (Lingua Libre recordings, CC BY-SA).
+final voiceClipsProvider = FutureProvider<Set<String>>((ref) async {
+  try {
+    final m = await AssetManifest.loadFromAssetBundle(rootBundle);
+    return {
+      for (final a in m.listAssets())
+        if (a.startsWith('assets/audio/learn/')) a.substring('assets/'.length),
+    };
+  } catch (_) {
+    return {};
+  }
+});
+
+/// The recorded Kurmanji letter that matches a Sorani letter's sound.
+const _soraniSound = {
+  'ا': 'a', 'ە': 'e', 'ێ': 'ê', 'ۆ': 'o', 'و': 'u', 'ی': 'î', 'ب': 'b', 'پ': 'p', 'ت': 't', 'ن': 'n', 'م': 'm', //
+  'د': 'd', 'ر': 'r', 'ڕ': 'r_heavy', 'ز': 'z', 'ژ': 'j', 'س': 's', 'ش': 'ş', 'ک': 'k', 'گ': 'g', 'ق': 'q', //
+  'ف': 'f', 'ڤ': 'v', 'ل': 'l', 'ڵ': 'l_heavy', 'ھ': 'h', 'ج': 'c', 'چ': 'ç', 'خ': 'x', 'غ': 'x_heavy', 'ح': 'h_heavy',
+};
+
+/// Clip for a letter card, or null when none is bundled.
+String? letterClip(String g, Dialect d, Set<String> clips) {
+  final key = d == Dialect.sorani ? _soraniSound[g] : KurdishText.display(g, d);
+  final path = 'audio/learn/letters/$key.ogg';
+  return key != null && clips.contains(path) ? path : null;
+}
+
+/// Clip for a word (Kurmanji recordings only), or null.
+String? wordClip(String word, Dialect d, Set<String> clips) {
+  final path = d == Dialect.kurmanji ? 'audio/learn/kmr/${KurdishText.display(word, d)}.ogg' : 'audio/learn/ckb/${soraniClipName(word)}.ogg';
+  return clips.contains(path) ? path : null;
+}
+
+/// Sorani clip file name: prose letters (ه not ھ, ی, ک), no ZWNJ or tatweel, _ for spaces.
+String soraniClipName(String word) =>
+    word.trim().replaceAll('ھ', 'ه').replaceAll('ي', 'ی').replaceAll('ك', 'ک').replaceAll(RegExp('[\u200C\u0640]'), '').replaceAll(RegExp(r'\s+'), '_');

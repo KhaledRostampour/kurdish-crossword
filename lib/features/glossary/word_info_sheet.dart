@@ -9,6 +9,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../state/providers.dart';
+import '../learn/learn.dart';
 import 'glossary.dart';
 
 String learnKey(Dialect d, String word) => '${d.name}:$word';
@@ -67,6 +68,11 @@ class _WordInfo extends ConsumerWidget {
                         Expanded(
                           child: Text(KurdishText.titleCase(word, d), style: AppTheme.title(d, 34, color: AppColors.brown)),
                         ),
+                        if (wordClip(word, d, ref.watch(voiceClipsProvider).value ?? const {}) case final clip?)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 8),
+                            child: RoundButton(icon: Icons.volume_up_rounded, size: 36, onTap: () => ref.read(audioProvider).playVoice(clip)),
+                          ),
                         RoundButton(icon: Icons.close_rounded, size: 36, iconColor: AppColors.brown, onTap: () => Navigator.of(context).pop()),
                       ],
                     ),

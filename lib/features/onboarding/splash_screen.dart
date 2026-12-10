@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+
+import '../../core/l10n/dialect.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/game_icons.dart';
 import '../../core/widgets/ui_kit.dart';
 import '../../state/providers.dart';
 import '../home/home_screen.dart';
@@ -93,82 +95,39 @@ class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerPr
   }
 }
 
-/// Bilingual brand lockup: 21-ray sun + "Peyvistan / پەیڤستان".
+/// Brand lockup: the word-wheel mark (پ ە ی ڤ joined on a wheel, tools/art/icon.py)
+/// over the name. With [only] set, just that dialect's spelling of the name is shown.
 class BrandLogo extends StatelessWidget {
-  const BrandLogo({super.key, this.size = 1, this.showSorani = true});
+  const BrandLogo({super.key, this.size = 1, this.only});
   final double size;
-  final bool showSorani;
+  final Dialect? only;
   @override
   Widget build(BuildContext context) {
+    const shadow = [Shadow(color: Color(0xAA000000), blurRadius: 12, offset: Offset(0, 3))];
+    final sorani = Text(
+      'پەیڤستان',
+      textDirection: TextDirection.rtl,
+      style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 44 * size, height: 1.25, fontWeight: FontWeight.w900, color: Colors.white, shadows: shadow),
+    );
+    final latin = Text(
+      'Peyvistan',
+      style: TextStyle(
+        fontFamily: 'Nunito',
+        fontSize: (only == null ? 24 : 44) * size,
+        height: 1.15,
+        fontWeight: FontWeight.w900,
+        color: only == null ? const Color(0xFFFFE08A) : Colors.white,
+        letterSpacing: only == null ? 2 : 1,
+        shadows: shadow,
+      ),
+    );
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const _SpinningSun(size: 92),
-        const SizedBox(height: 6),
-        Text(
-          'Peyvistan',
-          style: TextStyle(
-            fontFamily: 'Nunito',
-            fontSize: 50 * size,
-            fontWeight: FontWeight.w900,
-            color: Colors.white,
-            letterSpacing: 1,
-            shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 14, offset: Offset(0, 3))],
-          ),
-        ),
-        if (showSorani)
-          Text(
-            'پەیڤستان',
-            textDirection: TextDirection.rtl,
-            style: TextStyle(
-              fontFamily: 'Vazirmatn',
-              fontSize: 30 * size,
-              fontWeight: FontWeight.w800,
-              color: const Color(0xFFFFE08A),
-              shadows: const [Shadow(color: Color(0xAA000000), blurRadius: 10)],
-            ),
-          ),
+        Image.asset('assets/images/ui/logo_mark.png', width: 118 * size, height: 118 * size, filterQuality: FilterQuality.medium),
+        if (only != Dialect.kurmanji) sorani,
+        if (only != Dialect.sorani) latin,
       ],
     );
   }
-}
-
-class _SpinningSun extends StatefulWidget {
-  const _SpinningSun({required this.size});
-  final double size;
-  @override
-  State<_SpinningSun> createState() => _SpinningSunState();
-}
-
-class _SpinningSunState extends State<_SpinningSun> {
-  // One turn per 40 s is ~9° a second: 10 updates a second look the same as 60-120 and
-  // keep the home screen from redrawing non-stop (it sat at ~80% CPU when idle).
-  // Updates pause while the screen is covered.
-  final _turn = ValueNotifier<double>(0);
-
-  void _onTick() {
-    if (!mounted || !TickerMode.valuesOf(context).enabled) return;
-    _turn.value = (_turn.value + 1 / (40 * AmbientClock.fps)) % 1.0;
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    AmbientClock.instance.addListener(_onTick); // shared with the motes: they redraw together
-  }
-
-  @override
-  void dispose() {
-    AmbientClock.instance.removeListener(_onTick);
-    _turn.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => RepaintBoundary(
-    child: ValueListenableBuilder<double>(
-      valueListenable: _turn,
-      builder: (_, t, __) => SunMark(size: widget.size, rotation: t * 6.283),
-    ),
-  );
 }

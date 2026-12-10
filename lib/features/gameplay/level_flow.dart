@@ -25,6 +25,8 @@ class Economy {
   static const dailyReward = 25;
   static const proverbReward = 40;
   static const lessonReward = 25;
+  static const challengeReward = 10;
+  static const challengeMilestone = 50;
   static const mysteryBoxHours = 3;
   static const mysteryOpenGemCost = 4;
   static const dailyPuzzleUnlock = 5;

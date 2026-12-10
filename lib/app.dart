@@ -16,6 +16,13 @@ class _PeyvistanAppState extends ConsumerState<PeyvistanApp> with WidgetsBinding
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _rearmReminders());
+  }
+
+  /// Opening the app counts as playing today: the next reminder is tomorrow evening.
+  void _rearmReminders() {
+    final u = ref.read(userProvider);
+    ref.read(reminderProvider).reschedule(enabled: u.reminder, dialect: ref.read(dialectProvider), playedToday: true);
   }
 
   @override
@@ -29,6 +36,7 @@ class _PeyvistanAppState extends ConsumerState<PeyvistanApp> with WidgetsBinding
     final audio = ref.read(audioProvider);
     if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
       audio.pauseAll();
+      _rearmReminders();
     } else if (state == AppLifecycleState.resumed) {
       audio.resumeAll();
     }

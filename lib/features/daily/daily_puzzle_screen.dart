@@ -37,13 +37,58 @@ class _DailyPuzzleScreenState extends ConsumerState<DailyPuzzleScreen> {
   static DateTime _dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
   DateTime get _oldest => _today.subtract(const Duration(days: proverbArchiveDays));
 
-  Future<void> _open(int slot) async {
+  /// A solved proverb is shown, not replayed: its text and meaning in a card.
+  Future<void> _showSolved(int slot) async {
     final d = ref.read(dialectProvider);
     final s = ref.read(stringsProvider);
     final all = await ref.read(proverbsProvider(d).future);
     if (!mounted || all.isEmpty) return;
+    final pr = proverbFor(all, _selected, slot);
+    await showDialog<void>(
+      context: context,
+      builder: (_) => Directionality(
+        textDirection: d.textDirection,
+        child: Dialog(
+          backgroundColor: AppColors.cream,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.card)),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 22, 22, 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.check_circle_rounded, color: AppColors.emerald, size: 40),
+                const SizedBox(height: 10),
+                Text(
+                  pr.text,
+                  textAlign: TextAlign.center,
+                  style: AppTheme.title(d, 22, color: AppColors.brown),
+                ),
+                const SizedBox(height: 12),
+                Text(
+                  pr.clue,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: AppColors.brownSoft, fontSize: 15, height: 1.5, fontWeight: FontWeight.w700),
+                ),
+                const SizedBox(height: 16),
+                GlossyButton(label: s.close, kind: ButtonKind.primary, onTap: () => Navigator.of(context).pop()),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _open(int slot) async {
+    final d = ref.read(dialectProvider);
+    final s = ref.read(stringsProvider);
     final isToday = _selected == _today;
     final day = dayKey(_selected);
+    // solved: show the result; earlier days that were never solved stay closed
+    if (ref.read(userProvider).prog(d).proverbsSolved.contains(proverbKey(day, slot))) return _showSolved(slot);
+    if (!isToday) return;
+    final all = await ref.read(proverbsProvider(d).future);
+    if (!mounted || all.isEmpty) return;
     final before = ref.read(userProvider).prog(d).dailyDates.contains(dayKey(_today));
     final cont = await Navigator.of(context).push<bool>(
       FadeScaleRoute(
@@ -158,7 +203,8 @@ class _DailyPuzzleScreenState extends ConsumerState<DailyPuzzleScreen> {
                         for (var day = 1; day <= daysInMonth; day++)
                           () {
                             final date = DateTime(_month.year, _month.month, day);
-                            final playable = unlocked && !date.isAfter(_today) && !date.isBefore(_oldest);
+                            // today, or an earlier day the player solved (to see it again)
+                            final playable = unlocked && (date == _today || (!date.isAfter(_today) && !date.isBefore(_oldest) && solvedOn(date) > 0));
                             return _DayCell(
                               day: day,
                               solved: solvedOn(date),
@@ -203,6 +249,7 @@ class _DailyPuzzleScreenState extends ConsumerState<DailyPuzzleScreen> {
                           child: _ProverbTile(
                             label: s.proverbNumber(k + 1),
                             solved: p.proverbsSolved.contains(proverbKey(dayKey(_selected), k)),
+                            locked: !isToday && !p.proverbsSolved.contains(proverbKey(dayKey(_selected), k)),
                             reward: reward,
                             onTap: () => _open(k),
                           ),
@@ -266,45 +313,57 @@ class _MonthArrow extends StatelessWidget {
 }
 
 class _ProverbTile extends ConsumerWidget {
-  const _ProverbTile({required this.label, required this.solved, required this.reward, required this.onTap});
+  const _ProverbTile({required this.label, required this.solved, required this.reward, required this.onTap, this.locked = false});
   final String label;
   final bool solved;
+
+  /// An earlier day's proverb that was not solved then: it can't be played later.
+  final bool locked;
   final int reward;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final d = ref.watch(dialectProvider);
-    return Pressable(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-        decoration: BoxDecoration(
-          color: solved ? AppColors.emerald.withValues(alpha: 0.18) : AppColors.cream,
-          borderRadius: BorderRadius.circular(AppRadius.card),
-          border: Border.all(color: solved ? AppColors.emerald : AppColors.gold, width: 2.5),
-          boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 10, offset: Offset(0, 5))],
-        ),
-        child: Column(
-          children: [
-            Icon(solved ? Icons.check_circle_rounded : Icons.format_quote_rounded, size: 34, color: solved ? AppColors.emerald : AppColors.goldDeep),
-            const SizedBox(height: 4),
-            Text(label, style: AppText.cardTitle.copyWith(color: solved ? Colors.white : AppColors.brown)),
-            const SizedBox(height: 4),
-            if (!solved)
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const StarIcon(size: 18),
-                  const SizedBox(width: 4),
-                  Text(
-                    '+${KurdishText.number(reward, d)}',
-                    style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900),
-                  ),
-                ],
-              )
-            else
-              const Icon(Icons.visibility_rounded, size: 18, color: Colors.white70),
-          ],
+    return Opacity(
+      opacity: locked ? 0.5 : 1,
+      child: Pressable(
+        onTap: locked ? null : onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+          decoration: BoxDecoration(
+            color: solved ? AppColors.emerald.withValues(alpha: 0.18) : AppColors.cream,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            border: Border.all(color: solved ? AppColors.emerald : AppColors.gold, width: 2.5),
+            boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 10, offset: Offset(0, 5))],
+          ),
+          child: Column(
+            children: [
+              Icon(
+                solved ? Icons.check_circle_rounded : (locked ? Icons.lock_rounded : Icons.format_quote_rounded),
+                size: 34,
+                color: solved ? AppColors.emerald : AppColors.goldDeep,
+              ),
+              const SizedBox(height: 4),
+              Text(label, style: AppText.cardTitle.copyWith(color: solved ? Colors.white : AppColors.brown)),
+              const SizedBox(height: 4),
+              if (locked)
+                const SizedBox(height: 18)
+              else if (!solved)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const StarIcon(size: 18),
+                    const SizedBox(width: 4),
+                    Text(
+                      '+${KurdishText.number(reward, d)}',
+                      style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w900),
+                    ),
+                  ],
+                )
+              else
+                const Icon(Icons.visibility_rounded, size: 18, color: Colors.white70),
+            ],
+          ),
         ),
       ),
     );

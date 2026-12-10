@@ -1,4 +1,5 @@
-"""Peyvistan app icon: Kurdish sun over a letter tile. Writes all platform sizes."""
+"""Peyvistan app icon: a Kurdish word wheel spelling پەیڤ with the name پەیڤستان. Writes all platform sizes
+and the in-app mark (assets/images/ui/logo_mark.png, no background or name)."""
 import json, math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -11,47 +12,95 @@ def lin(c1, c2, t):
     return tuple(int(a + (b - a) * t) for a, b in zip(c1, c2))
 
 
-def make(full_bleed=True):
-    img = Image.new("RGBA", (S, S))
-    px = img.load()
-    top, bot = (23, 140, 90), (8, 66, 52)
-    for y in range(S):
-        for x in range(S):
-            d = math.hypot(x - S / 2, y - S * 0.42) / (S * 0.75)
-            px[x, y] = lin(top, bot, min(1, d)) + (255,)
-    d = ImageDraw.Draw(img)
-    cx, cy = S / 2, S * 0.44
-    # 21-ray sun
-    for i in range(21):
-        a = -math.pi / 2 + i * 2 * math.pi / 21
-        w = 0.075
-        p = [(cx + math.cos(a - w) * 250, cy + math.sin(a - w) * 250),
-             (cx + math.cos(a) * 430, cy + math.sin(a) * 430),
-             (cx + math.cos(a + w) * 250, cy + math.sin(a + w) * 250)]
-        d.polygon(p, fill=(245, 184, 61, 255))
-    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(glow).ellipse([cx - 300, cy - 300, cx + 300, cy + 300], fill=(255, 220, 120, 150))
-    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(60)))
-    d = ImageDraw.Draw(img)
-    d.ellipse([cx - 270, cy - 270, cx + 270, cy + 270], fill=(245, 184, 61, 255))
-    # tile with shadow
-    sh = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(sh).rounded_rectangle([262, 312, 762, 812], 90, fill=(0, 0, 0, 120))
-    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(24)))
-    d = ImageDraw.Draw(img)
-    d.rounded_rectangle([262, 282, 762, 782], 90, fill=(217, 137, 26, 255))
-    d.rounded_rectangle([262, 262, 762, 752], 90, fill=(255, 252, 245, 255))
-    font = ImageFont.truetype(str(ROOT / "assets/fonts/Vazirmatn-Variable.ttf"), 430)
+FONT = ROOT / "assets/fonts/Vazirmatn-Variable.ttf"
+
+
+def vfont(size, weight=900):
+    f = ImageFont.truetype(str(FONT), size)
     try:
-        font.set_variation_by_axes([900])
+        f.set_variation_by_axes([weight])
     except Exception:
         pass
-    d.text((S / 2, 490), "پ", font=font, fill=(90, 58, 27, 255), anchor="mm")
-    # kilim band at bottom
-    for i in range(0, S, 64):
-        d.polygon([(i, S), (i + 32, S - 56), (i + 64, S)], fill=(224, 72, 62, 255))
-        d.polygon([(i + 16, S), (i + 32, S - 26), (i + 48, S)], fill=(255, 246, 227, 255))
+    return f
+
+
+def wheel_mark(s=S, wordmark=True, bg=True):
+    """Word-wheel mark: the letters of پەیڤ around a cream wheel, joined by a gold swipe path
+    (the way the game is played), with the name پەیڤستان on a ribbon underneath."""
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    k = s / S
+    cx, cy = s / 2, s * (0.405 if wordmark else 0.5)
+    if bg:
+        px = img.load()
+        inner, outer = (31, 122, 112), (12, 38, 58)
+        for y in range(s):
+            for x in range(s):
+                d = math.hypot(x - cx, y - cy) / (s * 0.78)
+                px[x, y] = lin(inner, outer, min(1, d) ** 1.2) + (255,)
+        rays = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(rays)
+        for i in range(21):
+            a = -math.pi / 2 + i * 2 * math.pi / 21
+            w = 0.06
+            rd.polygon([(cx + math.cos(a - w) * 330 * k, cy + math.sin(a - w) * 330 * k), (cx + math.cos(a) * 720 * k, cy + math.sin(a) * 720 * k),
+                        (cx + math.cos(a + w) * 330 * k, cy + math.sin(a + w) * 330 * k)], fill=(255, 205, 90, 46))
+        img = Image.alpha_composite(img, rays.filter(ImageFilter.GaussianBlur(6 * k)))
+    R = (300 if wordmark else 340) * k
+    # wheel shadow, gold rim, cream face
+    sh = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).ellipse([cx - R, cy - R + 26 * k, cx + R, cy + R + 26 * k], fill=(0, 0, 0, 120))
+    img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(26 * k)))
+    d = ImageDraw.Draw(img)
+    d.ellipse([cx - R - 14 * k, cy - R - 14 * k, cx + R + 14 * k, cy + R + 14 * k], fill=(240, 176, 58, 255))
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(255, 248, 232, 255))
+    glow = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([cx - R * 0.8, cy - R * 0.85, cx + R * 0.5, cy - R * 0.1], fill=(255, 255, 255, 120))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(40 * k)))
+    d = ImageDraw.Draw(img)
+    # پ ە ی ڤ, read right to left: start upper right, swing down and round to upper left
+    letters = ["پ", "ە", "ی", "ڤ"]
+    angles = [-40, 40, 140, 220]
+    r = R * 0.62
+    pts = [(cx + math.cos(math.radians(a)) * r, cy + math.sin(math.radians(a)) * r) for a in angles]
+    path = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(path)
+    pd.line(pts, fill=(226, 120, 34, 255), width=int(54 * k), joint="curve")
+    for x, y in pts:
+        pd.ellipse([x - 27 * k, y - 27 * k, x + 27 * k, y + 27 * k], fill=(226, 120, 34, 255))
+    img = Image.alpha_composite(img, path)
+    d = ImageDraw.Draw(img)
+    font = vfont(int(R * 0.43))
+    for (x, y), ch in zip(pts, letters):
+        d.ellipse([x - R * 0.28, y - R * 0.28, x + R * 0.28, y + R * 0.28], fill=(232, 128, 38, 255))
+        d.ellipse([x - R * 0.255, y - R * 0.255, x + R * 0.255, y + R * 0.255], fill=(246, 160, 52, 255))
+        d.text((x, y + 4 * k), ch, font=font, fill=(255, 255, 255, 255), anchor="mm")
+    # small sun in the hub
+    hub = R * 0.19
+    for i in range(21):
+        a = -math.pi / 2 + i * 2 * math.pi / 21
+        w = 0.11
+        d.polygon([(cx + math.cos(a - w) * hub, cy + math.sin(a - w) * hub), (cx + math.cos(a) * hub * 1.55, cy + math.sin(a) * hub * 1.55),
+                   (cx + math.cos(a + w) * hub, cy + math.sin(a + w) * hub)], fill=(240, 176, 58, 255))
+    d.ellipse([cx - hub, cy - hub, cx + hub, cy + hub], fill=(240, 176, 58, 255))
+    if wordmark:
+        wf = vfont(int(128 * k))
+        word = "پەیڤستان"
+        bx, by = cx, s * 0.835
+        box = d.textbbox((bx, by), word, font=wf, anchor="mm", direction="rtl", language="ckb")
+        pad_x, pad_y = 40 * k, 12 * k
+        rb = [box[0] - pad_x, box[1] - pad_y, box[2] + pad_x, box[3] + pad_y]
+        sh = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle([rb[0], rb[1] + 16 * k, rb[2], rb[3] + 16 * k], 60 * k, fill=(0, 0, 0, 130))
+        img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(16 * k)))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle(rb, 60 * k, fill=(196, 58, 50, 255))
+        d.rounded_rectangle([rb[0] + 8 * k, rb[1] + 8 * k, rb[2] - 8 * k, rb[3] - 8 * k], 52 * k, outline=(255, 214, 120, 255), width=int(5 * k))
+        d.text((bx, by + 4 * k), word, font=wf, fill=(255, 250, 238, 255), anchor="mm", direction="rtl", language="ckb")
     return img
+
+
+def make(full_bleed=True):
+    return wheel_mark()
 
 
 def main():
@@ -59,6 +108,7 @@ def main():
     out = ROOT / "assets/icon"
     out.mkdir(parents=True, exist_ok=True)
     icon.save(out / "icon.png")
+    wheel_mark(512, wordmark=False, bg=False).save(ROOT / "assets/images/ui/logo_mark.png", optimize=True)
     rgb = icon.convert("RGB")
     # Android
     for name, sz in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():

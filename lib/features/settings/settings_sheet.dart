@@ -152,7 +152,12 @@ class _Settings extends ConsumerWidget {
                   audio.hapticsEnabled = v;
                   n.update((u) => u.haptics = v);
                 }),
-                toggle(Icons.notifications_active_rounded, s.dailyReminder, u.reminder, (v) => n.update((u) => u.reminder = v)),
+                toggle(Icons.notifications_active_rounded, s.dailyReminder, u.reminder, (v) async {
+                  n.update((u) => u.reminder = v);
+                  final r = ref.read(reminderProvider);
+                  if (v) await r.requestPermission();
+                  await r.reschedule(enabled: v, dialect: ref.read(dialectProvider), playedToday: true);
+                }),
                 const SizedBox(height: 8),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
