@@ -269,7 +269,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                       constraints: BoxConstraints(maxHeight: it.imageAsset != null ? h * 0.14 : h * 0.24),
                       child: SingleChildScrollView(
                         child: Text(
-                          quote ? '«${it.prompt}»' : it.prompt,
+                          it.prompt,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontFamily: d.fontFamily,

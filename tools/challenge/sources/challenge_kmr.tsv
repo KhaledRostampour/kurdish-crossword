@@ -1,0 +1,341 @@
+id	cat	prompt	answer	image	fact	source_url
+c001	place	Kelehek kevn li ser girekî di navenda kîjan bajarî de ye û di lîsteya mîrateya cîhanî ya UNESCOyê de ye?	Hewlêr	phase_01_erbil_citadel	Keleha Hewlêrê di sala 2014an de ket lîsteya mîrateya cîhanî ya UNESCOyê.	https://en.wikipedia.org/wiki/Erbil_Citadel
+c002	place	Sûrên kevirên reş û Baxçeyên Hewselê yên kîjan bajarî ne?	Amed	phase_02_amed_fortress	Sûrên Amedê û Baxçeyên Hewselê di sala 2015an de bûn mîrateya cîhanî.	https://en.wikipedia.org/wiki/Diyarbakır_Fortress
+c003	nature	Kîjan rêzeçiyayê mezin di nav Rojhilat û Başûrê Kurdistanê re dirêj dibe?	Zagros	phase_07_zagros	Rêzeçiyayên Zagrosê nêzî 1600 kîlometre dirêj in.	https://en.wikipedia.org/wiki/Zagros_Mountains
+c004	nature	Gola herî mezin a Kurdistanê ku ava wê şor e û Girava Axtamarê tê de ye, navê wê çi ye?	Wan	phase_08_lake_van	Gola Wanê gola herî mezin a sodayî ya cîhanê ye.	https://en.wikipedia.org/wiki/Lake_Van
+c005	nature	Çiyayê herî bilind ê herêmê ku serê wî her dem bi berfê ye, bi kurdî jê re çi tê gotin?	Agirî	phase_09_ararat	Çiyayê Agirî nêzî 5137 metre bilind e.	https://en.wikipedia.org/wiki/Mount_Ararat
+c006	place	Kîjan bajar di sala 1784an de ji aliyê Îbrahîm Paşayê Baban ve hat avakirin û Çiyayê Goyjeyê li hember wê ye?	Silêmanî	phase_13_sulaymaniyah	Silêmanî paytexta Mîrîtiya Babanan bû.	https://en.wikipedia.org/wiki/Sulaymaniyah
+c007	author	Nivîserê destana «Mem û Zîn» kî ye?	Xanî	phase_19_ehmede_xani	Ehmedê Xanî «Mem û Zîn» di sala 1692an de qedand.	https://en.wikipedia.org/wiki/Ahmad_Khani
+c008	culture	Navê cejna sersala kurdî ya ku di 21ê Adarê de tê pîrozkirin çi ye?	Newroz	phase_27_newroz	Newroz tê wateya «roja nû» û destpêka biharê ye.	https://en.wikipedia.org/wiki/Nowruz
+c009	culture	Ji hunermendê ku bê amûr bi dengê xwe çîrok û destanan vedibêje re çi tê gotin?	Dengbêj	phase_28_dengbej	Dengbêjî hunereke kevn a vegotinê ya kurdî ye.	https://en.wikipedia.org/wiki/Dengbêj
+c010	culture	Navê wê erebaneya mezin a ku xelek li hundirê wê hene çi ye?	Def	phase_29_tenbur_daf	Def di şahî û dawetên kurdî de tê lêdan.	https://en.wikipedia.org/wiki/Daf
+c011	culture	Ji dîlana bi kom a kurdî ya ku mirov destê hev digirin re bi kurmancî çi tê gotin?	Govend	phase_30_govend_attire	Di govendê de serçopî rêzê bi rê ve dibe.	https://en.wikipedia.org/wiki/Kurdish_dances
+c012	place	Kîjan bajar xwedî bendaveke bi navê xwe û zanîngeheke mezin e û nêzî Zaxoyê ye?	Dihok	phase_31_duhok	Dihok di navbera çiyayên Bêxêr û Zawa de ye.	https://en.wikipedia.org/wiki/Duhok
+c013	place	Kîjan bajar bi agirê herdemî yê «Baba Gurgur» tê nasîn?	Kerkûk	phase_32_kirkuk	Agirê Baba Gurgur bi hezaran sal e bi gaza xwezayî dişewite.	https://en.wikipedia.org/wiki/Kirkuk
+c014	place	Kîjan bajar xwedî pireke kevirîn a navdar e bi navê «Pira Delal»?	Zaxo	phase_34_zakho	Pira Delal li ser çemê Xabûrê li Zaxoyê hatiye avakirin.	https://en.wikipedia.org/wiki/Zakho
+c015	nature	Kîjan çemê mezin ji Kurdistanê derdikeve û di Amed, Cizîr û Mûsilê re diherike?	Dîcle	phase_43_tigris	Çemê Dîcleyê nêzî 1850 kîlometre dirêj e.	https://en.wikipedia.org/wiki/Tigris
+c016	nature	Çemê herî dirêj ê Asyaya Rojava ku ji çiyayên Bakurê Kurdistanê tê kîjan e?	Firat	phase_44_euphrates	Çemê Firatê nêzî 2800 kîlometre dirêj e.	https://en.wikipedia.org/wiki/Euphrates
+c017	place	Keleha kevn a Ûrartûyan a li ser zinarekî dirêj li ber golek mezin a kîjan bajarî ye?	Wan	phase_60_van_fortress	Keleha Wanê nêzî 2800 sal berê hat avakirin.	https://en.wikipedia.org/wiki/Van_Fortress
+c018	culture	Amûra muzîkê ya şivanên kurd ku ji dar an qamîşê tê çêkirin û pif dikin çi ye?	Bilûr	phase_71_bilur	Bilûr û şimşal du cureyên bilûra şivanên kurd in.	https://en.wikipedia.org/wiki/Kurdish_musical_instruments
+c019	culture	Xwarina kurdî ya ku pelên rezan û sebze bi birinc û goşt tên tijekirin çi ye?	Dolme	phase_81_dolma	Dolme pir caran di civînên malbatê û mêvandariyê de tê amadekirin.	https://en.wikipedia.org/wiki/Dolma
+c020	culture	Navê wê firna axê ya ku di erdê de tê çêkirin û nan tê de tê pijandin çi ye?	Tenûr	phase_83_tandoor_bread	Nanê tenûrê bi destan li dîwarê hundirê tenûrê tê zeliqandin.	https://en.wikipedia.org/wiki/Tandoor_bread
+c021	culture	Ew vexwarina ku kurd di îstîkanên zirav de vedixwin û nîşana mêvandariyê ye çi ye?	Çay	phase_86_tea	Kurd pir caran çay bi qendê vedixwin.	https://en.wikipedia.org/wiki/Tea_culture
+c022	culture	Ji şahiya zewacê ya ku çend rojan bi dahol û zirneyê tê lidarxistin re bi kurdî çi tê gotin?	Dawet	phase_90_wedding	Di dawetên kurdî de mirov cilên kurdî yên rengîn li xwe dikin.	https://en.wikipedia.org/wiki/Kurdish_culture
+c023	nature	Ew çûkê xweşik ê ku di helbest û stranên kurdî de nîşana xweşikiyê ye û dengê wî «qasp» e çi ye?	Kew	phase_91_partridge	Kew li çiyayên Kurdistanê pir in.	https://en.wikipedia.org/wiki/Chukar_partridge
+c024	nature	Ew ajalê bihêz ê ku cureyekî wî yê «kurdî» heye û li Kurdistanê ji bo siwariyê navdar e çi ye?	Hesp	phase_94_kurdish_horse	Hespê kurdî bi berxwedana xwe ya li çiyê tê nasîn.	https://en.wikipedia.org/wiki/Kurdish_horse
+c025	nature	Ew kulîlka spî û zer a bînxweş a ku di zivistanê de li Kurdistanê şîn dibe çi ye?	Nêrgiz	phase_96_narcissus	Nêrgizên Helebceyê navdar in.	https://en.wikipedia.org/wiki/Narcissus_tazetta
+c026	nature	Ew fêkiyê sor ê tijî dendikên avdar ku li Helebceyê navdar e çi ye?	Hinar	phase_97_pomegranate	Her sal li Helebceyê festîvala hinaran tê lidarxistin.	https://en.wikipedia.org/wiki/Pomegranate
+c027	nature	Berê rezan çi ye ku dibe mewûj û dims?	Tirî	phase_98_vineyard	Li Kurdistanê dimsa tiriyan li ser agirê hêdî tê çêkirin.	https://en.wikipedia.org/wiki/Grape
+c028	culture	Navê zimanê dayikê yê kurdan çi ye?	Kurdî		Zimanê kurdî xwedî çend zaravan e wek kurmancî, soranî, hewramî û kelhurî.	https://en.wikipedia.org/wiki/Kurdish_alphabets
+c029	nature	Ajalê goştxwer ê herî mezin ê çiyayên Kurdistanê ku di zivistanê de radizê çi ye?	Hirç		Hirçê qehweyî li daristanên Zagrosê dijî.	https://en.wikipedia.org/wiki/Brown_bear
+c030	nature	Ew ajalê ku di çîrokên folklorî de dijminê pez û şivan e çi ye?	Gur		Gur bi kom nêçîrê dike.	https://en.wikipedia.org/wiki/Gray_wolf
+c031	nature	Ew dara mezin a ku li gundên Kurdistanê pir e û fêkiyê wê qalikekî hişk heye çi ye?	Gwîz		Dara gwîzê dikare bi sedan salan bijî.	https://en.wikipedia.org/wiki/Walnut
+c032	nature	Ew fêkiyê şirîn ê ku li Şeqlawe û çiyayên Kurdistanê pir e û hişk jî tê kirin çi ye?	Hejîr		Hejîr yek ji fêkiyên herî kevn ên çandî yên cîhanê ye.	https://en.wikipedia.org/wiki/Fig
+c033	science	Ew stêrka ku dinya li dora wê dizivire çi ye?	Roj		Ronahiya rojê nêzî heşt deqîqeyan dikişîne heta digihe dinyayê.	https://en.wikipedia.org/wiki/Sun
+c034	science	Tenê heyva xwezayî ya dinyayê çi ye?	Heyv		Heyv nêzî her 27 rojan carekê li dora dinyayê dizivire.	https://en.wikipedia.org/wiki/Moon
+c035	quote	«Xeyal ji zanînê girîngtir e.» — Kê ev gotiye?	Aynştayn		Albert Aynştayn di sala 1921ê de Xelata Nobelê ya fîzîkê wergirt.	https://en.wikiquote.org/wiki/Albert_Einstein
+c036	quote	«Perwerde çeka herî bihêz e ku tu dikarî pê cîhanê biguherînî.» — Kê ev gotiye?	Mandela		Nelson Mandela di sala 1993an de Xelata Nobelê ya Aştiyê wergirt.	https://en.wikiquote.org/wiki/Nelson_Mandela
+c037	quote	«Ez difikirim, ji ber vê yekê ez heme.» — Kê ev nivîsiye?	Dekart		René Dekart fîlozof û matematîkzanekî fransî bû.	https://en.wikiquote.org/wiki/René_Descartes
+c038	quote	«Hebûn an nebûn, pirs ev e.» — Kê ev nivîsiye?	Şekspîr		Ev rêz ji şanoya «Hamlet» e.	https://en.wikiquote.org/wiki/Hamlet
+c039	quote	«Yê qels qet nikare bibexşîne; bexşandin sifeta yên bihêz e.» — Kê ev nivîsiye?	Gandî		Mahatma Gandî rêberê tevgera bê tundûtûjî ya Hindistanê bû.	https://en.wikiquote.org/wiki/Mahatma_Gandhi
+c040	quote	«Xewneke min heye.» — Kê ev gotiye?	King		Martin Luther King ev axaftin di sala 1963an de li Washingtonê kir.	https://en.wikiquote.org/wiki/Martin_Luther_King_Jr.
+c041	place	Birca Eiffel li kîjan bajarî ye?	Parîs		Birca Eiffel di sala 1889an de ji bo pêşangeheke cîhanî hat avakirin.	https://en.wikipedia.org/wiki/Eiffel_Tower
+c042	place	Kolîseum, meydana kevn a Romayiyan, li kîjan bajarî ye?	Roma		Kolîseum nêzî 2000 sal berê hat avakirin.	https://en.wikipedia.org/wiki/Colosseum
+c043	place	Ehramên mezin ên Gîzayê li kîjan welatî ne?	Misir		Ehrama Mezin a Gîzayê tenê ecêba kevn a cîhanê ye ku hîn maye.	https://en.wikipedia.org/wiki/Giza_pyramid_complex
+c044	place	Dîwarê Mezin ê bi hezaran kîlometre dirêj li kîjan welatî ye?	Çîn		Dîwarê Mezin ê Çînê di nav gelek sedsalan de hat avakirin.	https://en.wikipedia.org/wiki/Great_Wall_of_China
+c045	place	Tac Mehel li kîjan welatî ye?	Hindistan		Tac Mehel ji mermera spî hatiye çêkirin.	https://en.wikipedia.org/wiki/Taj_Mahal
+c046	place	Peykerê Azadiyê li kîjan bajarî ye?	Nûyork		Peykerê Azadiyê diyariya Fransayê bû ji Amerîkayê re.	https://en.wikipedia.org/wiki/Statue_of_Liberty
+c047	place	Demjimêra navdar «Big Ben» li kîjan bajarî ye?	London		Big Ben bi rastî navê zengila mezin a di birca wê de ye.	https://en.wikipedia.org/wiki/Big_Ben
+c048	place	Kremlîn û Meydana Sor li kîjan bajarî ne?	Moskow		Moskow bajarê herî mezin ê Rûsyayê ye.	https://en.wikipedia.org/wiki/Kremlin
+c049	place	Çiyayê Fujî li kîjan welatî ye?	Japon		Fujî çiyayê herî bilind ê Japonê ye.	https://en.wikipedia.org/wiki/Mount_Fuji
+c050	place	Paytexta Iraqê ku Dîcle di nav re diherike çi ye?	Bexda		Bexda di sala 762an de hat avakirin.	https://en.wikipedia.org/wiki/Baghdad
+c051	place	Paytexta Îranê çi ye?	Tehran		Çiyayê Demawend li bakurê Tehranê ye.	https://en.wikipedia.org/wiki/Tehran
+c052	place	Paytexta Tirkiyeyê çi ye?	Enqere		Enqere li navenda Anatoliyê ye.	https://en.wikipedia.org/wiki/Ankara
+c053	place	Paytexta Misrê ku yekem rojnameya kurdî lê derket çi ye?	Qahîre		Qahîre li ber çemê Nîlê ye.	https://en.wikipedia.org/wiki/Cairo
+c054	nature	Çemê herî dirêj ê Afrîkayê ku di Misrê re diherike çi ye?	Nîl		Çemê Nîlê dirije Deryaya Spî.	https://en.wikipedia.org/wiki/Nile
+c055	nature	Çiyayê herî bilind ê cîhanê çi ye?	Everest		Everest nêzî 8849 metre bilind e.	https://en.wikipedia.org/wiki/Mount_Everest
+c056	nature	Çola germ a herî mezin a cîhanê li bakurê Afrîkayê çi ye?	Sahra		Sahra nêzî bi qasî Amerîkayê mezin e.	https://en.wikipedia.org/wiki/Sahara
+c057	nature	Daristana baranê ya herî mezin a cîhanê li Amerîkaya Başûr çi ye?	Amazon		Daristana Amazonê mala bi milyonan cureyên ajal û riwekan e.	https://en.wikipedia.org/wiki/Amazon_rainforest
+c058	science	Ew gerstêrka ku wek «gerstêrka sor» tê nasîn çi ye?	Mirîx		Rengê sor ê Mirîxê ji oksîda hesin e.	https://en.wikipedia.org/wiki/Mars
+c059	science	Ew gaza ku em pê bêhn distînin û riwek wê berdidin çi ye?	Oksîjen		Nêzî 21% ji hewayê oksîjen e.	https://en.wikipedia.org/wiki/Oxygen
+c060	science	Mêşhingiv ji şîreya kulîlkan çi çêdike?	Hingiv		Hingivê çiyayên Kurdistanê navdar e.	https://en.wikipedia.org/wiki/Honey
+c061	science	Av di sifir pileyan de dibe çi?	Qeşa		Qeşa ji avê siviktir e, loma li ser avê dimîne.	https://en.wikipedia.org/wiki/Ice
+c062	science	Ew endamê ku ramîn û bîranînê bi rê ve dibe çi ye?	Mejî		Mejiyê mirov nêzî 86 milyar şaneyên demarî hene.	https://en.wikipedia.org/wiki/Brain
+c063	science	Ew metala zer a biha ya ku zengar nagire çi ye?	Zêr		Sembola kîmyayî ya zêr Au ye.	https://en.wikipedia.org/wiki/Gold
+c064	science	Riwek di kîjan beşê xwe de bi alîkariya tîrêja rojê xwarinê çêdike?	Pel		Rengê kesk ê pelan ji klorofîlê ye.	https://en.wikipedia.org/wiki/Photosynthesis
+c065	science	Ew dahênerê swêdî yê ku dînamît dît û xelateke cîhanî bi navê xwe danî kî ye?	Nobel		Xelatên Nobelê ji sala 1901ê ve tên dayîn.	https://en.wikipedia.org/wiki/Alfred_Nobel
+c066	person	Wênesazê tabloya «Mona Lîza» kî ye?	Leonardo		Mona Lîza li Muzexaneya Louvre ya Parîsê ye.	https://en.wikipedia.org/wiki/Leonardo_da_Vinci
+c067	nature	Ew ajalê malê yê ku «miyaw» dike û mişkan digire çi ye?	Pisîk		Pisîk dikare di tariyê de pir baş bibîne.	https://en.wikipedia.org/wiki/Cat
+c068	nature	Ew ajalê dilsoz ê ku pasevaniya mal û keriyê dike çi ye?	Kûçik		Kûçikên şivanan ên kurdî bi hêza xwe tên nasîn.	https://en.wikipedia.org/wiki/Dog
+c069	nature	Ew ajalê ku wek «qralê daristanê» tê nasîn çi ye?	Şêr		Şêrê nêr xwedî kezîyeke mezin e.	https://en.wikipedia.org/wiki/Lion
+c070	nature	Ew ajalê ku hirî dide me û şivan diçêrîne çi ye?	Pez		Hiriya pez ji bo hûnandina kilîm û xalîçeyan tê bikaranîn.	https://en.wikipedia.org/wiki/Sheep
+c071	nature	Ew ajalê ku şîr dide me û «bor» dike çi ye?	Çêlek		Mast, penîr û nivîşk ji şîrê çêlekê tên çêkirin.	https://en.wikipedia.org/wiki/Cattle
+c072	nature	Ew kêzika ku hingiv çêdike çi ye?	Mêşhingiv		Mêşhingiv bi dîlanekê riya kulîlkan nîşanî hevalên xwe dide.	https://en.wikipedia.org/wiki/Honey_bee
+c073	nature	Ew kêzika rengîn a ku berê kurm bû çi ye?	Perperok		Perperok bi lingên xwe tama tiştan dike.	https://en.wikipedia.org/wiki/Butterfly
+c074	nature	Ew çûkê spî yê lingdirêj ê ku li ser minare û daran hêlînê çêdike û biharê vedigere çi ye?	Legleg		Legleg her sal koçî Afrîkayê dike.	https://en.wikipedia.org/wiki/White_stork
+c075	nature	Ew çûkê biçûk ê ku bi dengê herî xweş tê nasîn û helbestvan bi gulê re behs dikin çi ye?	Bilbil		Bilbil bi piranî bi şev dixwîne.	https://en.wikipedia.org/wiki/Common_nightingale
+c076	nature	Ew ajalê hêdî yê ku mala wî li ser pişta wî ye çi ye?	Kûsî		Hin kûsî zêdetirî sed salan dijîn.	https://en.wikipedia.org/wiki/Tortoise
+c077	nature	Ew ajalê ku di avê de dijî û bi gelsimên xwe bêhn distîne çi ye?	Masî		Di Dîcle û Firatê de gelek cureyên masiyan hene.	https://en.wikipedia.org/wiki/Fish
+c078	nature	Ew ajalê ku wek «gemiya çolê» tê nasîn çi ye?	Hêştir		Hêştir dikare çend rojan bê av bijî.	https://en.wikipedia.org/wiki/Camel
+c079	nature	Ajalê bejê yê herî mezin ê ku pozekî dirêj heye çi ye?	Fîl		Fîl dikare bi xortûma xwe avê bikişîne.	https://en.wikipedia.org/wiki/Elephant
+c080	nature	Ew ajalê ku di çîrokan de wek fêlbaz tê nasîn çi ye?	Rovî		Rovî xwedî dûvekî stûr e.	https://en.wikipedia.org/wiki/Red_fox
+c081	nature	Ew ajalê biçûk ê ku guhên wî dirêj in û pir bilez direve çi ye?	Kevroşk		Kevroşk dikare bêyî ku serê xwe bizivirîne li pişt xwe binêre.	https://en.wikipedia.org/wiki/Hare
+c082	nature	Ew ajalê ku li ber avê diqîre û bi bazdanê diçe çi ye?	Beq		Beq bi çermê xwe jî bêhn distîne.	https://en.wikipedia.org/wiki/Frog
+c083	nature	Ew ajalê xweşik û bilez ê ku helbestvan çavên yara xwe dişibînin wî çi ye?	Xezal		Di stranên kurdî de çavên xezalê nîşana xweşikiyê ne.	https://en.wikipedia.org/wiki/Gazelle
+c084	nature	Ew çûkê ku bi şev hişyar e û dikare serê xwe pir bizivirîne çi ye?	Kund		Kund dikare serê xwe nêzî 270 pileyan bizivirîne.	https://en.wikipedia.org/wiki/Owl
+c085	nature	Ew çûkê malê yê ku hêk dide me çi ye?	Mirîşk		Dîk sibehê dibang dide.	https://en.wikipedia.org/wiki/Chicken
+c086	nature	Ew ajalê bihêz û aram ê ku li gundan bar hildigire û guhên wî dirêj in çi ye?	Ker		Ker bi bîra xwe ya baş tê nasîn.	https://en.wikipedia.org/wiki/Donkey
+c087	nature	Ew fêkiyê sor an kesk ê ku bi ketina wî Newton li ser kişandinê fikirî çi ye?	Sêv		Li gelek herêmên Kurdistanê baxên sêvan hene.	https://en.wikipedia.org/wiki/Apple
+c088	nature	Ew fêkiyê sor ê biçûk ê ku du bi du bi çiqekî ve dardakirî ne çi ye?	Gêlaz		Gêlazên herêmên çiyayî di destpêka havînê de digihîjin.	https://en.wikipedia.org/wiki/Cherry
+c089	nature	Ew fêkiyê mezin ê ku hundirê wî sor û derveyê wî kesk e û havînê tê xwarin çi ye?	Zebeş		Zêdetirî 90% ji zebeşê av e.	https://en.wikipedia.org/wiki/Watermelon
+c090	nature	Ew fêkiyê ku jor zirav û jêr fireh e çi ye?	Hirmî		Hirmiyên kovî li daristanên Kurdistanê şîn dibin.	https://en.wikipedia.org/wiki/Pear
+c091	nature	Ew dara ku rûnê wê ji bo xwarinê tê bikaranîn û nîşana aştiyê ye çi ye?	Zeytûn		Hin darên zeytûnan bi hezaran salî ne.	https://en.wikipedia.org/wiki/Olive
+c092	nature	Ew fêkiyê şirîn ê ku li dara xurmeyê tê û li başûrê Iraqê pir e çi ye?	Xurme		Xurme pir enerjî tê de ye.	https://en.wikipedia.org/wiki/Date_palm
+c093	nature	Ew fêkiyê zer ê tirş ê ku pir vîtamîn C tê de ye çi ye?	Lîmon		Şerbeta lîmonê di havînê de pir tê vexwarin.	https://en.wikipedia.org/wiki/Lemon
+c094	culture	Ji birayê dayikê re bi kurdî çi tê gotin?	Xal		Di kurdî de ji bo birayê bav û birayê dayikê du peyvên cuda hene.	https://ku.wiktionary.org/wiki/xal
+c095	culture	Ji birayê bav re bi kurdî çi tê gotin? (peyva kurt)	Mam		Di kurmancî de «ap» jî ji bo birayê bav tê bikaranîn.	https://ku.wiktionary.org/wiki/mam
+c096	culture	Ji bavê bav re bi kurdî çi tê gotin?	Bapîr		Bapîr û dapîr di çîrokbêjiya zivistanê de cihekî taybet digirin.	https://ku.wiktionary.org/wiki/bapîr
+c097	culture	Ji dayika bav an dayika dayikê re bi kurdî çi tê gotin?	Dapîr		Di soranî de «nenk» jî tê bikaranîn.	https://ku.wiktionary.org/wiki/dapîr
+c098	culture	Ji keça heman dê û bavî re bi kurdî çi tê gotin?	Xwişk		Peyva xwişk di hemû zaravayên kurdî de nêzî hev e.	https://ku.wiktionary.org/wiki/xwişk
+c099	culture	Ji kurê heman dê û bavî re bi kurdî çi tê gotin?	Bira		«Bira» pir caran ji bo rêzgirtina hevalan jî tê bikaranîn.	https://ku.wiktionary.org/wiki/bira
+c100	culture	Ji zarokê kur an keçê re bi kurdî çi tê gotin?	Nevî		«Nevî» bi wateya nifşê pêşerojê jî tê.	https://ku.wiktionary.org/wiki/nevî
+c101	culture	Ji keçika ku roja dawetê ya wê ye re bi kurdî çi tê gotin?	Bûk		Bûk di dawetên kurdî de pir caran cilên rengîn li xwe dike.	https://ku.wiktionary.org/wiki/bûk
+c102	science	Ew endamê ku em pê dibînin çi ye?	Çav		Çavê mirov dikare bi milyonan rengan ji hev cuda bike.	https://ku.wiktionary.org/wiki/çav
+c103	science	Ew endamê ku em pê dibihîzin çi ye?	Guh		Guh hevsengiya laş jî diparêze.	https://ku.wiktionary.org/wiki/guh
+c104	science	Ew çi ne ku em xwarinê pê dicûn û divê her roj bi firçeyê bên paqijkirin?	Diran		Mirovê mezin 32 diranên wî hene.	https://ku.wiktionary.org/wiki/diran
+c105	science	Ew şileya sor a ku dil di laş de digerîne çi ye?	Xwîn		Dilê mirov rojê nêzî 100 hezar caran lê dide.	https://en.wikipedia.org/wiki/Blood
+c106	nature	Ew tiştê spî û sar ê ku di zivistanê de ji ezmên dibare çi ye?	Berf		Tu du libên berfê wek hev nînin.	https://en.wikipedia.org/wiki/Snow
+c107	nature	Ew dilopên avê yên ku ji ewran dibarin çi ne?	Baran		Barana biharê ji bo çandiniya Kurdistanê pir girîng e.	https://en.wikipedia.org/wiki/Rain
+c108	nature	Ew komên dilopên avê yên ku li ezmên wek pembû xuya dibin çi ne?	Ewr		Ewrên reş pir caran nîşana baranê ne.	https://en.wikipedia.org/wiki/Cloud
+c109	nature	Ew demsala ku bi Newrozê dest pê dike û kulîlk vedibin çi ye?	Bihar		Bihar li Kurdistanê tijî kulîlkên kovî ye.	https://en.wikipedia.org/wiki/Spring_(season)
+c110	nature	Ew demsala ku pelên daran zer dibin û dikevin çi ye?	Payîz		Payîz demsala tirî û hinaran e.	https://en.wikipedia.org/wiki/Autumn
+c111	nature	Demsala herî sar a salê çi ye?	Zivistan		Di zivistanê de riyên gelek gundên çiyayî bi berfê tên girtin.	https://en.wikipedia.org/wiki/Winter
+c112	nature	Demsala herî germ a salê çi ye?	Havîn		Di havînê de gelek malbat diçin havîngehan.	https://en.wikipedia.org/wiki/Summer
+c113	nature	Ji cihê ku av bi xwezayî ji erdê derdikeve re bi kurdî çi tê gotin?	Kanî		Navê gelek gundên Kurdistanê ji kaniyekê tê.	https://en.wikipedia.org/wiki/Spring_(hydrology)
+c114	nature	Ew xalên ronî yên ku bi şev li ezmên dibiriqin çi ne?	Stêrk		Stêrk rojên dûr in.	https://en.wikipedia.org/wiki/Star
+c115	nature	Ji cihê ku gelek dar lê hene re çi tê gotin?	Daristan		Daristanên Zagrosê bi piranî darên berûyan in.	https://en.wikipedia.org/wiki/Forest
+c116	nature	Ji aveke pir û şor a mezin a ku gemî tê de diçin re çi tê gotin?	Derya		Deryayên herî nêzî Kurdistanê Deryaya Spî û Deryaya Reş in.	https://en.wikipedia.org/wiki/Sea
+c117	nature	Ji perçeyek erdê ku ji her alî ve av dorê lê girtiye re çi tê gotin?	Girav		Girava Axtamarê li Gola Wanê ye.	https://en.wikipedia.org/wiki/Island
+c118	place	Parzemîna herî mezin a cîhanê çi ye?	Asya		Kurdistan li rojavayê Asyayê ye.	https://en.wikipedia.org/wiki/Asia
+c119	place	Misir û Sahra li kîjan parzemînê ne?	Afrîka		Li Afrîkayê 54 welat hene.	https://en.wikipedia.org/wiki/Africa
+c120	science	Derziya pûsûleyê ber bi kîjan alî ve radiweste?	Bakur		Pûsûle bi hêza magnetîk a dinyayê dixebite.	https://en.wikipedia.org/wiki/Compass
+c121	science	Roj ji kîjan aliyî ve hiltê?	Rojhilat		«Rojhilat» tê wateya «cihê hilatina rojê».	https://en.wikipedia.org/wiki/East
+c122	science	Dema ku av di 100 pileyan de dikele dibe çi?	Hilm		Hêza hilmê motora trênên pêşîn bû.	https://en.wikipedia.org/wiki/Steam
+c123	culture	Ji strana nerm a ku dayik ji bo razandina zarokan dibêjin re bi kurdî çi tê gotin?	Lorî		Lorînên kurdî pir caran awazeke xemgîn heye.	https://en.wikipedia.org/wiki/Lullaby
+c124	culture	Vexwarina spî û hênik a kurdî ya ku ji mast, av û xwê tê çêkirin çi ye?	Dew		Dew di havînê de bi xwarinê re tê vexwarin.	https://en.wikipedia.org/wiki/Doogh
+c125	place	Kîjan herêma çiyayî bi gundên xwe yên qat bi qat tê nasîn ku xanî li ser hev hatine avakirin?	Hewraman	phase_03_hawraman	Dîmena çandî ya Hewramanê di sala 2021an de ket lîsteya mîrateya cîhanî.	https://en.wikipedia.org/wiki/Hawraman
+c126	place	Kîjan bajarokê li parêzgeha Duhokê bi tevahî li ser zinarekî bilind û deşt hatiye avakirin?	Amêdî	phase_04_amedi	Amêdî li ser zinarekî deşt bi bilindahiya nêzî 1400 metreyî ye.	https://en.wikipedia.org/wiki/Amadiya
+c127	place	Kîjan bajar bi xaniyên xwe yên kevirê zer ên li ser çiyê û ber bi deşta Mezopotamyayê tê nasîn?	Mêrdîn	phase_05_mardin	Xaniyên Mêrdînê ji kevirê zer ê herêmê hatine çêkirin.	https://en.wikipedia.org/wiki/Mardin
+c128	place	Navê kîjan bajarê Rojavayê Kurdistanê ji qamîşên li ber çemê wê hatiye?	Qamişlo	phase_06_qamishlo	Navê Qamişloyê tê wateya «cihê qamîşan».	https://en.wikipedia.org/wiki/Qamishli
+c129	nature	Kîjan gola ava şirîn li nêzî bajarê Merîwanê ye?	Zrêbar	phase_10_zarivar	Gola Zrêbarê yek ji golên xwezayî yên herî xweşik ên Rojhilatê Kurdistanê ye.	https://en.wikipedia.org/wiki/Lake_Zarivar
+c130	nature	Sûlava navdar a li ser riya Hewlêr-Rewandiz bi navê «Geliyê ...» tê nasîn. Valahiyê tije bike.	Elîbeg	phase_11_gali_ali_beg	Wêneyê Sûlava Geliyê Elî Begê li ser pereyê kevn ê Iraqê bû.	https://en.wikipedia.org/wiki/Gali_Ali_Beg
+c131	nature	Kîjan herêma kurdî bi bi milyonan darên zeytûnan tê nasîn?	Efrîn	phase_12_afrin	Li herêma Efrînê bi milyonan darên zeytûnan hene û rûnê wê navdar e.	https://en.wikipedia.org/wiki/Afrin,_Syria
+c132	place	Kîjan bajarê kevn ê li ser çemê Dîcleyê piraniya wê di bin ava bendavekê de ma?	Heskîf	phase_14_hasankeyf	Piraniya Heskîfê di sala 2020an de di bin ava Bendava Ilisuyê de ma.	https://en.wikipedia.org/wiki/Hasankeyf
+c133	place	Paytexta Mîrîtiya Erdelanan kîjan bajar bû?	Sine	phase_15_sanandaj	Sine wek navenda çanda Erdelanan û xalîçeyên destan tê nasîn.	https://en.wikipedia.org/wiki/Sanandaj
+c134	place	Navê berê yê kîjan bajarê Rojhilatê Kurdistanê «Sablax» bû?	Mehabad	phase_16_mahabad	Mehabad yek ji navendên girîng ên çand û edebiyata kurdî ye.	https://en.wikipedia.org/wiki/Mahabad
+c135	place	Kîjan bajar bi xaniyên xwe yên qat bi qat û agirên şeva Newrozê tê nasîn?	Akrê	phase_17_akre	Di şeva Newrozê de xelkê Akrê çiya bi meşaleyan ronî dikin.	https://en.wikipedia.org/wiki/Akre
+c136	place	Li ser serê kîjan çiyayî peykerên kevirîn ên mezin ên qralê Komagene hene?	Nemrûd	phase_18_nemrut	Peykerên li ser Çiyayê Nemrûdê nêzî 2000 salî ne.	https://en.wikipedia.org/wiki/Mount_Nemrut
+c137	author	Kîjan helbestvanê sedsalên 16-17an xwedî dîwanek navdar a helbestên sofiyane ye û ji Cizîrê bû?	Cizîrî	phase_20_melaye_ciziri	Dîwana Melayê Cizîrî yek ji bingehên girîng ên edebiyata klasîk a kurdî ye.	https://en.wikipedia.org/wiki/Malaye_Jaziri
+c138	author	Kîjan helbestvanê sedsala 19an yek ji damezrênerên helbesta klasîk a soranî ye û ji Şarezûrê bû?	Nalî	phase_21_nali	Nalî bi Salim û Kurdî re sê stûnên helbesta klasîk a Babanan bûn.	https://en.wikipedia.org/wiki/Nali
+c139	author	Navê rastîn ê kîjan helbestvanê kurmanc Şêxmûs Hesen bû?	Cegerxwîn	phase_22_cegerxwin	Cegerxwîn bi kurmancî gelek dîwanên helbestan nivîsîne.	https://en.wikipedia.org/wiki/Cigerxwîn
+c140	author	Helbestvanê nûjen «Şêrko ...» kurê helbestvan Faîq Bêkes bû. Paşnavê wî çi ye?	Bêkes	phase_23_sherko_bekas	Şêrko Bêkes di sala 1987an de Xelata Tucholsky ya Swêdê wergirt.	https://en.wikipedia.org/wiki/Sherko_Bekas
+c141	author	Kîjan jina helbestvan û dîroknasa sedsala 19an a ji Sineyê pirtûkek li ser dîroka Erdelanan nivîsî?	Mestûre	phase_24_mesture_erdelan	Mestûre Erdelan yek ji yekem jinên dîroknas ên herêmê ye.	https://en.wikipedia.org/wiki/Mah_Sharaf_Khanum
+c142	book	Destana evînê ya «Mem» û «Zîn» bi yek peyvê çawa tê gotin?	Memozîn	phase_25_mem_u_zin	Mem û Zîn li Cizîrê derbas dibe û wek Romeo û Julietta ya kurdî tê nasîn.	https://en.wikipedia.org/wiki/Mem_and_Zin
+c143	book	Navê pirtûka dîrokî ya ku Şerefxanê Bedlîsî di sala 1597an de nivîsî çi ye?	Şerefname	phase_26_sharafnama	Şerefname yek ji pirtûkên herî kevn ên dîroka kurdan e.	https://en.wikipedia.org/wiki/Sharafnama
+c144	place	Kîjan bajarê nêzî Hewramanê bi baxçe, hinar û helbestvanên wek Ehmed Muxtar Caf tê nasîn?	Helebce	phase_33_halabja	Helebce li quntara çiyayên Hewramanê ye.	https://en.wikipedia.org/wiki/Halabja
+c145	place	Bajarê Hacî Qadirê Koyî kîjan e?	Koye	phase_35_koya	Koye bajarekî kevn e di navbera Hewlêr û Silêmaniyê de.	https://en.wikipedia.org/wiki/Koya
+c146	place	Bajarê herî mezin ê Rojhilatê Kurdistanê ku Bîsitûn û Taq-i Bostan nêzî wê ne kîjan e?	Kirmaşan	phase_36_kermanshah	Li Kirmaşanê gelek şûnwarên dîrokî yên serdema Sasaniyan hene.	https://en.wikipedia.org/wiki/Kermanshah
+c147	place	Kîjan bajarê Rojava nêzî çemê Firatê û sînorê bakur e û navê wê yê din «Eyn el-Ereb» e?	Kobanî	phase_37_kobani	Kobanî di sala 1912an de li nêzî westgeheke rêhesinê hat avakirin.	https://en.wikipedia.org/wiki/Kobani
+c148	place	Kîjan herêma çiyayî bi çemê Munzûrê û xwezaya xwe ya kesk tê nasîn?	Dersîm	phase_38_dersim	Geliyê Munzûrê li Dersîmê parkeke neteweyî ye.	https://en.wikipedia.org/wiki/Tunceli_Province
+c149	place	Bajarê Melayê Cizîrî û bûyerên Mem û Zînê kîjan e?	Cizîr	phase_39_cizre	Cizîr li ser çemê Dîcleyê ye.	https://en.wikipedia.org/wiki/Cizre
+c150	place	Bajarê Şerefxanê nivîserê Şerefnameyê kîjan e?	Bedlîs	phase_40_bitlis	Bedlîs paytexta Mîrîtiya Bedlîsê bû.	https://en.wikipedia.org/wiki/Bitlis
+c151	nature	Yek ji çiyayên herî bilind ên Başûrê Kurdistanê ku bilindahiya wî nêzî 3600 metre ye kîjan e?	Helgurd	phase_41_halgurd	Helgurd li herêma Balekayetiyê nêzî sînorê Başûr û Rojhilat e.	https://en.wikipedia.org/wiki/Hasarost_Mountain
+c152	nature	Li gorî gotinên kevn, gemiya Nûh li ser kîjan çiyayî rawestiya?	Cûdî	phase_42_judi	Çiyayê Cûdî nêzî bajarê Cizîrê ye.	https://en.wikipedia.org/wiki/Mount_Judi
+c153	nature	Çemê «Zêya Mezin» bi îngilîzî û erebî bi çi navî tê nasîn?	Zab	phase_45_great_zab	Zêya Mezin û Zêya Biçûk du çiqên girîng ên Dîcleyê ne.	https://en.wikipedia.org/wiki/Great_Zab
+c154	nature	Gola herî mezin a Başûrê Kurdistanê ku bi bendavekê li ser Zêya Biçûk çêbûye kîjan e?	Dûkan	phase_46_dukan	Bendava Dûkanê di sala 1959an de qediya.	https://en.wikipedia.org/wiki/Lake_Dukan
+c155	nature	Kîjan bajar bi geliyekî kûr û riya Hamilton tê nasîn?	Rewandiz	phase_47_rawanduz	Rewandiz paytexta Mîrîtiya Soranê bû.	https://en.wikipedia.org/wiki/Rawanduz
+c156	nature	Kîjan bajarokê havîngehê nêzî Hewlêrê bi baxên hejîr û tirî tê nasîn?	Şeqlawe	phase_48_shaqlawa	Şeqlawe li quntara Çiyayê Sefînê ye.	https://en.wikipedia.org/wiki/Shaqlawa
+c157	nature	Kîjan havîngeha nêzî Helebceyê bi sûlaveke xweşik tê nasîn?	Ehmedawa	phase_49_ahmad_awa	Ehmed Awa li herêma Hewramanê ye.	https://en.wikipedia.org/wiki/Ahmad_Awa
+c158	nature	Kîjan sûlava navdar nêzî bajarê Rewandizê ye?	Bêxal	phase_50_bekhal	Ava sûlava Bêxalê ji nav zinarên çiyê derdikeve.	https://en.wikipedia.org/wiki/Bekhal
+c159	history	Perestgeha herî kevn a cîhanê ku nêzî 11000 salî ye, bi kurdî «Girê ...» ye.	Mirazan	phase_51_gobekli_tepe	Girê Mirazan li nêzî bajarê Rihayê ye.	https://en.wikipedia.org/wiki/Göbekli_Tepe
+c160	history	Di kîjan şikefta Başûrê Kurdistanê de bermayiyên mirovên Neandertal hatin dîtin?	Şaneder	phase_52_shanidar	Bermayiyên Şikefta Şanederê nêzî 50 hezar salî ne.	https://en.wikipedia.org/wiki/Shanidar_Cave
+c161	history	Li ser kîjan çiyayî nivîsareke kevirîn a mezin a Daryûş bi sê zimanan heye?	Bîsitûn	phase_53_bisotun	Nivîsara Bîsitûnê alîkariya zanyaran kir ku nivîsa bizmarî bixwînin.	https://en.wikipedia.org/wiki/Behistun_Inscription
+c162	history	Komek kevan û neqşên kevirîn ên serdema Sasaniyan li Kirmaşanê bi çi navî tê nasîn?	Taqwesan	phase_54_taq_bostan	Neqşên Taq-i Bostanê nêzî 1600 salî ne.	https://en.wikipedia.org/wiki/Taq-e_Bostan
+c163	place	Qesra Îshaq Paşa li nêzî kîjan bajarî li quntara Çiyayê Agirî ye?	Bazîd	phase_55_ishak_pasha	Qesra Îshaq Paşa di sedsala 18an de qediya.	https://en.wikipedia.org/wiki/Ishak_Pasha_Palace
+c164	culture	Navê cihê herî pîroz ê êzidiyan ku di geliyekî nêzî Şêxanê de ye çi ye?	Laliş	phase_56_lalish	Êzidî bi pêyên tazî dikevin geliyê Lalişê.	https://en.wikipedia.org/wiki/Lalish
+c165	history	Navê keleha Emîrxanê Lepzêrîn a nêzî Urmiyê çi ye?	Dimdim	phase_57_dimdim	Çîroka Keleha Dimdimê bûye yek ji beytên navdar ên kurdî.	https://en.wikipedia.org/wiki/Battle_of_Dimdim
+c166	place	Navê keleheke kevn a nêzî Wanê ku mîrekî kurd di sala 1643an de ava kir çi ye?	Hoşab	phase_58_hosap	Keleha Hoşabê li ser zinarekî bilind li ber çemekî ye.	https://en.wikipedia.org/wiki/Hoşap_Castle
+c167	place	Ji pira kevn a kevirîn a Amedê ya li ser Dîcleyê ku deh kevanên wê hene re bi kurdî çi tê gotin?	Dehderî	phase_59_ten_eyed_bridge	Pira Dehderî di sala 1065an de hat avakirin.	https://en.wikipedia.org/wiki/Dicle_Bridge
+c168	author	Helbestvanê navdar «Hacî Qadirê ...» di sedsala 19an de gazî xwendin û nivîsîna bi kurdî dikir. Nasnavê wî çi ye?	Koyî	phase_61_haji_qadir	Hacî Qadir di dawiya jiyana xwe de li Stenbolê dijiya.	https://en.wikipedia.org/wiki/Haji_Qadir_Koyi
+c169	author	Kîjan helbestvanê sofî yê Silêmaniyê di sedsala 19an de bi xezelên xwe yên kûr tê nasîn û navê wî Mela Mihemed bû?	Mehwî	phase_62_mahwi	Mehwî di sala 1906an de li Silêmaniyê çû ser dilovaniya xwe.	https://en.wikipedia.org/wiki/Mahwi
+c170	author	Bavê helbesta nûjen a kurdî ku navê wî Ebdullah Silêman bû bi kîjan nasnavî tê nasîn?	Goran	phase_63_goran	Goran di sala 1904an de li Helebceyê hat dinyayê.	https://en.wikipedia.org/wiki/Abdulla_Goran
+c171	author	Kîjan helbestvan û rojnamevan rojnameyên «Jiyan» û «Jîn» li Silêmaniyê derdixistin û gotinên pêşiyan kirin helbest?	Pîremêrd	phase_64_piremerd	Pîremêrd pîrozbahiya Newrozê li ser Girê Mame Yare li Silêmaniyê vejand.	https://en.wikipedia.org/wiki/Piramerd
+c172	author	Helbestvanê klasîk ê kurmanc «Feqiyê ...» ku bi axaftina xwe ya bi çûkan re tê nasîn. Nasnavê wî çi ye?	Teyran	phase_65_feqiye_teyran	«Teyr» tê wateya çûk an balinde.	https://en.wikipedia.org/wiki/Feqiyê_Teyran
+c173	author	Kîjan helbestvan û wergêr Rubaiyatên Xeyam wergerandin kurdî û ferhenga «Henbane Borîne» nivîsî?	Hejar	phase_66_hejar	Hejar di sala 1921ê de li Mehabadê hat dinyayê.	https://en.wikipedia.org/wiki/Hejar
+c174	author	Kîjan helbestvanê Mukriyanê xwedî dîwana «Tarîk û Rûn» e?	Hêmin	phase_67_hemin	Hêmin û Hejar hevalên nêzîk ên hev bûn.	https://en.wikipedia.org/wiki/Hêmin_Mukriyanî
+c175	author	Kîjan zimanzan alfabeya latînî ya kurmancî amade kir û kovara «Hawar» derdixist?	Bedirxan	phase_68_celadet	Kovara Hawar di sala 1932an de li Şamê derket.	https://en.wikipedia.org/wiki/Celadet_Alî_Bedirxan
+c176	author	Nivîser û helbestvanê kurmanc «Osman ...» ku di kovara Hawarê de xebitî. Navê wî yê duyem çi ye?	Sebrî	phase_69_osman_sebri	Osman Sebrî bi navê «Apo» jî tê nasîn.	https://en.wikipedia.org/wiki/Osman_Sabri
+c177	author	Nivîserê yekem romana kurdî «Şivanê Kurmanca» kî ye? «Erebê ...»	Şemo	phase_70_erebe_semo	«Şivanê Kurmanca» di sala 1935an de li Yerevanê çap bû.	https://en.wikipedia.org/wiki/Arab_Shamilov
+c178	culture	Amûra pifê ya bi dengê bilind ku bi daholê re di dawetan de tê lêdan çi ye?	Zirne	phase_72_dahol_zurna	Dahol û zirne dilê dawetên kurdî ne.	https://en.wikipedia.org/wiki/Zurna
+c179	culture	Amûra têlî ya ku bi kevanê tê lêdan û li ser çokan tê girtin çi ye?	Kemançe	phase_73_kamancheh	Dengê kemançeyê xemgîn û nerm e.	https://en.wikipedia.org/wiki/Kamancheh
+c180	culture	Cureyek strana evînê ya herêma Hewlêr û Mukriyanê ku bi dengê dirêj tê gotin çi ye?	Heyran	phase_74_heyran	Heyran pir caran behsa dûrî û evînê dike.	https://en.wikipedia.org/wiki/Kurdish_music
+c181	culture	Cureyek strana kurdî ya ku pir caran behsa mêrxasî û evînê dike û navê wê tê wateya «xort» çi ye?	Lawik	phase_75_lawik	Lawik û heyran du cureyên sereke yên strana folklorî ya kurdî ne.	https://en.wikipedia.org/wiki/Kurdish_music
+c182	person	Kîjan dengbêja jin a ji Amedê wek «dengê zêrîn» ê strana kurdî tê nasîn?	Eyşeşan	phase_76_ayse_san	Eyşe Şan di sala 1938an de li Amedê hat dinyayê.	https://en.wikipedia.org/wiki/Ayşe_Şan
+c183	person	Kîjan stranbêjê navdar ê Bokanê bi sedan stran tomar kirin? «Hesen ...»	Zîrek	phase_77_hassan_zirak	Hesen Zîrek di sala 1921ê de li Bokanê hat dinyayê.	https://en.wikipedia.org/wiki/Hassan_Zirak
+c184	person	Stranbêjê kerkûkî yê ku wek «mamosteyê meqaman» tê nasîn «Elî ...» ye. Navê wî yê duyem çi ye?	Merdan	phase_78_ali_mardan	Elî Merdan bi meqamên xwe yên kurdî tê nasîn.	https://en.wikipedia.org/wiki/Ali_Mardan
+c185	person	Dengbêjê navdar «Mihemed Arif ...» ku dengê wî di radyoya kurdî ya Bexdayê de belav dibû. Nasnavê wî çi ye?	Cizîrî	phase_79_arif_cizrawi	Mihemed Arif Cizîrî bi stranên folklorî yên herêma Botanê tê nasîn.	https://en.wikipedia.org/wiki/Mihemed_Arif_Cizîrî
+c186	person	Yek ji yekem jinên stranbêj ên kurd ku di salên 1920an de stran tomar kirin kî ye?	Meryemxan	phase_80_maryam_khan	Meryem Xan yek ji pêşengên strana kurdî ya tomarkirî ye.	https://en.wikipedia.org/wiki/Maryam_Khan
+c187	culture	Xwarina gilover a ji savar an birincê ku hundirê wê goşt e çi ye?	Kutilk	phase_82_kutilk	Kutilkên birincê xwarineke navdar a Başûrê Kurdistanê ne.	https://en.wikipedia.org/wiki/Kibbeh
+c188	culture	Ew şîranî ya ku xurme an gwîz tê de ye û di cejnan de tê çêkirin çi ye?	Kulîçe	phase_85_kulice	Bîna hêl û rûnê kurdî ji kulîçeyê tê.	https://en.wikipedia.org/wiki/Klecha
+c189	culture	Nanekî zirav ê bi pîvazên çolê tijekirî yê ku li herêma Silêmaniyê navdar e çi ye?	Kelane	phase_87_kelane	Kelane bi piranî di biharê de tê çêkirin.	https://en.wikipedia.org/wiki/Kurdish_cuisine
+c190	culture	Genimê kelandî, hişkkirî û hêrayî yê ku di xwarina kurdî de pir tê bikaranîn çi ye?	Savar	phase_88_savar	Savar di dawiya havînê de tê amadekirin û ji bo zivistanê tê hilanîn.	https://en.wikipedia.org/wiki/Bulgur
+c191	culture	Şeva berî dawetê ku destên bûkê bi rengekî sor ê xwezayî tên boyaxkirin şeva çi ye?	Hine	phase_89_henna_night	Şeva hineyê tijî stran û govend e.	https://en.wikipedia.org/wiki/Henna_night
+c192	nature	Ew ajalê bi xal ê kêmdîtî yê ku hîn li çiyayên Kurdistanê dijî çi ye?	Pling	phase_92_leopard	Plingê farisî li herêmên çiyayî yên sînorî tê dîtin.	https://en.wikipedia.org/wiki/Persian_leopard
+c193	nature	Ji nêrê bizina kovî ya bi qiloçên dirêj û xwar re bi kurdî çi tê gotin?	Kel	phase_93_wild_goat	Bizina kovî bi hêsanî li zinarên asê hildikişe.	https://en.wikipedia.org/wiki/Wild_goat
+c194	nature	Dara herî pir a daristanên Zagrosê kîjan e ku fêkiyê wê dişibe gwîzan?	Berû	phase_95_oak	Daristanên berûyan li Zagrosê bi hezaran salî ne.	https://en.wikipedia.org/wiki/Quercus_brantii
+c195	nature	Ew şîraniya xwezayî ya ku li ser pelên dara berûyan tê berhevkirin çi ye?	Gezo	phase_99_gezo	Gezo berhema kêzikeke biçûk e li ser pelên berûyan.	https://en.wikipedia.org/wiki/Manna
+c196	nature	Kulîlka kovî ya ku fêkiyê wê sor e û navekî xweşik ê keçên kurd e jî çi ye?	Şîlan	phase_100_wild_rose	Fêkiyê şîlanê pir vîtamîn C tê de ye.	https://en.wikipedia.org/wiki/Rosa_canina
+c197	culture	Zaravayê kurdî yê bakur ku herî zêde axêverên wî hene çi ye?	Kurmancî		Kurmancî li Bakur, Rojava û beşek ji Başûr û Rojhilat tê axaftin.	https://en.wikipedia.org/wiki/Kurmanji
+c198	culture	Zaravayê kurdî yê navendî yê ku li Hewlêr, Silêmanî û Sineyê tê axaftin çi ye?	Soranî		Soranî ji rastê ber bi çepê ve tê nivîsîn.	https://en.wikipedia.org/wiki/Sorani
+c199	culture	Zaravayê ku helbestvanên wek Mewlewî û Bêsaranî pê helbest nivîsîne çi ye?	Hewramî		Hewramî (goranî) zimanê edebî yê Mîrîtiya Erdelanan bû.	https://en.wikipedia.org/wiki/Gorani_language
+c200	book	Navê yekem rojnameya kurdî ya ku di 22ê Nîsana 1898an de li Qahîreyê derket çi bû?	Kurdistan		22ê Nîsanê wek Roja Rojnamegeriya Kurdî tê nasîn.	https://en.wikipedia.org/wiki/Kurdistan_(newspaper)
+c201	person	Rojnameya «Kurdistan» a sala 1898an ji aliyê «Miqdad Midhet ...» ve derket. Navê malbata wî çi ye?	Bedirxan		Malbata Bedirxaniyan gelek ronakbîrên kurd gihandin.	https://en.wikipedia.org/wiki/Miqdad_Midhat_Bedir_Khan
+c202	book	Navê wê kovara ku Celadet Bedirxan di sala 1932an de li Şamê bi alfabeya latînî derxist çi ye?	Hawar		Kovara Hawar bingeha nivîsîna kurmancî bi latînî danî.	https://en.wikipedia.org/wiki/Hawar_(magazine)
+c203	culture	15ê Gulanê wek roja çi tê nasîn? «Roja ...ê Kurdî»	Ziman		Roja Zimanê Kurdî bi bîranîna hejmara yekem a kovara Hawarê hatiye diyarkirin.	https://en.wikipedia.org/wiki/Kurdish_language_day
+c204	history	Kîjan serkirdeyê kurd ê sedsala 12an xanedana Eyûbiyan damezrand û li Tikrîtê hat dinyayê?	Selahedîn		Selahedînê Eyûbî bi dadmendî û rêzgirtina li dijminên xwe navdar bû.	https://en.wikipedia.org/wiki/Saladin
+c205	history	Xanedana Selahedîn bi çi navî tê nasîn?	Eyûbî		Navê Eyûbî ji bavê Selahedîn «Eyûb» hatiye.	https://en.wikipedia.org/wiki/Ayyubid_dynasty
+c206	history	Navê gelekî kevn ê îranî yê ku pir caran wek bav û kalên kurdan tê dîtin û paytexta wan Hegmetane bû çi ye?	Med		Paytexta Medan Hegmetane bû ku niha Hemedan e.	https://en.wikipedia.org/wiki/Medes
+c207	history	Hegmetane, paytexta kevn a Medan, niha bi çi navî tê nasîn?	Hemedan		Hemedan yek ji bajarên herî kevn ên cîhanê ye.	https://en.wikipedia.org/wiki/Hamadan
+c208	history	Navê wê mîrîtiya kurdî ya ku Silêmanî paytexta wê bû çi bû?	Baban		Mîrîtiya Babanan heta sala 1850yî berdewam bû.	https://en.wikipedia.org/wiki/Baban
+c209	history	Navê wê mîrîtiya kurdî ya ku Sine paytexta wê bû çi bû?	Erdelan		Mîrîtiya Erdelanan bi sedsalan li Rojhilatê Kurdistanê desthilatdar bû.	https://en.wikipedia.org/wiki/Ardalan
+c210	history	Navê wê mîrîtiya ku Rewandiz paytexta wê bû û Mîr Mihemedê Kor serokê wê bû çi ye?	Soran		Mîr Mihemedê Kor li Rewandizê kargeha çekan ava kir.	https://en.wikipedia.org/wiki/Soran_Emirate
+c211	history	Navê wê mîrîtiya ku Cizîr navenda wê bû û Mîr Bedirxan serokê wê bû çi ye?	Botan		Mîr Bedirxan ji 1821ê heta 1847an mîrê Botanê bû.	https://en.wikipedia.org/wiki/Bohtan
+c212	history	Navê wê xanedana kurdî ya ku di sedsalên 10 û 11an de Amed û Farqînê birêve dibir çi ye?	Merwanî		Pira Dehderî ya Amedê di serdema Merwaniyan de hat avakirin.	https://en.wikipedia.org/wiki/Marwanids_(Diyar_Bakr)
+c213	history	Navê xanedaneke kurdî ya ku ji sedsala 10an heta 12an li Qefqasyayê (Gence û Anî) desthilatdar bû çi ye?	Şeddadî		Şeddadî li Genceyê û paşê li Aniyê desthilatdar bûn.	https://en.wikipedia.org/wiki/Shaddadids
+c214	history	Navê xanedaneke kurdî ya ku di sedsala 10an de li herêma Kirmaşan û Dînewerê desthilatdar bû çi ye?	Hesenewî		Hesenewî bi navê Hesenewey kurê Huseyn hatine binavkirin.	https://en.wikipedia.org/wiki/Hasanwayhids
+c215	history	Navê bajarê kevn ê nêzî Kirmaşanê ku zanyar «Ebû Henîfeyê ...» jê derketiye çi ye?	Dînewer		Ebû Henîfeyê Dînewerî pirtûkeke navdar li ser riwekan nivîsî.	https://en.wikipedia.org/wiki/Dinawar
+c216	science	Zanyarê sedsala 9an ku «Pirtûka Riwekan» nivîsî û wek bavê riweknasiyê tê nasîn «Ebû Henîfeyê ...» ye.	Dînewerî		Ebû Henîfeyê Dînewerî di stêrnasî û matematîkê de jî xebitî.	https://en.wikipedia.org/wiki/Abu_Hanifa_Dinawari
+c217	science	Dîroknasê navdar ê ji Cizîrê ku pirtûka «El-Kamil fî et-Tarîx» nivîsî «Îbn el-...» e.	Esîr		Îbn el-Esîr di sala 1160î de li Cizîrê hat dinyayê.	https://en.wikipedia.org/wiki/Ibn_al-Athir
+c218	science	Zanyarê hewlêrî yê ku ferhengeke mezin a jiyannameyên kesan nivîsî «Îbn ...» e.	Xelekan		Îbn Xelekan di sala 1211an de li Hewlêrê hat dinyayê.	https://en.wikipedia.org/wiki/Ibn_Khallikan
+c219	science	Endazyarê sedsala 12an ê ji Cizîrê ku pirtûkeke navdar li ser makîneyên mekanîkî û demjimêran nivîsî kî ye?	Cezerî		Îsmaîl el-Cezerî wek yek ji pêşengên robot û makîneyên xweber tê hesibandin.	https://en.wikipedia.org/wiki/Al-Jazari
+c220	culture	Ew raxistina destçêkirî ya bi neqş ku jinên kurd ji hiriyê dihûnin çi ye?	Xalîçe		Xalîçeyên Sine û Bîcarê li cîhanê navdar in.	https://en.wikipedia.org/wiki/Kurdish_rug
+c221	culture	Ji raxistineke zirav a bê pirz a ku bi destan tê hûnandin re çi tê gotin?	Kilîm		Neqşên li ser kilîman pir caran wateya sembolîk hene.	https://en.wikipedia.org/wiki/Kilim
+c222	culture	Ew pêlava spî ya destçêkirî ya ku li Hewramanê tê çêkirin û ji pembû ye çi ye?	Klaş		Klaşên Hewramanê di havînê de hênik in.	https://en.wikipedia.org/wiki/Klash
+c223	culture	Cilê mêran ê kurdî yê ji hiriyê bi kurmancî «şal û şapik» e; peyva yekem çi ye?	Şal		Şal û şapik cilê kevn ê mêrên kurd e.	https://en.wikipedia.org/wiki/Kurdish_clothing
+c224	culture	Meha yekem a sala kurdî ya ku bi Newrozê dest pê dike bi kurmancî çi ye?	Xakelêwe		Sala kurdî di 21ê Adarê de dest pê dike.	https://en.wikipedia.org/wiki/Kurdish_calendar
+c225	culture	Ew hesinkarê ku di efsaneya Newrozê de Dehaqê zalim hilweşîne kî ye?	Kawa		Li gorî efsaneyê, Kawa agirek li ser çiyê vêxist da ku azadiyê ragihîne.	https://en.wikipedia.org/wiki/Kawa_the_blacksmith
+c226	culture	Qralê zalim ê efsaneya Newrozê ku du mar li ser milên wî bûn kî ye?	Dehaq		Efsaneya Kawa û Dehaq di Şahnameya Firdewsî de jî heye.	https://en.wikipedia.org/wiki/Zahhak
+c227	nature	Gola şor a mezin a Rojhilatê Kurdistanê ku di salên dawî de pir zuha bûye çi ye?	Urmiye		Gola Urmiyê berê yek ji golên şor ên herî mezin ên cîhanê bû.	https://en.wikipedia.org/wiki/Lake_Urmia
+c228	nature	Kîjan çiya di navbera Hewlêr û Şeqlaweyê de ye?	Sefîn		Çiyayê Sefînê bi daristan û kaniyên xwe tê nasîn.	https://en.wikipedia.org/wiki/Mount_Sefin
+c229	nature	Kîjan çiya li rojhilatê bajarê Silêmaniyê ye û nîşana bajêr e?	Goyje		Gelek helbestvanên Silêmaniyê behsa Goyjeyê kirine.	https://en.wikipedia.org/wiki/Mount_Goyzha
+c230	nature	Navê rêzeçiyayekî bilind li sînorê Başûr û Rojhilatê Kurdistanê, nêzî Serdeştê, çi ye?	Qendîl		Çiyayên Qendîlê piraniya salê bi berfê ne.	https://en.wikipedia.org/wiki/Mount_Qandil
+c231	nature	Yek ji çiyayên herî bilind ê Bakurê Kurdistanê ku li bakurê Gola Wanê ye kîjan e?	Sîpan		Sîpan çiyayekî volqanî yê kevn e.	https://en.wikipedia.org/wiki/Mount_Süphan
+c232	nature	Navê wî çemê ku Bendava Derbendîxanê li ser e çi ye?	Sîrwan		Çemê Sîrwanê ji Rojhilatê Kurdistanê derdikeve.	https://en.wikipedia.org/wiki/Sirwan_River
+c233	nature	Navê wî çemê ku di bajarê Zaxoyê re derbas dibe çi ye?	Xabûr		Çemê Xabûrê li nêzî Fêşxabûrê dirije Dîcleyê.	https://en.wikipedia.org/wiki/Khabur_(Tigris)
+c234	nature	Navê wî çemê zelal ê ku di herêma Dersîmê re diherike çi ye?	Munzûr		Kaniyên Munzûrê ji bo xelkê herêmê pîroz in.	https://en.wikipedia.org/wiki/Munzur_River
+c235	nature	Ji wî çûkê nêçîrvan ê mezin ê ku li bilindahiyên çiyan hêlînê çêdike re çi tê gotin?	Eylo		Çavên eylo pir tûj in.	https://en.wikipedia.org/wiki/Golden_eagle
+c236	nature	Ew kulîlka sor a ku di biharê de li çiyayên Kurdistanê şîn dibe û helbestvanan pir behs kiriye çi ye?	Lale		Laleyên kovî li çiyayên Zagrosê pir in.	https://en.wikipedia.org/wiki/Tulipa
+c237	nature	Ew dara kovî ya ku fêkiyên wê yên biçûk tên qelandin û benîşt jî jê tê girtin çi ye?	Qezwan		Benîştê qezwanê li Kurdistanê navdar e.	https://en.wikipedia.org/wiki/Pistacia_atlantica
+c238	quote	«Eger min dûrtir dîtibe, ji ber ku ez li ser milên dêwan rawestiyame.» — Kê ev nivîsiye?	Newton		Îsaac Newton qanûna kişandina gerdûnî diyar kir.	https://en.wikiquote.org/wiki/Isaac_Newton
+c239	quote	«Jiyana ku neyê lêkolîn ne hêjayî jiyanê ye.» — Kê ev gotiye?	Sokrat		Ev gotina Sokrat di pirtûka «Parastin» a Platon de hatiye.	https://en.wikiquote.org/wiki/Socrates
+c240	quote	«Mirov tenê bi dil baş dibîne; ya girîng ji çavan re nayê dîtin.» — Kê ev nivîsiye?	Egzupêrî		Ev gotin ji pirtûka «Mîrzayê Piçûk» a Antoine de Saint-Exupéry ye.	https://en.wikiquote.org/wiki/The_Little_Prince
+c241	quote	«Hemû malbatên bextewar dişibin hev; her malbateke bêbext bi awayê xwe bêbext e.» — Kê ev nivîsiye?	Tolstoy		Ev hevok destpêka romana «Anna Karenîna» ye.	https://en.wikiquote.org/wiki/Anna_Karenina
+c242	quote	«Zarokên we ne zarokên we ne; ew kur û keçên hesreta jiyanê ne ji bo xwe.» — Kê ev nivîsiye?	Cubran		Ev gotin ji pirtûka «Pêxember» a Cubran Xelîl Cubran e ku di 1923an de çap bû.	https://en.wikiquote.org/wiki/Kahlil_Gibran
+c243	quote	«Bawerî ew çûk e ku ronahiyê hîs dike dema ku sibe hîn tarî ye.» — Kê ev nivîsiye?	Tagor		Rabindranath Tagor yekem Asyayî bû ku Xelata Nobelê ya Edebiyatê wergirt (1913).	https://en.wikiquote.org/wiki/Rabindranath_Tagore
+c244	quote	«Tiştên herî baş û xweşik ên cîhanê nayên dîtin û destê xwe lê nadin; divê bi dil bên hîskirin.» — Kê ev nivîsiye?	Keler		Helen Keler kor û ker bû, lê bû nivîser û mamoste.	https://en.wikiquote.org/wiki/Helen_Keller
+c245	quote	«Di jiyanê de tiştek tune ku jê bitirsî; tenê divê tu wê fêm bikî.» — Kê ev gotiye?	Kûrî		Marie Kûrî yekem kes bû ku du Xelatên Nobelê di du zanistên cuda de wergirt.	https://en.wikiquote.org/wiki/Marie_Curie
+c246	quote	«Tiştek ji ramaneke ku dema wê hatiye bihêztir nîne.» — Kê ev nivîsiye?	Hûgo		Victor Hûgo nivîserê romana «Sefîl» e.	https://en.wikiquote.org/wiki/Victor_Hugo
+c247	quote	«Rastî ji çîrokê ecêbtir e.» — Kê ev nivîsiye?	Twayn		Mark Twayn nivîserê «Serpêhatiyên Tom Sawyer» e.	https://en.wikiquote.org/wiki/Mark_Twain
+c248	quote	«Çiqas balkêş e ku tu kes ne hewce ye yek kêliyê jî li bendê bimîne da ku dest bi baştirkirina cîhanê bike.» — Kê ev nivîsiye?	Frank		Anne Frank ev di bîranînên xwe de nivîsî ku paşê bû pirtûkeke navdar.	https://en.wikiquote.org/wiki/Anne_Frank
+c249	quote	«Jêhatîbûn ji sedî yek îlham e û ji sedî not û neh xwêdan e.» — Kê ev gotiye?	Edîson		Thomas Edîson zêdetirî hezar dahênan tomar kirin.	https://en.wikiquote.org/wiki/Thomas_Edison
+c250	quote	«Birçî bimîne, xweşbawer bimîne.» — Kê ev gotiye?	Jobs		Steve Jobs ev di axaftineke Zanîngeha Stanfordê ya sala 2005an de got.	https://en.wikiquote.org/wiki/Steve_Jobs
+c251	quote	«Kî ne em? (navê helbesteke navdar)» — Kê ev nivîsiye?	Cegerxwîn		«Kî ne em?» yek ji helbestên herî navdar ên Cegerxwîn e û bûye stran jî.	https://en.wikipedia.org/wiki/Cigerxwîn
+c252	place	Bajarê kevirîn Petra yê ku di nav zinaran de hatiye kolandin li kîjan welatî ye?	Urdun		Petra paytexta Nebetiyan bû.	https://en.wikipedia.org/wiki/Petra
+c253	place	Ayasofya li kîjan bajarî ye?	Stenbol		Ayasofya di sedsala 6an de hat avakirin.	https://en.wikipedia.org/wiki/Hagia_Sophia
+c254	place	Akropolîs û perestgeha Partenonê li kîjan bajarî ne?	Atîna		Partenon nêzî 2400 sal berê hat avakirin.	https://en.wikipedia.org/wiki/Acropolis_of_Athens
+c255	place	Xaniyê operayê yê navdar ê bi şiklê bayvanan li kîjan bajarî ye?	Sîdney		Opera Sîdneyê di sala 1973an de vebû.	https://en.wikipedia.org/wiki/Sydney_Opera_House
+c256	place	Navê bajarê kevn ê Hammurabî û baxçeyên daleqandî çi bû?	Babil		Şûnwarên Babilê nêzî bajarê Hilleyê yê îroyîn in.	https://en.wikipedia.org/wiki/Babylon
+c257	place	Paytexta Sûriyeyê ku yek ji bajarên herî kevn ên niştecîh ên cîhanê ye çi ye?	Şam		Kovara Hawar li Şamê derket.	https://en.wikipedia.org/wiki/Damascus
+c258	nature	Nizimtirîn xala li ser bejê li ber deryayek pir şor e: «Deryaya ...».	Mirî		Ava Deryaya Mirî ewqas şor e ku mirov bi hêsanî li ser dimîne.	https://en.wikipedia.org/wiki/Dead_Sea
+c259	nature	Gola girtî ya herî mezin a cîhanê li bakurê Îranê çi ye?	Xezer		Deryaya Xezerê bi rastî gola herî mezin a cîhanê ye.	https://en.wikipedia.org/wiki/Caspian_Sea
+c260	science	Gerstêrka herî mezin a Sîstema Rojê çi ye?	Jupîter		Jupîter zêdetirî 90 heyvên xwe hene.	https://en.wikipedia.org/wiki/Jupiter
+c261	science	Ew gerstêrka ku bi xelekên xwe yên xweşik tê nasîn çi ye?	Saturn		Xelekên Saturnê ji qeşa û keviran pêk hatine.	https://en.wikipedia.org/wiki/Saturn
+c262	science	Ajalê herî mezin ê dinyayê ku li deryayê dijî çi ye? (cureyê şîn)	Neheng		Nehenga şîn dikare nêzî 30 metre dirêj be.	https://en.wikipedia.org/wiki/Blue_whale
+c263	science	Madeya xwezayî ya herî hişk ku ji karbonê pêk tê çi ye?	Almas		Almas û grafît herdu ji karbonê pêk tên.	https://en.wikipedia.org/wiki/Diamond
+c264	science	Ew metala ku xwîn rengê sor jê digire û pola jê tê çêkirin çi ye?	Hesin		Hesin metala herî pir a di nav dinyayê de ye.	https://en.wikipedia.org/wiki/Iron
+c265	science	Dahênerê telefonê yê ku di 1876an de mafê dahênanê wergirt kî ye?	Bell		Alexander Graham Bell li Skotlandê hat dinyayê.	https://en.wikipedia.org/wiki/Alexander_Graham_Bell
+c266	science	Ew elmanê ku di sedsala 15an de çapxaneya bi tîpên livok dahênand kî ye?	Gûtenberg		Yek ji pirtûkên pêşîn ên Gûtenberg çap kirin Încîl bû.	https://en.wikipedia.org/wiki/Johannes_Gutenberg
+c267	science	Ew zanyarê ku di 1928an de penîsîlîn dît kî ye?	Fleming		Penîsîlîn yekem antîbiyotîka berfireh bû.	https://en.wikipedia.org/wiki/Alexander_Fleming
+c268	science	Nivîserê pirtûka «Eslê Cureyan» (1859) kî ye?	Darwîn		Darwîn bi gemiya Beagle rêwîtiyeke pênc salan kir.	https://en.wikipedia.org/wiki/Charles_Darwin
+c269	science	Ew zanyarê îtalî yê ku teleskop bi kar anî û heyvên Jupîterê dît kî ye?	Galîleo		Galîleo çar heyvên mezin ên Jupîterê di 1610an de dîtin.	https://en.wikipedia.org/wiki/Galileo_Galilei
+c270	science	Yekem mirovê ku di 1961ê de çû valahiya fezayê kî ye?	Gagarîn		Rêwîtiya Gagarîn nêzî 108 deqîqeyan dom kir.	https://en.wikipedia.org/wiki/Yuri_Gagarin
+c271	science	Bijîşk û fîlozofê navdar «Îbn ...» nivîserê «Qanûna Bijîşkiyê» kî ye?	Sîna		Pirtûka Qanûna Bijîşkiyê ya Îbn Sîna bi sedsalan li Ewropayê dihat xwendin.	https://en.wikipedia.org/wiki/Avicenna
+c272	person	Ew bestekarê elman ê ku Senfoniya Nehemîn çêkir dema ku nedibihîst kî ye?	Bethoven		Bethoven di 1770yî de li bajarê Bonnê hat dinyayê.	https://en.wikipedia.org/wiki/Ludwig_van_Beethoven
+c273	person	Ew bestekarê awistiryayî yê ku di pênc saliya xwe de dest bi bestekirinê kir kî ye?	Mozart		Mozart zêdetirî 600 berhemên muzîkê çêkirin.	https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart
+c274	person	Wênesazê tabloyên «Şeva Stêrkdar» û «Gulberojk» kî ye?	Vangog		Van Gogh di tenê deh salan de nêzî 2100 berhemên hunerî çêkirin.	https://en.wikipedia.org/wiki/Vincent_van_Gogh
+c275	book	Nivîserê «Şahname» kî ye?	Firdewsî		Firdewsî nêzî sî salan li ser Şahnameyê xebitî.	https://en.wikipedia.org/wiki/Shahnameh
+c276	book	Helbestvanê yewnanî yê kevn ku «Îlyada» û «Odîsa» bi wî ve tên girêdan kî ye?	Homeros		Odîsa behsa vegera Odîsêws a malê dike.	https://en.wikipedia.org/wiki/Odyssey
+c277	book	Nivîserê pirtûkên «Gulistan» û «Bostan» kî ye?	Sadî		Sadî ji Şîrazê bû.	https://en.wikipedia.org/wiki/Gulistan_(book)
+c278	book	Navê lehengê romana Daniel Defoe yê ku 28 salan li giraveke vala jiya çi ye?	Robinson		Robinson Crusoe di sala 1719an de çap bû.	https://en.wikipedia.org/wiki/Robinson_Crusoe
+c279	book	Nivîserê romana «Şer û Aştî» kî ye?	Tolstoy		Tolstoy ev roman di navbera 1863 û 1869an de nivîsî.	https://en.wikipedia.org/wiki/War_and_Peace
+c280	book	Navê wê keçê ku di «Hezar û Yek Şev» de her şev çîrokek ji qral re vedibêje çi ye?	Şehrezad		Çîrokên Eladîn û Sindbad jî di Hezar û Yek Şevê de ne.	https://en.wikipedia.org/wiki/One_Thousand_and_One_Nights
+c281	nature	Ew fêkiyê porteqalî yê nerm ê ku dendikekî hişk heye û hişk jî tê kirin çi ye?	Mişmiş		Meletî bi mişmişên xwe navdar e.	https://en.wikipedia.org/wiki/Apricot
+c282	nature	Ew dara ku di destpêka biharê de kulîlkên spî û pembe vedike û dendikê wê tê xwarin çi ye?	Behîv		Dara behîvê yek ji darên pêşîn e ku biharê kulîlk vedike.	https://en.wikipedia.org/wiki/Almond
+c283	nature	Ew fêkiyê zer ê bînxweş ê ku hişk e û pir caran dibe reçel çi ye?	Bihok		Bîna bihokê pir xweş e.	https://en.wikipedia.org/wiki/Quince
+c284	nature	Ew fêkiyê biçûk ê mor an zer ê tirşik çi ye?	Hilû		Hilûyên tirş bi xwê tên xwarin.	https://en.wikipedia.org/wiki/Plum
+c285	nature	Ew fêkiyê zer û şirîn ê ji malbata zebeşê ku hundirê wî tijî tov e çi ye?	Petîx		Petîx di havîna germ de digihîje.	https://en.wikipedia.org/wiki/Melon
+c286	nature	Ew fêkiyê nerm ê ku çermê wî wek qedîfeyê mûyên hûr hene çi ye?	Xox		Xox di eslê xwe de ji Çînê hatiye.	https://en.wikipedia.org/wiki/Peach
+c287	nature	Ew tîrêja elektrîkî ya bihêz a ku di baranê de ezmên ronî dike çi ye?	Birûsk		Ronahiya birûskê berî dengê gurmînê digihe, ji ber ku ronahî bileztir e.	https://en.wikipedia.org/wiki/Lightning
+c288	nature	Ji çiyayê ku ji hundir kevirên helandî û agir derdixe re çi tê gotin?	Volkan		Çiyayên Agirî, Sîpan û Nemrûd volkanên kevn in.	https://en.wikipedia.org/wiki/Volcano
+c289	science	Ew kevir an metala ku hesin dikişîne cem xwe çi ye?	Mixnatîs		Her mixnatîsek xwedî cemsera bakur û başûr e.	https://en.wikipedia.org/wiki/Magnet
+c290	science	Ew xijendeyên dêw ên ku nêzî 66 milyon sal berê tune bûn çi ne?	Dînozor		Hin dînozor ji otomobîlekê biçûktir bûn.	https://en.wikipedia.org/wiki/Dinosaur
+c291	history	Birayên Wright di sala 1903an de cara yekem bi çi firiyan?	Balafir		Firîna wan a yekem tenê 12 çirkeyan dom kir.	https://en.wikipedia.org/wiki/Wright_brothers
+c292	history	Marconi bi dahênana kîjan amûra bêtêl a ku deng bi pêlan diguhezîne tê nasîn?	Radyo		Marconi di sala 1909an de Xelata Nobelê ya fîzîkê wergirt.	https://en.wikipedia.org/wiki/Guglielmo_Marconi
+c293	history	Riya bazirganiyê ya kevn a di navbera Çîn û Ewropayê de bi navê kîjan qumaşî hatiye binavkirin?	Hevrîşim		Riya Hevrîşimê di Kurdistanê re derbas dibû.	https://en.wikipedia.org/wiki/Silk_Road
+c294	history	Ew dahênana girîng a ku nêzî 5500 sal berê li Mezopotamyayê derket û erebe livand çi ye?	Teker		Tekerên herî kevn ji darê hatibûn çêkirin.	https://en.wikipedia.org/wiki/Wheel
+c295	history	Kîjan deryavan di sala 1492an de gihîşt parzemîna Amerîkayê?	Kolomb		Kolomb bawer dikir ku gihîştiye Hindistanê.	https://en.wikipedia.org/wiki/Christopher_Columbus
+c296	culture	Lîstikên Olîmpiyê yên kevn li kîjan welatî dest pê kirin?	Yewnan		Lîstikên Olîmpiyê yên nûjen di sala 1896an de li Atînayê dest pê kirin.	https://en.wikipedia.org/wiki/Olympic_Games
+c297	culture	Kîjan welatî herî zêde caran Kûpaya Cîhanê ya futbolê bi dest xistiye?	Brezîl		Brezîlê pênc caran Kûpaya Cîhanê bi dest xistiye.	https://en.wikipedia.org/wiki/FIFA_World_Cup
+c298	culture	Di lîstika satrancê de kîjan kevir bi şiklê tîpa L diçe?	Hesp		Satranc ji Hindistanê dest pê kiriye.	https://en.wikipedia.org/wiki/Chess
+c299	culture	Di destana «Xecê û ...» de, evîndar ji Çiyayê Sîpanê dikeve. Navê wî çi ye?	Siyabend		Xecê û Siyabend yek ji destanên evînê yên herî navdar ên kurdî ye.	https://en.wikipedia.org/wiki/Xec_û_Siyabend
+c300	culture	Di destana Mem û Zînê de, navê wî kesê xerab ê ku navbera evîndaran xera dike çi ye?	Beko		Navê «Beko» di kurdî de bûye nîşana durûtiyê.	https://en.wikipedia.org/wiki/Mem_and_Zin
+c301	culture	Ew kevirtirașê ku di destana «Şîrîn û ...» de ji bo evîna xwe Çiyayê Bîsitûnê kola kî ye?	Ferhad		Şîrîn û Ferhad li herêma Kirmaşanê derbas dibe.	https://en.wikipedia.org/wiki/Farhad_(Shahnameh)
+c302	culture	Ji wî kesê ku li pêşiya rêza govendê destmalê dizivirîne re çi tê gotin?	Serçopî		Serçopî rîtm û gavên govendê diyar dike.	https://en.wikipedia.org/wiki/Kurdish_dances
+c303	culture	Ew perçeyê qumaşê rengîn ê ku serçopî di destê xwe de digire û dizivirîne çi ye?	Destmal		Destmal livîna govendê xweşiktir dike.	https://en.wikipedia.org/wiki/Kurdish_dances
+c304	culture	Ew gogên mastê hişkkirî yên ku ji bo zivistanê tên hilanîn çi ne?	Keşk		Keşk ji mast an dewê kelandî tê çêkirin.	https://en.wikipedia.org/wiki/Kashk
+c305	culture	Ew tawaya metal a qelew a ku nanê tenik li ser tê pijandin çi ye?	Sêl		Nanê sêlê pir tenik e û zû dipije.	https://en.wikipedia.org/wiki/Saj_bread
+c306	culture	Ew amûra têlî ya stûdirêj a ku bi tiliyan tê lêdan û li cem Yarsanan pîroz e çi ye?	Tembûr		Tembûr yek ji amûrên herî kevn ên herêmê ye.	https://en.wikipedia.org/wiki/Tanbur
+c307	culture	Ew amûra têlî ya ku hunermendên Bakur pir bi kar tînin û wek «bağlama» jî tê nasîn çi ye?	Saz		Saz çend cureyên bi mezinahiyên cuda hene.	https://en.wikipedia.org/wiki/Bağlama
+c308	place	Kîjan bajar bi hewza masiyên pîroz tê nasîn û Girê Mirazan nêzî wê ye?	Riha		Riha yek ji bajarên herî kevn ên herêmê ye.	https://en.wikipedia.org/wiki/Şanlıurfa
+c309	place	Navê wî çiyayê dirêj ê rojavayê Mûsilê ku mala kevn a êzidiyan e çi ye?	Şingal		Çiyayê Şingalê nêzî 100 kîlometre dirêj e.	https://en.wikipedia.org/wiki/Sinjar_Mountains
+c310	place	Kîjan bajar bi berhema mişmişan li cîhanê navdar e?	Meletî		Piraniya mişmişên hişk ên cîhanê ji herêma Meletiyê tên.	https://en.wikipedia.org/wiki/Malatya
+c311	place	Gola Zrêbarê li nêzî kîjan bajarî ye?	Merîwan		Merîwan bajarekî kesk e nêzî sînorê Başûr.	https://en.wikipedia.org/wiki/Marivan
+c312	quote	«Dema ku em nikarin rewşekê biguherînin, em tên ceribandin ku xwe biguherînin.» — Kê ev nivîsiye?	Frankl		Viktor Frankl pirtûka «Mirov li pey wateyê» nivîsî.	https://en.wikiquote.org/wiki/Viktor_Frankl
+c313	quote	«Riya tenê ya ku hevalekî te hebe ew e ku tu bi xwe heval bî.» — Kê ev nivîsiye?	Emerson		Ralph Waldo Emerson ev di gotara «Hevaltî» de nivîsiye.	https://en.wikiquote.org/wiki/Ralph_Waldo_Emerson
+c314	quote	«Ez çûm daristanê ji ber ku min dixwest bi hişyarî bijîm.» — Kê ev nivîsiye?	Toro		Henry David Toro ev di pirtûka «Walden» de nivîsiye.	https://en.wikiquote.org/wiki/Henry_David_Thoreau
+c315	quote	«Dema ku tu tiştekî dizanî bêje ez dizanim, dema ku nizanî bêje nizanim; ev zanîn e.» — Kê ev gotiye?	Konfuçyus		Konfuçyus fîlozofekî çînî yê pênc sedsalan berî zayînê bû.	https://en.wikiquote.org/wiki/Confucius
+c316	quote	«Cihekî bidin min ku lê rawestim, ez ê dinyayê bilivînim.» — Kê ev gotiye?	Arşîmêdes		Arşîmêdes zanyarê yewnanî yê Sîrakûzayê bû û qanûna avjeniyê dît.	https://en.wikiquote.org/wiki/Archimedes
+c317	quote	«Bi zimanê kurdî bixwînin û binivîsin (naveroka banga helbestên wî)» — Kê ev nivîsiye?	Hacîqadir		Hacî Qadirê Koyî yek ji yekem helbestvanan bû ku bi zelalî daxwaza nivîsîna kurdî kir.	https://en.wikipedia.org/wiki/Haji_Qadir_Koyi
+c318	place	Bajarê Maçu Piçu yê Înkayan li ser çiyayên Andê li kîjan welatî ye?	Perû		Maçu Piçu di sedsala 15an de hat avakirin.	https://en.wikipedia.org/wiki/Machu_Picchu
+c319	place	Şûnwarên Persepolîsê li nêzî kîjan bajarî ne?	Şîraz		Persepolîs paytexta Hexamenişiyan bû.	https://en.wikipedia.org/wiki/Persepolis
+c320	place	Paytexta Ermenistanê ku Radyoya Kurdî ya Yerevanê lê bû çi ye?	Yerevan		Radyoya Kurdî ya Yerevanê di sala 1955an de dest pê kir.	https://en.wikipedia.org/wiki/Yerevan
+c321	science	Ew zanyarê fransî yê ku derziya kuçikê har çêkir û rêbaza paqijkirina şîr dît kî ye?	Pastor		Navê «pasteurîzekirin» ji navê wî hatiye.	https://en.wikipedia.org/wiki/Louis_Pasteur
+c322	science	Ew zanyarê sedsala 9an ku peyva «algorîtma» ji navê wî hatiye kî ye?	Xwarizmî		Peyva «cebir» ji navê pirtûkeke Xwarizmî hatiye.	https://en.wikipedia.org/wiki/Al-Khwarizmi
+c323	book	Nivîserê romana «Don Kîşot» kî ye?	Servantes		Don Kîşot wek yekem romana nûjen a Ewropayê tê dîtin.	https://en.wikipedia.org/wiki/Don_Quixote
+c324	book	Nivîserê «Komediya Xwedayî» kî ye?	Dante		Dante ev berhem bi îtalî nivîsî ne bi latînî.	https://en.wikipedia.org/wiki/Divine_Comedy
+c325	history	Kîjan qralê Makedonî di sala 331 berî zayînê de di şerekî nêzî Hewlêrê de Daryûşê Sêyem şikand?	Îskender		Ew şer wek Şerê Gaugamelayê tê nasîn.	https://en.wikipedia.org/wiki/Battle_of_Gaugamela
+c326	history	Kîjan qralê Babilî yek ji komên qanûnan ên herî kevn ên cîhanê li ser kevirekî nivîsî?	Hamurabî		Kevirê qanûnên Hamurabî niha li Muzexaneya Louvre ye.	https://en.wikipedia.org/wiki/Code_of_Hammurabi
+c327	history	Kîjan gelê kevn ê Mezopotamyayê yekem nivîsa bizmarî dahênan?	Sumerî		Nivîsa bizmarî nêzî 5000 sal berê dest pê kir.	https://en.wikipedia.org/wiki/Sumer
+c328	culture	Ew kirasê stûr ê ji kulavê tê çêkirin û şivanan ji baran û sermayê diparêze çi ye?	Kepenek		Av nakeve nav kepenekê.	https://en.wikipedia.org/wiki/Kepenek
+c329	author	Nivîserê romana «Siya Evînê» «Mehmed ...» e. Navê wî yê duyem çi ye?	Uzun		Mehmed Uzun yek ji pêşengên romana nûjen a kurmancî ye.	https://en.wikipedia.org/wiki/Mehmed_Uzun
+c330	author	Helbestvanê navdar ê hewlêrî «Ebdulla ...» ku helbestên wî yên kurt pir tên xwendin. Nasnavê wî çi ye?	Peşêw		Ebdulla Peşêw di sala 1946an de li Hewlêrê hat dinyayê.	https://en.wikipedia.org/wiki/Abdulla_Pashew
+c331	author	Helbestvanê sedsala 19an ê ku bi hewramî helbest dinivîsî û navê wî Ebdurrehîm bû bi kîjan nasnavî tê nasîn?	Mewlewî		Mewlewî yek ji helbestvanên herî mezin ên edebiyata hewramî ye.	https://en.wikipedia.org/wiki/Mawlawi_Tawagozi
+c332	author	Helbestvanê helebceyî «Ehmed Muxtar ...» ji kîjan malbat an eşîrê bû?	Caf		Ehmed Muxtar Caf hem helbestvan û hem rêvebirê herêmê bû.	https://en.wikipedia.org/wiki/Ahmad_Mukhtar_Jaf
+c333	person	Derhênerê fîlma «Demek ji bo serxweşiya hespan» ku di sala 2000an de li Cannesê xelat wergirt «Behmen ...» e.	Qubadî		Behmen Qubadî li bajarê Baneyê hat dinyayê.	https://en.wikipedia.org/wiki/Bahman_Ghobadi
+c334	person	Derhênerê fîlma «Rê» (Yol) ku di sala 1982an de Xelata Palmiyeya Zêrîn a Cannesê bi dest xist «Yilmaz ...» e.	Gûney		Yilmaz Gûney hem lîstikvan, hem nivîser û hem derhêner bû.	https://en.wikipedia.org/wiki/Yılmaz_Güney
+c335	person	Navê wê malbata muzîkê ya navdar a Sineyê ku komeke muzîka kurdî ava kirin çi ye?	Kamkar		Kamkaran muzîka kurdî bi cîhanê dan nasîn.	https://en.wikipedia.org/wiki/Kamkars
+c336	person	Stranbêjê navdar ê Rojavayê Kurdistanê «Mihemed ...» ji herêma Qamişloyê bû. Navê wî yê duyem çi ye?	Şêxo		Mihemed Şêxo di sala 1948an de hat dinyayê û di 1989an de çû ser dilovaniya xwe.	https://en.wikipedia.org/wiki/Mihemed_Şêxo
+c337	place	Navê kurdî yê bajarê Hekariyê çi ye?	Colemêrg		Colemêrg di nav çiyayên bilind ên başûrê rojhilatê Bakur de ye.	https://en.wikipedia.org/wiki/Hakkâri
+c338	place	Kîjan bajarê Bakurê Kurdistanê bi deşteke fireh û berdar a bi heman navî tê nasîn?	Mûş		Deşta Mûşê di biharê de tijî kulîlk dibe.	https://en.wikipedia.org/wiki/Muş
+c339	place	Bajarê bazirganiyê yê Rojhilatê Kurdistanê nêzî sînorê Başûr ku Behmen Qubadî lê hat dinyayê kîjan e?	Bane		Bane di nav çiyayên Zagrosê de ye.	https://en.wikipedia.org/wiki/Baneh
+c340	place	Kîjan bajarê Bakurê Kurdistanê bi fistiq û betaniyên mûyê bizinan tê nasîn?	Sêrt		Fistiqên Sêrtê dendikên mezin hene.	https://en.wikipedia.org/wiki/Siirt
