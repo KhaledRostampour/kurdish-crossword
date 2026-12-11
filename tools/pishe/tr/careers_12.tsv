@@ -1,0 +1,77 @@
+51905100	لێخوڕی کوورە و تەنوور و وشککەرەوە	کوورە، تەنوور و وشککەرەوەی پیشەسازی کۆنترۆڵ دەکات.	Operatorê firin û ziwakeran	Firin, tenûr û ziwakerên pîşesaziyê kontrol dike.
+51906100	پشکنەری کوالیتی و جیاکەرەوە	بەرهەم دەپشکنێت، دەکێشێت و هەڵەکان جیادەکاتەوە.	Kontrolkarê kalîteyê	Berheman kontrol dike, dikişîne û xeletiyan vediqetîne.
+51907100	زێڕنگەر و وەستای کانزای بەنرخ	خشڵی زێڕ و زیو دروست دەکات، چاکی دەکاتەوە و بەردی تێدادەنێت.	Zêrker	Xişrên zêr û zîv çêdike, tamîr dike û keviran tê de bi cih dike.
+51907106	وەستای بەردی گرانبەها و ئەڵماس	بەردی گرانبەها دەبڕێت، دەسوێت و هەڵیدەسەنگێنێت.	Hosteyê kevirên giranbiha û elmasan	Kevirên giranbiha dibire, dihesîne û nirxand dike.
+51908100	تەکنیسیەنی تاقیگەی ددان	ددانی دەستکرد، تاج و پرد بە پێی ڕێنمایی پزیشکی ددان دروست دەکات.	Teknîsyenê laboratuwara diranan	Diranên çêkirî, tac û piran li gorî rêberiya bijîşkê diranan çêdike.
+51908200	تەکنیسیەنی ئامرازی پزیشکی (ئەندامی دەستکرد)	ئەندامی دەستکرد و ئامرازی پاڵپشتی جەستە دروست دەکات.	Teknîsyenê amûrên bijîşkî (protez)	Endamên çêkirî û amûrên piştgiriya laş çêdike.
+51908300	تەکنیسیەنی تاقیگەی چاویلکە	شووشەی چاویلکە بە پێی ڕەچەتە دەبڕێت و دایدەنێت.	Teknîsyenê laboratuwara berçavkan	Camên berçavkan li gorî reçeteyê dibire û bi cih dike.
+51911100	لێخوڕی ئامێری پاکەتکردن و پڕکردن	ئامێری پڕکردن و پاکەتکردنی بەرهەم بەکاردەهێنێت.	Operatorê makîneyên pakêtkirin û tijîkirinê	Makîneyên tijîkirin û pakêtkirina berheman bi kar tîne.
+51912300	وەستای بۆیاخ و نەخشاندنی بەرهەم	بەرهەم بە دەست یان ئامراز بۆیاخ دەکات و دەینەخشێنێت.	Hosteyê boyax û xemilandina berheman	Berheman bi dest an amûran boyax dike û dixemilîne.
+51912400	لێخوڕی ئامێری بۆیاخی پرژێن	ئامێری پرژاندنی بۆیاخ و ڕووپۆش بەکاردەهێنێت.	Operatorê makîneyên boyaxa sprêyê	Makîneyên sprêkirina boyax û kaplamayê bi kar tîne.
+51914100	تەکنیسیەنی نیمچەگەیەنەر (Semiconductor)	چیپی ئەلیکترۆنی لە ژووری پاکدا بەرهەم دەهێنێت.	Teknîsyenê nîvgihîneran (Semiconductor)	Çîpên elektronîk di odeya paqij de hildiberîne.
+51915100	کرێکاری چاپکردنی وێنە	وێنە و فیلم چاپ دەکات و دەیشوات.	Karkerê çapkirina wêneyan	Wêne û fîlman çap dike û dişo.
+51916100	لێخوڕی ئامێری CNC	ئامێری CNC بۆ بڕین و تراشینی پارچە ڕێکدەخات و بەکاریدەهێنێت.	Operatorê makîneyên CNC	Makîneyên CNC ji bo birîn û tiraşkirina parçeyan eyar dike û bi kar tîne.
+51916200	پرۆگرامەری ئامێری CNC	پرۆگرامی ئامێری CNC (G-code) بە پێی نەخشەی CAD دەنووسێت.	Bernameçêkerê makîneyên CNC	Bernameyên makîneyên CNC (G-code) li gorî nexşeyên CAD dinivîse.
+51919100	لێخوڕی ئامێری چەسپاندن	ئامێری چەسپاندن و لکاندنی ماددە بەکاردەهێنێت.	Operatorê makîneyên zeliqandinê	Makîneyên zeliqandin û pêvekirina madeyan bi kar tîne.
+51919200	لێخوڕی ئامێری شوشتنی پیشەسازی	ئامێری شوشتن و پاککردنەوەی کانزا و بەرهەم بەکاردەهێنێت.	Operatorê makîneyên şûştina pîşesaziyê	Makîneyên şûştin û paqijkirina metal û berheman bi kar tîne.
+51919300	لێخوڕی ئامێری سارکردن و بەستن	ئامێری ساردکردنەوە و بەستنی خواردن و ماددە بەکاردەهێنێت.	Operatorê makîneyên sarkirin û qerisandinê	Makîneyên sarkirin û qerisandina xwarin û madeyan bi kar tîne.
+51919400	هەڵکۆڵەر و نەخشکەر	نووسین و نەخش لەسەر کانزا، شووشە و بەرد هەڵدەکۆڵێت.	Neqşker û kolerê ser metalan	Nivîs û neqşan li ser metal, cam û keviran dikole.
+51919500	دروستکەری قاڵبی بەرد و گڵ و شووشە	بەرهەم لە گەچ، گڵ و ماددەی تر بە قاڵب دروست دەکات.	Çêkerê qalibên kevir, ax û camê	Berheman ji gêç, ax û madeyên din bi qaliban çêdike.
+51919503	بەردتاش و هەڵکۆڵەری بەرد	بەرد و مەڕمەڕ دەبڕێت و نەخشی تێدا هەڵدەکۆڵێت.	Kevirtiraş	Kevir û mermeran dibire û neqşan tê de dikole.
+51919504	وەستای شووشەگەری	شووشە بە فوو و گەرما شێوە دەدات و بەرهەمی جوان دروست دەکات.	Hosteyê camçêkirinê	Camê bi pif û germê şêwe dide û berhemên xweşik çêdike.
+51919505	گۆزەکەر (سفاڵ)	لە گڵ قاپ، گۆزە و بەرهەمی سفاڵ دروست دەکات.	Cerker (seramîkçî)	Ji axê qap, cer û berhemên seramîk çêdike.
+51919600	لێخوڕی ئامێری بەرهەمی کاغەز	ئامێری دروستکردنی کارتۆن، کیسە و بەرهەمی کاغەز بەکاردەهێنێت.	Operatorê makîneyên berhemên kaxezî	Makîneyên çêkirina karton, kîs û berhemên kaxezî bi kar tîne.
+51919700	دروستکەری تایە	تایەی ئۆتۆمبێل لە کارگەدا کۆدەکاتەوە.	Çêkerê lastîkan	Lastîkên otomobîlan li kargehê kom dike.
+51919800	یاریدەدەری کرێکارانی بەرهەمهێنان	کەرەستە دەگوازێتەوە و یارمەتی کرێکارانی کارگە دەدات.	Alîkarê karkerên hilberînê	Malzeme vediguhêze û alîkariya karkerên kargehê dike.
+53104100	سەرپەرشتیاری بارکردنی فڕۆکە	تیمی بارکردن و داگرتنی باری فڕۆکە ڕێکدەخات.	Serperiştiyarê barkirina balafiran	Tîmên barkirin û daxistina barên balafiran rêk dixe.
+53104200	سەرپەرشتیاری کرێکارانی گواستنەوەی بار	کرێکارانی بارکردن و گواستنەوە ڕێکدەخات و کار دابەش دەکات.	Serperiştiyarê karkerên veguhestina baran	Karkerên barkirin û veguhestinê rêk dixe û karan parve dike.
+53104201	ڕێکخەری ڕیسایکڵ (دووبارە بەکارهێنانەوە)	بەرنامەی کۆکردنەوە و دووبارە بەکارهێنانەوەی پاشماوە ڕێکدەخات.	Rêxistinkarê ji nû ve bikaranînê (Recycling)	Bernameyên komkirin û ji nû ve bikaranîna bermahiyan rêk dixe.
+53104300	سەرپەرشتیاری لێخوڕانی ئامێر و ئۆتۆمبێل	لێخوڕانی لۆری، کرێن و ئامێری گواستنەوە ڕێکدەخات.	Serperiştiyarê ajokarên makîne û wesayîtan	Ajokarên kamyon, vînç û makîneyên veguhestinê rêk dixe.
+53104400	سەرپەرشتیاری خزمەتکارانی گەشتیاران	تیمی خزمەتکارانی فڕۆکە، شەمەندەفەر یان کەشتی ڕێکدەخات.	Serperiştiyarê xizmetkarên rêwiyan	Tîmên xizmetkarên balafir, trên an keştiyan rêk dixe.
+53201100	فڕۆکەوان (پایلۆتی هێڵی ئاسمانی)	فڕۆکەی گەشتیاری بە سەلامەتی دەفڕێنێت و دایدەنێتەوە.	Pîlotê balafirê	Balafirên rêwiyan bi ewlehî difirîne û datîne.
+53201200	فڕۆکەوانی بازرگانی	فڕۆکەی بچووک بۆ بار، گەشت، فێرکردن و کشتوکاڵ دەفڕێنێت.	Pîlotê bazirganî	Balafirên biçûk ji bo bar, ger, perwerde û çandiniyê difirîne.
+53202100	کۆنترۆڵکەری هاتووچۆی ئاسمانی	لە تاوەری فڕۆکەخانەوە ڕێگا و نیشتنەوەی فڕۆکەکان ڕێکدەخات.	Kontrolkarê seyrûsefera asmanî	Ji bircê firokexaneyê rê û daketina balafiran rêk dixe.
+53202200	پسپۆڕی کاروباری فڕۆکەخانە	سەلامەتی و ڕێکخستنی ڕێڕەو و گۆڕەپانی فڕۆکەخانە چاودێری دەکات.	Pisporê karûbarên firokexaneyê	Ewlehî û rêkxistina pîst û qada firokexaneyê dişopîne.
+53203100	خزمەتکاری فڕۆکە (Flight Attendant)	سەلامەتی و خزمەتگوزاری گەشتیاران لە ناو فڕۆکەدا دابین دەکات.	Xizmetkarê balafirê (Flight Attendant)	Ewlehî û xizmeta rêwiyan di hundirê balafirê de dabîn dike.
+53301100	لێخوڕی ئەمبولانس	ئەمبولانس لێدەخوڕێت و یارمەتی گواستنەوەی نەخۆش دەدات.	Ajokarê ambûlansê	Ambûlansê diajo û alîkariya veguhestina nexweşan dike.
+53303100	لێخوڕ و فرۆشیار	کاڵا بە ئۆتۆمبێل دەگەیەنێت و ڕاستەوخۆ دەیفرۆشێت.	Ajokar û firoşkar	Tiştan bi wesayîtê digihîne û rasterast difiroşe.
+53303200	لێخوڕی لۆری و تریلە	لۆری و تریلەی قورس بۆ گواستنەوەی بار لە نێوان شارەکاندا لێدەخوڕێت.	Ajokarê kamyon û tirêlan	Kamyon û tirêlên giran ji bo veguhestina baran di navbera bajaran de diajo.
+53303300	لێخوڕی ئۆتۆمبێلی باری سووک	ئۆتۆمبێلی بار و ڤانی گەیاندن لە ناو شاردا لێدەخوڕێت.	Ajokarê wesayîtên barên sivik	Wesayîtên bar û vanên gihandinê li nav bajêr diajo.
+53305100	لێخوڕی پاسی قوتابخانە	قوتابیان بە سەلامەتی دەگەیەنێتە قوتابخانە و دەیانگەڕێنێتەوە.	Ajokarê otobusa dibistanê	Xwendekaran bi ewlehî digihîne dibistanê û vedigerîne.
+53305200	لێخوڕی پاسی ناوشار و نێوان شار	پاسی گشتی لە ناو شار و نێوان شارەکاندا لێدەخوڕێت.	Ajokarê otobusên bajêr û navbajaran	Otobusên giştî li nav bajêr û navbera bajaran diajo.
+53305300	لێخوڕی تایبەت و شاتڵ	گەشتیاران لە فڕۆکەخانە، هۆتێل یان بۆ کەسانی تایبەت دەگوازێتەوە.	Ajokarê taybet û şatilê	Rêwiyan ji firokexane, otêl an ji bo kesên taybet vediguhêze.
+53305400	لێخوڕی تاکسی	بە تاکسی یان ئەپی گواستنەوە گەشتیاران دەگەیەنێت.	Ajokarê taksiyê	Bi taksî an sepanên veguhestinê rêwiyan digihîne.
+53401100	لێخوڕی شەمەندەفەر	شەمەندەفەری بار و گەشتیار لە سەر هێڵی ئاسن لێدەخوڕێت.	Ajokarê trênê	Trênên bar û rêwiyan li ser xeta hesinî diajo.
+53401300	لێخوڕی شەمەندەفەر لە وێستگە	شەمەندەفەر و واگۆن لە ناو گۆڕەپانی وێستگەدا دەجووڵێنێت.	Ajokarê trênê li qada stasyonê	Trên û wagonan di nav qada stasyonê de diajo.
+53402200	کرێکاری ئاماژە و برێکی شەمەندەفەر	گۆڕەر، ئاماژە و برێکی شەمەندەفەر بەکاردەهێنێت.	Karkerê sînyal û frenên trênê	Guhêrbar, sînyal û frenên trênê bi kar tîne.
+53403100	بەرپرسی شەمەندەفەر	کاروباری شەمەندەفەر، بار و گەشتیاران لە ڕێگادا بەڕێوەدەبات.	Berpirsê trênê	Karûbarên trên, bar û rêwiyan di rê de bi rê ve dibe.
+53404100	لێخوڕی مێترۆ و ترام	مێترۆ و ترامی ناو شار لێدەخوڕێت.	Ajokarê metro û tramvayê	Metro û tramvayên nav bajêr diajo.
+53501100	دەریاوان	کار لەسەر کەشتی دەکات: پاککردنەوە، بەستن و ڕۆنکردنی ئامێر.	Deryavan	Li ser keştiyê dixebite: paqijkirin, girêdan û rûnkirina makîneyan.
+53502100	کاپتن و ئەفسەری کەشتی	کەشتی بەڕێوەدەبات و ڕێگای دەریایی دیاری دەکات.	Kaptan û efserê keştiyê	Keştiyê bi rê ve dibe û rêya deryayî diyar dike.
+53502200	لێخوڕی بەلەمی ماتۆڕی	بەلەمی ماتۆڕی بۆ گواستنەوە، گەشت یان ماسیگرتن لێدەخوڕێت.	Ajokarê qeyikên motorî	Qeyikên motorî ji bo veguhestin, ger an masîgirtinê diajo.
+53503100	ئەندازیاری کەشتی	ماتۆڕ و ئامێرەکانی کەشتی بەڕێوەدەبات و چاکیان دەکاتەوە.	Endezyarê keştiyê	Motor û makîneyên keştiyê bi rê ve dibe û tamîr dike.
+53601100	چاودێری پرد و دەروازەی ئاو	پردی جووڵاو و دەروازەی کەناڵ دەکاتەوە و دایدەخات.	Nobedarê pir û deriyên avê	Pirên livok û deriyên kanalan vedike û digire.
+53602100	کرێکاری پارکینگ	ئۆتۆمبێل لە پارکینگدا دادەنێت و پارە وەردەگرێت.	Karkerê otoparkê	Otomobîlan li otoparkê bi cih dike û pere distîne.
+53603100	کرێکاری بەنزینخانە و شوشتنی ئۆتۆمبێل	سووتەمەنی تێدەکات، ئۆتۆمبێل دەشوات و ڕۆن دەگۆڕێت.	Karkerê benzînxane û şûştina otomobîlan	Sotemenî dike, otomobîlan dişo û rûn diguhere.
+53603200	کرێکاری خزمەتگوزاری فڕۆکە	سووتەمەنی تێدەکات و فڕۆکە پاک دەکاتەوە پێش فڕین.	Karkerê xizmeta balafiran	Sotemenî dike û balafiran berî firînê paqij dike.
+53604100	تەکنیسیەنی هاتووچۆ	ترافیک دەپێوێت و گڵۆپی هاتووچۆ و ئاماژەکان ڕێکدەخات.	Teknîsyenê seyrûseferê	Trafîkê dipîve û çira û nîşanên seyrûseferê rêk dixe.
+53605100	پشکنەری گواستنەوە	ئۆتۆمبێل، بار و ئامرازی گواستنەوە بۆ سەلامەتی دەپشکنێت.	Kontrolkarê veguhestinê	Wesayît, bar û amûrên veguhestinê ji bo ewlehiyê kontrol dike.
+53605101	پشکنەری فڕۆکەوانی	فڕۆکە و کاری چاککردنەوەی دەپشکنێت بۆ دڵنیابوون لە سەلامەتی.	Kontrolkarê firokevaniyê	Balafiran û karên tamîrê kontrol dike da ku ewlehî misoger be.
+53605107	پشکنەری ئۆتۆمبێل و سیستەمی گواستنەوە	ئۆتۆمبێل، شەمەندەفەر و سیستەمەکانی گواستنەوە دەپشکنێت.	Kontrolkarê wesayît û sîstemên veguhestinê	Wesayît, trên û sîstemên veguhestinê kontrol dike.
+53606100	خزمەتکاری گەشتیاران	لە شەمەندەفەر، کەشتی یان پاسدا یارمەتی گەشتیاران دەدات.	Xizmetkarê rêwiyan	Di trên, keştî an otobusan de alîkariya rêwiyan dike.
+53701100	لێخوڕی هێڵی گواستنەوەی بار (Conveyor)	هێڵی جووڵاوی گواستنەوەی بار لە کارگە و کۆگادا کۆنترۆڵ دەکات.	Operatorê bantên veguhestinê (Conveyor)	Bantên livok ên veguhestina baran li kargeh û embaran kontrol dike.
+53702100	لێخوڕی کرێن (جەڕەسەقیل)	کرێن و تاوەر کرێن بۆ بەرزکردنەوەی باری قورس بەکاردەهێنێت.	Operatorê vînçan	Vînç û vînçên bircî ji bo bilindkirina barên giran bi kar tîne.
+53703100	لێخوڕی ئامێری قووڵکردنەوەی ئاو	ئامێری لابردنی قوڕ و لم لە ژێر ئاو و بەندەردا بەکاردەهێنێت.	Operatorê makîneyên kûrkirina avê	Makîneyên rakirina herî û qûmê di binê avê û benderan de bi kar tîne.
+53704100	لێخوڕی ئامێری بەرزکەرەوە و وینچ	ئامێری بەرزکردنەوە و ڕاکێشانی بار بەکاردەهێنێت.	Operatorê makîneyên bilindkirin û vînçê	Makîneyên bilindkirin û kişandina baran bi kar tîne.
+53705100	لێخوڕی فۆرکلیفت	فۆرکلیفت و ئامێری بار لە کۆگا و کارگەدا لێدەخوڕێت.	Ajokarê forkliftê	Forklift û makîneyên baran li embar û kargehan diajo.
+53706100	پاککەرەوەی ئۆتۆمبێل و ئامێر	ئۆتۆمبێل، پاس و ئامێر دەشوات و پاکیان دەکاتەوە.	Paqijkarê wesayît û makîneyan	Otomobîl, otobus û makîneyan dişo û paqij dike.
+53706200	کرێکاری بارکێش و گواستنەوە	بار و کاڵا بە دەست بار دەکات، دەگوازێتەوە و دایدەگرێت.	Karkerê barkêş û veguhestinê	Bar û tiştan bi dest bar dike, vediguhêze û dadixe.
+53706204	کرێکاری ڕیسایکڵ	پاشماوەی دووبارە بەکارهێنراو کۆدەکاتەوە و جیای دەکاتەوە.	Karkerê ji nû ve bikaranînê	Bermahiyên ji nû ve bikaranîbar kom dike û vediqetîne.
+53706300	کرێکاری بارکردنی ئامێر	ماددە دەخاتە ناو ئامێر و بەرهەم لێی دەردەهێنێت.	Karkerê barkirina makîneyan	Madeyan dixe nav makîneyan û berheman jê derdixe.
+53706400	پاکەتکەری دەستی	بەرهەم بە دەست پاکەت دەکات و نیشانەی لێدەدات.	Pakêtkerê destî	Berheman bi dest pakêt dike û etîket dike.
+53706500	ڕێکخەری ڕەفە و ئامادەکەری داواکاری	کاڵا لە ڕەفەدا ڕێکدەخات و داواکاری کڕیاران ئامادە دەکات.	Rêzkerê refikan û amadekarê siparîşan	Tiştan li refikan rêk dixe û siparîşên kiriyaran amade dike.
+53707100	لێخوڕی وێستگەی پەمپی گاز	کۆمپرێسەر و پەمپی گواستنەوەی گاز کۆنترۆڵ دەکات.	Operatorê stasyona pompa gazê	Kompresor û pompên veguhestina gazê kontrol dike.
+53707200	لێخوڕی پەمپ	پەمپی ئاو، نەوت و شل بۆ گواستنەوە بەکاردەهێنێت.	Operatorê pompan	Pompên av, petrol û şileyan ji bo veguhestinê bi kar tîne.
+53707300	لێخوڕی پەمپی سەری بیر	پەمپی سەر بیری نەوت و گاز کۆنترۆڵ دەکات.	Operatorê pompa serê bîrê	Pompa serê bîrên petrol û gazê kontrol dike.
+53708100	کۆکەرەوەی خاشاک و پاشماوە	خاشاک و پاشماوەی ماڵ و شار کۆدەکاتەوە و دەیگوازێتەوە.	Komkerê zibil û bermahiyan	Zibil û bermahiyên mal û bajêr kom dike û vediguhêze.
+53712100	بارکەری تانکەر و کەشتی	نەوت، گاز و شل لە تانکەر و کەشتیدا بار دەکات.	Barkerê tanker û keştiyan	Petrol, gaz û şileyan li tanker û keştiyan bar dike.
