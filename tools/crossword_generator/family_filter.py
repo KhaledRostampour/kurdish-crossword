@@ -18,7 +18,8 @@ ROOT = HERE.parent.parent
 BLOCK = {
     "kurmanji": """AVIK BERVE BERZIK BINZIKÎ BÎJÎ CINSÎ DESTPERK EROTÎK FAHÎŞE FELTE FIHÛŞ FIS FORQ GAN GANDERÎ
         INSEST KIRÛNG KUŞ KÎR LEZBIYEN LOTÎ MÊBAZ MITANDIN NÊRBAZÎ ORGAZM ORISPÎ PERÎN PIND PIV QEHBE QEWAD
-        QUZ QÛN RÎTIN SEKSÎ TIRR VIRQ ZOTIK ZÎLIK""".split(),
+        QUZ QÛN RÎTIN SEKSÎ TIRR VIRQ ZOTIK ZÎLIK
+        SEKS GAYÎN GILIK ORJÎ PERANDIN XIN METRES XETENE XETNE BICINSIYET LAQÛN""".split(),
     "sorani": "زۆڵ قوز قوون کوز کۆم کێر گون گوندێن گوو گەواد قەحبە".split(),
 }
 
