@@ -215,6 +215,17 @@ class S {
 
   // ---- glossary
   String get kurdishMeaning => _s ? 'واتا بە سۆرانی' : 'Wate bi kurmancî';
+  String get editMeaning => _s ? 'دەستکاریی واتا' : 'Wateyê biguherîne';
+  String get yourMeaning => _s ? 'واتای خۆت' : 'Wateya te';
+  String get sendSuggestion => _s ? 'ناردنی پێشنیار' : 'Pêşniyarê bişîne';
+  String get resetMeaning => _s ? 'گەڕاندنەوەی واتای سەرەکی' : 'Wateya eslî vegerîne';
+  String get meaningSaved => _s ? 'واتاکەت پاشەکەوت کرا' : 'Wateya te hat tomarkirin';
+  String get editMeaningHint => _s
+      ? 'واتاکە بە شێوەی خۆت بنووسە. لەسەر مۆبایلەکەت پاشەکەوت دەکرێت و دەتوانیت بۆمانی بنێریت تا بۆ هەمووان چاکی بکەین.'
+      : 'Wateyê bi awayê xwe binivîse. Li ser telefona te tê tomarkirin û tu dikarî ji me re bişînî da ku ji bo her kesî rast bikin.';
+  String get labelOtherDialect => _s ? 'بە کرمانجی' : 'Bi soranî';
+  String suggestionBody(String word, String ku, String alt, String en) =>
+      'Peyvistan — ${_s ? 'پێشنیاری واتا' : 'pêşniyara wateyê'}\n${_s ? 'وشە' : 'Peyv'}: $word (${_s ? 'سۆرانی' : 'kurmancî'})\n${_s ? 'کوردی' : 'Kurdî'}: $ku\n${_s ? 'کرمانجی' : 'Soranî'}: $alt\nEnglish: $en';
   String get otherDialectWord => _s ? 'بە کرمانجی' : 'Bi soranî';
   String get englishMeaning => _s ? 'واتا بە ئینگلیزی' : 'Wate bi îngilîzî';
   String get noMeaningYet => _s ? 'هێشتا واتای ئەم وشەیە نەنووسراوە. لە فەرهەنگ بیگەڕێ.' : 'Wateya vê peyvê hêj nehatiye nivîsandin. Di ferhengê de lê bigere.';

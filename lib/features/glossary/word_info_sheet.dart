@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/audio/audio_service.dart';
@@ -34,8 +35,10 @@ class _WordInfo extends ConsumerWidget {
     final s = ref.watch(stringsProvider);
     final d = ref.watch(dialectProvider);
     final g = ref.watch(glossaryProvider(d)).value;
-    final info = g?.lookup(word) ?? const WordInfo();
     final key = learnKey(d, word);
+    final base = g?.lookup(word) ?? const WordInfo();
+    final mine = ref.watch(userProvider.select((u) => u.myMeanings[key]));
+    final info = base.withMine(mine);
     final saved = ref.watch(userProvider.select((u) => u.learnWords.contains(key)));
     final mq = MediaQuery.of(context);
 
@@ -83,7 +86,40 @@ class _WordInfo extends ConsumerWidget {
                     if (info.alt?.isNotEmpty ?? false)
                       _Meaning(label: s.otherDialectWord, text: info.alt!, dir: TextDirection.ltr, flag: d == Dialect.sorani ? 'KU' : 'SO'),
                     if (info.en?.isNotEmpty ?? false) _Meaning(label: s.englishMeaning, text: info.en!, dir: TextDirection.ltr, flag: 'EN'),
-                    if (info.draft && info.hasMeaning)
+                    if (mine != null)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.edit_note_rounded, size: 18, color: AppColors.emeraldDeep),
+                            const SizedBox(width: 6),
+                            Expanded(child: Text(s.yourMeaning, style: AppText.caption)),
+                          ],
+                        ),
+                      ),
+                    // players can correct a meaning: kept on the phone, and they can send it to us
+                    Row(
+                      children: [
+                        TextButton.icon(
+                          onPressed: () => _editMeaning(context, ref, word, base, info),
+                          icon: const Icon(Icons.edit_rounded, size: 18, color: AppColors.skyDeep),
+                          label: Text(
+                            s.editMeaning,
+                            style: const TextStyle(color: AppColors.skyDeep, fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                        const Spacer(),
+                        TextButton.icon(
+                          onPressed: () => _sendSuggestion(ref, word, info),
+                          icon: const Icon(Icons.send_rounded, size: 18, color: AppColors.skyDeep),
+                          label: Text(
+                            s.sendSuggestion,
+                            style: const TextStyle(color: AppColors.skyDeep, fontWeight: FontWeight.w800),
+                          ),
+                        ),
+                      ],
+                    ),
+                    if (mine == null && info.draft && info.hasMeaning)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 10),
                         child: Row(
@@ -226,4 +262,98 @@ class _LinkChip extends StatelessWidget {
       ),
     );
   }
+}
+
+Future<void> _sendSuggestion(WidgetRef ref, String word, WordInfo info) async {
+  final s = ref.read(stringsProvider);
+  final d = ref.read(dialectProvider);
+  final body = s.suggestionBody(KurdishText.display(word, d), info.ku ?? '', info.alt ?? '', info.en ?? '');
+  if (suggestionsEmail.isNotEmpty) {
+    final uri = Uri(
+      scheme: 'mailto',
+      path: suggestionsEmail,
+      query: 'subject=${Uri.encodeComponent('Peyvistan: ${KurdishText.display(word, d)}')}&body=${Uri.encodeComponent(body)}',
+    );
+    if (await launchUrl(uri)) return;
+  }
+  await SharePlus.instance.share(ShareParams(text: body));
+}
+
+Future<void> _editMeaning(BuildContext context, WidgetRef ref, String word, WordInfo base, WordInfo current) async {
+  final s = ref.read(stringsProvider);
+  final d = ref.read(dialectProvider);
+  final key = learnKey(d, word);
+  final ku = TextEditingController(text: current.ku ?? '');
+  final alt = TextEditingController(text: current.alt ?? '');
+  final en = TextEditingController(text: current.en ?? '');
+  InputDecoration deco(String label) => InputDecoration(
+    labelText: label,
+    filled: true,
+    fillColor: Colors.white,
+    border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.tile)),
+  );
+  final saved = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => Directionality(
+      textDirection: d.textDirection,
+      child: AlertDialog(
+        backgroundColor: AppColors.cream,
+        title: Text('${s.editMeaning}: ${KurdishText.titleCase(word, d)}', style: AppTheme.title(d, 20, color: AppColors.brown)),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(s.editMeaningHint, style: AppText.caption),
+              const SizedBox(height: 10),
+              TextField(controller: ku, maxLines: 3, minLines: 1, decoration: deco(s.kurdishMeaning)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: alt,
+                maxLines: 2,
+                minLines: 1,
+                textDirection: d == Dialect.sorani ? TextDirection.ltr : TextDirection.rtl,
+                decoration: deco(s.labelOtherDialect),
+              ),
+              const SizedBox(height: 8),
+              TextField(controller: en, maxLines: 3, minLines: 1, textDirection: TextDirection.ltr, decoration: deco(s.englishMeaning)),
+            ],
+          ),
+        ),
+        actions: [
+          if (ref.read(userProvider).myMeanings.containsKey(key))
+            TextButton(
+              onPressed: () {
+                ref.read(userProvider.notifier).update((u) => u.myMeanings.remove(key));
+                Navigator.of(ctx).pop(false);
+              },
+              child: Text(s.resetMeaning),
+            ),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(s.cancel)),
+          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(s.save)),
+        ],
+      ),
+    ),
+  );
+  if (saved == true) {
+    final m = <String, String>{};
+    void put(String k, String v, String? orig) {
+      final t = v.trim();
+      if (t.isNotEmpty && t != (orig ?? '')) m[k] = t;
+    }
+
+    put('ku', ku.text, base.ku);
+    put('alt', alt.text, base.alt);
+    put('en', en.text, base.en);
+    ref.read(userProvider.notifier).update((u) {
+      if (m.isEmpty) {
+        u.myMeanings.remove(key);
+      } else {
+        u.myMeanings[key] = m;
+      }
+    });
+    if (context.mounted) showToast(context, s.meaningSaved, color: AppColors.emeraldDeep);
+  }
+  ku.dispose();
+  alt.dispose();
+  en.dispose();
 }

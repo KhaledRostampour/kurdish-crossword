@@ -130,6 +130,7 @@ class UserData {
       ..tutorials = ((j['tutorials'] as List?) ?? []).cast<String>().toSet()
       ..skillsSeen = ((j['skillsSeen'] as List?) ?? []).cast<String>()
       ..learnWords = ((j['learnWords'] as List?) ?? []).cast<String>()
+      ..myMeanings = {for (final e in ((j['myMeanings'] as Map?) ?? {}).entries) e.key as String: (e.value as Map).cast<String, String>()}
       ..mysteryReadyAt = (j['mysteryReadyAt'] as List?)?.cast<int>() ?? []
       ..eventDate = j['eventDate'] as String?
       ..eventLevels = j['eventLevels'] as int? ?? 0
@@ -181,6 +182,9 @@ class UserData {
   /// Words saved to learn later, as `dialect:WORD`, newest last.
   List<String> learnWords = [];
 
+  /// Meanings the player wrote themselves ("dialect:WORD" -> {ku, alt, en}); shown instead of the bundled ones.
+  Map<String, Map<String, String>> myMeanings = {};
+
   /// Ready times (epoch ms) of unopened mystery boxes.
   List<int> mysteryReadyAt = [];
 
@@ -225,6 +229,7 @@ class UserData {
     'tutorials': tutorials.toList(),
     'skillsSeen': skillsSeen,
     'learnWords': learnWords,
+    'myMeanings': myMeanings,
     'mysteryReadyAt': mysteryReadyAt,
     'eventDate': eventDate,
     'eventLevels': eventLevels,
