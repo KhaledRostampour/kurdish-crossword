@@ -160,6 +160,10 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                   ),
                 ),
               ),
+              if (it?.imageAsset != null)
+                Positioned.fill(
+                  child: _PictureBackdrop(key: ValueKey(it!.imageAsset), asset: it.imageAsset!),
+                ),
               const Positioned.fill(child: IgnorePointer(child: AmbientParticles(count: 12))),
               SafeArea(
                 child: Column(
@@ -242,23 +246,18 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     final h = MediaQuery.of(context).size.height;
     return Column(
       children: [
+        if (it.imageAsset != null) SizedBox(height: (h * 0.2).clamp(80.0, 200.0)),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 16),
           width: double.infinity,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: AppColors.cream,
+            color: it.imageAsset != null ? AppColors.cream.withValues(alpha: 0.93) : AppColors.cream,
             borderRadius: BorderRadius.circular(AppRadius.card - 4),
             boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 10, offset: Offset(0, 4))],
           ),
           child: Column(
             children: [
-              if (it.imageAsset != null)
-                SizedBox(
-                  height: (h * 0.2).clamp(110.0, 190.0),
-                  width: double.infinity,
-                  child: Image.asset(it.imageAsset!, fit: BoxFit.cover, alignment: const Alignment(0, 0.25), errorBuilder: (_, _, _) => const SizedBox()),
-                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
                 child: Column(
@@ -272,7 +271,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                     ),
                     const SizedBox(height: 8),
                     ConstrainedBox(
-                      constraints: BoxConstraints(maxHeight: it.imageAsset != null ? h * 0.14 : h * 0.24),
+                      constraints: BoxConstraints(maxHeight: h * 0.22),
                       child: SingleChildScrollView(
                         child: Text(
                           it.prompt,
@@ -314,7 +313,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
           builder: (context, box) {
             const btn = 50.0;
             // as big as fits while the corner buttons stay outside the circle
-            final size = fitWheelSize(box.biggest, btn: btn, max: 330);
+            final size = fitWheelSize(box.biggest, btn: btn, max: 290);
             return Stack(
               alignment: Alignment.center,
               children: [
@@ -354,60 +353,68 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
       opacity: v.clamp(0, 1),
       child: Transform.translate(offset: Offset(0, 30 * (1 - v)), child: child),
     ),
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
-      child: Column(
-        children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const StarIcon(size: 26),
-              const SizedBox(width: 6),
-              Text('+${KurdishText.number(_earned + (_milestone ? Economy.challengeMilestone : 0), d)}', style: AppTheme.title(d, 22)),
-            ],
-          ),
-          if (_milestone) ...[const SizedBox(height: 4), Text(s.challengeMilestone(_index + 1), style: AppTheme.title(d, 16, color: AppColors.gold))],
-          if (it.fact.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-              decoration: BoxDecoration(
-                color: const Color(0x33FFFFFF),
-                borderRadius: BorderRadius.circular(AppRadius.card - 6),
-                border: Border.all(color: Colors.white24),
-              ),
-              child: Column(
-                children: [
-                  Text(s.didYouKnow, style: AppTheme.title(d, 16, color: AppColors.gold)),
-                  const SizedBox(height: 4),
-                  Text(
-                    it.fact,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontFamily: d.fontFamily, color: Colors.white, fontSize: 15.5, height: 1.45, fontWeight: FontWeight.w600),
-                  ),
-                  if (it.info.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Container(height: 1, width: 60, color: Colors.white24),
-                    const SizedBox(height: 8),
-                    Text(
-                      it.info,
-                      textAlign: TextAlign.start,
-                      style: TextStyle(
-                        fontFamily: d.fontFamily,
-                        color: Colors.white.withValues(alpha: 0.88),
-                        fontSize: 14.5,
-                        height: 1.55,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
+    child: Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const StarIcon(size: 26),
+                    const SizedBox(width: 6),
+                    Text('+${KurdishText.number(_earned + (_milestone ? Economy.challengeMilestone : 0), d)}', style: AppTheme.title(d, 22)),
                   ],
+                ),
+                if (_milestone) ...[const SizedBox(height: 4), Text(s.challengeMilestone(_index + 1), style: AppTheme.title(d, 16, color: AppColors.gold))],
+                if (it.fact.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0x33FFFFFF),
+                      borderRadius: BorderRadius.circular(AppRadius.card - 6),
+                      border: Border.all(color: Colors.white24),
+                    ),
+                    child: Column(
+                      children: [
+                        Text(s.didYouKnow, style: AppTheme.title(d, 16, color: AppColors.gold)),
+                        const SizedBox(height: 4),
+                        Text(
+                          it.fact,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(fontFamily: d.fontFamily, color: Colors.white, fontSize: 15.5, height: 1.45, fontWeight: FontWeight.w600),
+                        ),
+                        if (it.info.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Container(height: 1, width: 60, color: Colors.white24),
+                          const SizedBox(height: 8),
+                          Text(
+                            it.info,
+                            textAlign: TextAlign.start,
+                            style: TextStyle(
+                              fontFamily: d.fontFamily,
+                              color: Colors.white.withValues(alpha: 0.88),
+                              fontSize: 14.5,
+                              height: 1.55,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
                 ],
-              ),
+              ],
             ),
-          ],
-          const SizedBox(height: 16),
-          GlossyButton(
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 14),
+          child: GlossyButton(
             label: s.nextStep,
             icon: d.isRtl ? Icons.arrow_back_rounded : Icons.arrow_forward_rounded,
             width: 240,
@@ -416,8 +423,8 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
             kind: ButtonKind.primary,
             size: ButtonSize.medium,
           ),
-        ],
-      ),
+        ),
+      ],
     ),
   );
 }
@@ -543,4 +550,50 @@ class _AnswerTiles extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The step's picture behind the top of the screen: the band of the painting that holds the
+/// place itself (the paintings keep sky at the top), fading into the night colour below so
+/// the card, wheel and text stay easy to read.
+class _PictureBackdrop extends StatelessWidget {
+  const _PictureBackdrop({super.key, required this.asset});
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: LayoutBuilder(
+      builder: (context, box) => Stack(
+        children: [
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            height: box.maxHeight * 0.5,
+            child: ShaderMask(
+              blendMode: BlendMode.dstIn,
+              shaderCallback: (r) => const LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: [0, 0.62, 1],
+                colors: [Colors.white, Colors.white, Colors.transparent],
+              ).createShader(r),
+              child: Image.asset(asset, fit: BoxFit.cover, alignment: const Alignment(0, 0.3), errorBuilder: (_, _, _) => const SizedBox()),
+            ),
+          ),
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, 0.16, 0.3],
+                  colors: [Color(0x8C140E14), Color(0x0D140E14), Color(0x00140E14)],
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
