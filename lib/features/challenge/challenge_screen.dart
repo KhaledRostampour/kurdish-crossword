@@ -248,19 +248,21 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                             icon: d.isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
                             onTap: _index < math.min(u.prog(d).challengeAt, total - 1) ? () => _goto(_index + 1) : null,
                           ),
+                          if (_index < u.prog(d).challengeAt - 1 && u.prog(d).challengeAt < total)
+                            IconButton(
+                              tooltip: s.backToCurrentStep,
+                              visualDensity: VisualDensity.compact,
+                              onPressed: () => _goto(u.prog(d).challengeAt),
+                              icon: Icon(
+                                d.isRtl ? Icons.keyboard_double_arrow_left_rounded : Icons.keyboard_double_arrow_right_rounded,
+                                color: AppColors.gold,
+                                size: 24,
+                              ),
+                            ),
                         ],
                       ),
-                      if (_index < u.prog(d).challengeAt && u.prog(d).challengeAt < total)
-                        TextButton(
-                          style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 10)),
-                          onPressed: () => _goto(u.prog(d).challengeAt),
-                          child: Text(
-                            s.backToCurrentStep,
-                            style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w800, fontSize: 13),
-                          ),
-                        ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(40, 5, 40, 6),
+                        padding: const EdgeInsets.fromLTRB(40, 2, 40, 4),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(4),
                           child: LinearProgressIndicator(
@@ -314,7 +316,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
     final h = MediaQuery.of(context).size.height;
     return Column(
       children: [
-        if (it.imageAsset != null) SizedBox(height: (h * 0.2).clamp(80.0, 200.0)),
+        const SizedBox(height: 4),
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 16),
           width: double.infinity,
@@ -381,7 +383,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
           builder: (context, box) {
             const btn = 50.0;
             // as big as fits while the corner buttons stay outside the circle
-            final size = fitWheelSize(box.biggest, btn: btn, max: 290);
+            final size = fitWheelSize(box.biggest, btn: btn, max: 340);
             return Stack(
               alignment: Alignment.center,
               children: [
@@ -425,21 +427,21 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
       children: [
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
             child: Column(
               children: [
                 if (_earned > 0 || _milestone)
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const StarIcon(size: 26),
-                      const SizedBox(width: 6),
-                      Text('+${KurdishText.number(_earned + (_milestone ? Economy.challengeMilestone : 0), d)}', style: AppTheme.title(d, 22)),
+                      const StarIcon(size: 20),
+                      const SizedBox(width: 5),
+                      Text('+${KurdishText.number(_earned + (_milestone ? Economy.challengeMilestone : 0), d)}', style: AppTheme.title(d, 18)),
                     ],
                   ),
                 if (_milestone) ...[const SizedBox(height: 4), Text(s.challengeMilestone(_index + 1), style: AppTheme.title(d, 16, color: AppColors.gold))],
                 if (it.fact.isNotEmpty) ...[
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 6),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
@@ -455,7 +457,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                         Text(
                           it.fact,
                           textAlign: TextAlign.center,
-                          style: TextStyle(fontFamily: d.fontFamily, color: Colors.white, fontSize: 15.5, height: 1.45, fontWeight: FontWeight.w600),
+                          style: TextStyle(fontFamily: d.fontFamily, color: Colors.white, fontSize: 15, height: 1.4, fontWeight: FontWeight.w600),
                         ),
                         if (it.info.isNotEmpty) ...[
                           const SizedBox(height: 8),
@@ -467,8 +469,8 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                             style: TextStyle(
                               fontFamily: d.fontFamily,
                               color: Colors.white.withValues(alpha: 0.88),
-                              fontSize: 14.5,
-                              height: 1.55,
+                              fontSize: 14,
+                              height: 1.45,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
