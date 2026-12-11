@@ -1,5 +1,5 @@
-"""Peyvistan app icon: a Kurdish word wheel spelling پەیڤ with the name پەیڤستان. Writes all platform sizes
-and the in-app mark (assets/images/ui/logo_mark.png, no background or name)."""
+"""Xezêne / خەزێنە app icon: three connected letter tiles خ ز ێ around the Kurdish sun, no name inside.
+Writes all platform sizes and the in-app mark (assets/images/ui/logo_mark.png, no background)."""
 import json, math
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -99,8 +99,62 @@ def wheel_mark(s=S, wordmark=True, bg=True):
     return img
 
 
+def tiles_mark(s=S, bg=True):
+    """Three letter tiles of خەزێنە (خ ز ێ; ێ marks it as Kurdish) joined by a gold swipe, the way the
+    game is played, in front of the 21-ray Kurdish sun. Tile rims carry the flag's red, gold and green."""
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    k = s / S
+    cx, cy = s / 2, s / 2
+    if bg:
+        px = img.load()
+        inner, outer = (28, 104, 98), (10, 30, 50)
+        for y in range(s):
+            for x in range(s):
+                d = math.hypot(x - cx, y - cy) / (s * 0.74)
+                px[x, y] = lin(inner, outer, min(1, d) ** 1.15) + (255,)
+    # the sun: soft rays and a gold disc behind the tiles
+    rays = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    for i in range(21):
+        a = -math.pi / 2 + i * 2 * math.pi / 21
+        w = 0.1
+        r0, r1 = 150 * k, (470 if bg else 400) * k
+        rd.polygon([(cx + math.cos(a - w) * r0, cy + math.sin(a - w) * r0), (cx + math.cos(a) * r1, cy + math.sin(a) * r1),
+                    (cx + math.cos(a + w) * r0, cy + math.sin(a + w) * r0)], fill=(255, 196, 70, 150 if bg else 210))
+    img = Image.alpha_composite(img, rays.filter(ImageFilter.GaussianBlur(3 * k)))
+    d = ImageDraw.Draw(img)
+    d.ellipse([cx - 160 * k, cy - 160 * k, cx + 160 * k, cy + 160 * k], fill=(246, 184, 58, 255))
+    d.ellipse([cx - 132 * k, cy - 132 * k, cx + 132 * k, cy + 132 * k], fill=(255, 206, 92, 255))
+    # tile centres, read right to left: خ upper right, ز bottom, ێ upper left
+    T = 236 * k
+    pts = [(cx + 228 * k, cy - 140 * k), (cx, cy + 200 * k), (cx - 228 * k, cy - 140 * k)]
+    letters = ["خ", "ز", "ێ"]
+    rims = [(206, 46, 46), (240, 170, 40), (34, 150, 80)]
+    swipe = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(swipe)
+    sd.line(pts, fill=(255, 240, 200, 255), width=int(78 * k), joint="curve")
+    sd.line(pts, fill=(232, 112, 30, 255), width=int(56 * k), joint="curve")
+    for x, y in pts:
+        sd.ellipse([x - 32 * k, y - 32 * k, x + 32 * k, y + 32 * k], fill=(232, 112, 30, 255))
+    img = Image.alpha_composite(img, swipe)
+    font = vfont(int(T * 0.62))
+    for (x, y), ch, rim in zip(pts, letters, rims):
+        box = [x - T / 2, y - T / 2, x + T / 2, y + T / 2]
+        sh = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle([box[0], box[1] + 22 * k, box[2], box[3] + 22 * k], 58 * k, fill=(0, 0, 0, 120))
+        img = Image.alpha_composite(img, sh.filter(ImageFilter.GaussianBlur(14 * k)))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([box[0], box[1] + 14 * k, box[2], box[3] + 14 * k], 58 * k, fill=lin(rim, (0, 0, 0), 0.35) + (255,))
+        d.rounded_rectangle(box, 58 * k, fill=rim + (255,))
+        inset = 16 * k
+        d.rounded_rectangle([box[0] + inset, box[1] + inset, box[2] - inset, box[3] - inset], 46 * k, fill=(255, 248, 232, 255))
+        d = ImageDraw.Draw(img)
+        d.text((x, y + 10 * k), ch, font=font, fill=(74, 46, 30, 255), anchor="mm", direction="rtl", language="ckb")
+    return img
+
+
 def make(full_bleed=True):
-    return wheel_mark()
+    return tiles_mark()
 
 
 def main():
@@ -108,7 +162,7 @@ def main():
     out = ROOT / "assets/icon"
     out.mkdir(parents=True, exist_ok=True)
     icon.save(out / "icon.png")
-    wheel_mark(512, wordmark=False, bg=False).save(ROOT / "assets/images/ui/logo_mark.png", optimize=True)
+    tiles_mark(512, bg=False).save(ROOT / "assets/images/ui/logo_mark.png", optimize=True)
     rgb = icon.convert("RGB")
     # Android
     for name, sz in {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}.items():

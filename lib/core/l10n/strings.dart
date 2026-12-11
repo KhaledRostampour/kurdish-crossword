@@ -10,7 +10,7 @@ class S {
   String n(num v) => KurdishText.number(v, dialect);
 
   // ---------------------------------------------------------------- brand
-  String get appName => _s ? 'پەیڤستان' : 'Peyvistan';
+  String get appName => _s ? 'خەزێنە' : 'Xezêne';
   String get tagline => _s ? 'گەشتێک بەناو وشە و کوردستاندا' : 'Rêwîtiyek di nav peyv û Kurdistanê de';
   static const chooseDialectSorani = 'زاراوەکەت هەڵبژێرە';
   static const chooseDialectKurmanji = 'Zaravayê xwe hilbijêre';
@@ -107,8 +107,8 @@ class S {
   String get aboutThis => _s ? 'دەربارەی ئەم شوێنە' : 'Derbarê vê derê de';
   String get share => _s ? 'هاوبەشکردن' : 'Parve bike';
   String shareText(String title) => _s
-      ? 'من لە یاری پەیڤستان گەیشتمە «$title»! وشە کوردییەکان بدۆزەرەوە و کوردستان بناسە.'
-      : 'Ez di lîstika Peyvistanê de gihîştim «$title»! Peyvên kurdî bibîne û Kurdistanê nas bike.';
+      ? 'من لە یاری خەزێنە گەیشتمە «$title»! وشە کوردییەکان بدۆزەرەوە و کوردستان بناسە.'
+      : 'Ez di lîstika Xezêneyê de gihîştim «$title»! Peyvên kurdî bibîne û Kurdistanê nas bike.';
   String category(String c) {
     switch (c) {
       case 'landmark':
@@ -195,8 +195,8 @@ class S {
   String get resetProgress => _s ? 'سڕینەوەی پێشکەوتن' : 'Pêşketinê jê bibe';
   String get resetConfirm => _s ? 'هەموو پێشکەوتنی ئەم زاراوەیە دەسڕدرێتەوە. دڵنیایت؟' : 'Hemû pêşketina vê zaravayê dê were jêbirin. Tu piştrast î?';
   String get creditsBody => _s
-      ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nواتای وشەکان و پەندەکان: ویکیفەرهەنگ و ویکیپیدیا (CC BY-SA 4.0).\nگوڵچن: شیعری شاعیرانی کلاسیک لە ویکیسەرچاوە، وتەی بەناوبانگ لە ویکیگۆتن (CC BY-SA 4.0؛ وەرگێڕانی سۆرانی لەلایەن پەیڤستانەوە)؛ کورتە شیعری شاعیرانی نوێ بە ناوی شاعیرەکەوە.\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nدەنگی پیت و وشەکان: Pispor، Ebulfîda، Key Mîrza، Dildadil، Mihemed Qers، Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0)؛ وشە سۆرانییەکان لە SoraniTTS — فەرهاد ڕەحیمی، نەفیسە ئۆستی ئێراقی، هادی ویسی (Mendeley Data، CC BY 4.0).\nپرسیارەکانی پێشبڕکێ: لەسەر بنەمای ویکیپیدیا و ویکیگۆتن.\nوێنە، مۆسیقا و دەنگە یارییەکان: دروستکراوی تایبەتی پەیڤستان (مۆسیقا بە ACE-Step، MIT).'
-      : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nWateyên peyvan û gotinên pêşiyan: Wîkîferheng û Wîkîpediya (CC BY-SA 4.0).\nGulçin: gotinên navdar ji Wîkîgotinê (CC BY-SA 4.0); kurteberhemên helbestvanên nû bi navê helbestvan.\nFont: Vazirmatn û Nunito (SIL OFL).\nDengê tîp û peyvan: Pispor, Ebulfîda, Key Mîrza, Dildadil, Mihemed Qers, Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0); peyvên soranî ji SoraniTTS — Farhad Rahimi, Nafiseh Osati Eraghi, Hadi Veisi (Mendeley Data, CC BY 4.0).\nPirsên pêşbaziyê: li ser bingeha Wîkîpediya û Wîkîgotinê.\nWêne, muzîk û dengên lîstikê: bi taybetî ji bo Peyvistanê hatine çêkirin (muzîk bi ACE-Step, MIT).';
+      ? 'فەرهەنگی وشەکان: KurdishHunspell — سینا ئەحمەدی (CC BY-SA 4.0).\nواتای وشەکان و پەندەکان: ویکیفەرهەنگ و ویکیپیدیا (CC BY-SA 4.0).\nگوڵچن: شیعری شاعیرانی کلاسیک لە ویکیسەرچاوە، وتەی بەناوبانگ لە ویکیگۆتن (CC BY-SA 4.0؛ وەرگێڕانی سۆرانی لەلایەن خەزێنەەوە)؛ کورتە شیعری شاعیرانی نوێ بە ناوی شاعیرەکەوە.\nفۆنتەکان: Vazirmatn و Nunito (SIL OFL).\nدەنگی پیت و وشەکان: Pispor، Ebulfîda، Key Mîrza، Dildadil، Mihemed Qers، Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0)؛ وشە سۆرانییەکان لە SoraniTTS — فەرهاد ڕەحیمی، نەفیسە ئۆستی ئێراقی، هادی ویسی (Mendeley Data، CC BY 4.0).\nپرسیارەکانی پێشبڕکێ: لەسەر بنەمای ویکیپیدیا و ویکیگۆتن.\nوێنە، مۆسیقا و دەنگە یارییەکان: دروستکراوی تایبەتی خەزێنە (مۆسیقا بە ACE-Step، MIT).'
+      : 'Ferhenga peyvan: KurdishHunspell — Sina Ahmadi (CC BY-SA 4.0).\nWateyên peyvan û gotinên pêşiyan: Wîkîferheng û Wîkîpediya (CC BY-SA 4.0).\nGulçin: gotinên navdar ji Wîkîgotinê (CC BY-SA 4.0); kurteberhemên helbestvanên nû bi navê helbestvan.\nFont: Vazirmatn û Nunito (SIL OFL).\nDengê tîp û peyvan: Pispor, Ebulfîda, Key Mîrza, Dildadil, Mihemed Qers, Keyomerd — Lingua Libre / Wikimedia Commons (CC BY-SA 4.0 / CC BY 4.0); peyvên soranî ji SoraniTTS — Farhad Rahimi, Nafiseh Osati Eraghi, Hadi Veisi (Mendeley Data, CC BY 4.0).\nPirsên pêşbaziyê: li ser bingeha Wîkîpediya û Wîkîgotinê.\nWêne, muzîk û dengên lîstikê: bi taybetî ji bo Xezêneyê hatine çêkirin (muzîk bi ACE-Step, MIT).';
 
   // ---------------------------------------------------------------- profile
   String get nickname => _s ? 'نازناو' : 'Nasnav';
@@ -230,7 +230,7 @@ class S {
       : 'Wateyê bi awayê xwe binivîse. Li ser telefona te tê tomarkirin û tu dikarî ji me re bişînî da ku ji bo her kesî rast bikin.';
   String get labelOtherDialect => _s ? 'بە کرمانجی' : 'Bi soranî';
   String suggestionBody(String word, String ku, String alt, String en) =>
-      'Peyvistan — ${_s ? 'پێشنیاری واتا' : 'pêşniyara wateyê'}\n${_s ? 'وشە' : 'Peyv'}: $word (${_s ? 'سۆرانی' : 'kurmancî'})\n${_s ? 'کوردی' : 'Kurdî'}: $ku\n${_s ? 'کرمانجی' : 'Soranî'}: $alt\nEnglish: $en';
+      'Xezêne — ${_s ? 'پێشنیاری واتا' : 'pêşniyara wateyê'}\n${_s ? 'وشە' : 'Peyv'}: $word (${_s ? 'سۆرانی' : 'kurmancî'})\n${_s ? 'کوردی' : 'Kurdî'}: $ku\n${_s ? 'کرمانجی' : 'Soranî'}: $alt\nEnglish: $en';
   String get otherDialectWord => _s ? 'بە کرمانجی' : 'Bi soranî';
   String get englishMeaning => _s ? 'واتا بە ئینگلیزی' : 'Wate bi îngilîzî';
   String get noMeaningYet => _s ? 'هێشتا واتای ئەم وشەیە نەنووسراوە. لە فەرهەنگ بیگەڕێ.' : 'Wateya vê peyvê hêj nehatiye nivîsandin. Di ferhengê de lê bigere.';
@@ -255,8 +255,8 @@ class S {
   String get howToPractise => _s ? 'چۆن ڕاهێنانی لەسەر بکەیت' : 'Çawa pê re bixebitî';
   String get sourceLabel => _s ? 'سەرچاوە' : 'Çavkanî';
   String shareSkill(String title) => _s
-      ? '«$title»: یەکێک لە تواناکانی ژیان کە هەموومان پێویستمانە 💡 لە یاریی پەیڤستان فێری بووم.\n#پەیڤستان #تواناکانی_ژیان'
-      : '"$title": yek ji jêhatiyên jiyanê ku em hemû hewce dikin 💡 Min di lîstika Peyvistanê de fêr bû.\n#Peyvistan #JêhatiyênJiyanê';
+      ? '«$title»: یەکێک لە تواناکانی ژیان کە هەموومان پێویستمانە 💡 لە یاریی خەزێنە فێری بووم.\n#خەزێنە #تواناکانی_ژیان'
+      : '"$title": yek ji jêhatiyên jiyanê ku em hemû hewce dikin 💡 Min di lîstika Xezêneyê de fêr bû.\n#Xezêne #JêhatiyênJiyanê';
 
   // ---------------------------------------------------------------- learn Kurdish
   String get learnKurdish => _s ? 'فێربوونی کوردی' : 'Fêrbûna Kurdî';
@@ -279,8 +279,8 @@ class S {
   String get letterShapes => _s ? 'شێوەکانی پیتەکە' : 'Tîpa mezin û biçûk';
   String get joinsNoNext => _s ? 'بە پیتی دواتر نالکێت' : '';
   String shareLesson(String title) => _s
-      ? 'ئەمڕۆ لە پەیڤستان فێری «$title» بووم 📚 تۆش وەرە فێری کوردی ببە!\n#فێربوونی_کوردی #پەیڤستان'
-      : 'Îro di Peyvistanê de «$title» hîn bûm 📚 Tu jî were Kurdî hîn bibe!\n#FêrbûnaKurdî #Peyvistan';
+      ? 'ئەمڕۆ لە خەزێنە فێری «$title» بووم 📚 تۆش وەرە فێری کوردی ببە!\n#فێربوونی_کوردی #خەزێنە'
+      : 'Îro di Xezêneyê de «$title» hîn bûm 📚 Tu jî were Kurdî hîn bibe!\n#FêrbûnaKurdî #Xezêne';
 
   // ---------------------------------------------------------------- home tour
   String get tourNext => _s ? 'دواتر' : 'Pêşve';
@@ -332,8 +332,8 @@ class S {
   String get addedToFavs => _s ? 'خرایە ناو دڵخوازەکان' : 'Hat tomarkirin';
   String get gulcinComing => _s ? 'شیعر و وتەکان بەم زووانە دێن.' : 'Helbest û gotin di demeke nêzîk de tên.';
   String shareGulcin(String author) => _s
-      ? '${author.isEmpty ? '' : '— $author\n'}لە گوڵچنی یاریی پەیڤستان 🌸\n#پەیڤستان #شیعری_کوردی'
-      : '${author.isEmpty ? '' : '— $author\n'}Ji Gulçina lîstika Peyvistanê 🌸\n#Peyvistan #HelbestaKurdî';
+      ? '${author.isEmpty ? '' : '— $author\n'}لە گوڵچنی یاریی خەزێنە 🌸\n#خەزێنە #شیعری_کوردی'
+      : '${author.isEmpty ? '' : '— $author\n'}Ji Gulçina lîstika Xezêneyê 🌸\n#Xezêne #HelbestaKurdî';
 
   // ---------------------------------------------------------------- knowledge challenge
   String get challenge => _s ? 'پێشبڕکێ' : 'Pêşbazî';
@@ -348,13 +348,14 @@ class S {
   String get challengeEasy => _s ? 'ئاسان' : 'Hêsan';
   String get challengeMedium => _s ? 'مامناوەند' : 'Navîn';
   String get challengeHard => _s ? 'قورس' : 'Dijwar';
+  String get backToCurrentStep => _s ? 'گەڕانەوە بۆ هەنگاوی ئێستا' : 'Vegere gava niha';
   String get nextStep => _s ? 'هەنگاوی دواتر' : 'Gava din';
   String get challengeAllDone => _s ? 'هەموو هەنگاوەکانت تەواو کرد! ئافەرین.' : 'Te hemû gav qedandin! Aferîn.';
   String get challengeEmpty => _s ? 'پرسیارەکان بەم زووانە دێن.' : 'Pirs di demeke nêzîk de tên.';
   String get challengeHintCost => _s ? 'هەر یارمەتییەک خەڵاتەکە کەم دەکاتەوە' : 'Her alîkarî xelatê kêm dike';
   String challengeMilestone(int n) => _s ? '${this.n(n)} هەنگاو! خەڵاتی زیادە' : '$n gav! Xelata zêde';
   String shareChallenge() =>
-      _s ? 'دەتوانیت وەڵامی ئەم پرسیارە بدەیتەوە؟ 🤔\nلە یاریی پەیڤستان\n#پەیڤستان' : 'Tu dikarî bersiva vê pirsê bidî? 🤔\nJi lîstika Peyvistanê\n#Peyvistan';
+      _s ? 'دەتوانیت وەڵامی ئەم پرسیارە بدەیتەوە؟ 🤔\nلە یاریی خەزێنە\n#خەزێنە' : 'Tu dikarî bersiva vê pirsê bidî? 🤔\nJi lîstika Xezêneyê\n#Xezêne';
   String challengeCat(String c) => switch (c) {
     'place' => _s ? 'شوێن' : 'Cih',
     'history' => _s ? 'مێژوو' : 'Dîrok',
@@ -392,21 +393,21 @@ class S {
   String get seeProverb => _s ? 'پەندی ئەمڕۆ ببینە' : 'Gotina îro bibîne';
   String get askFriends => _s ? 'پرسیار لە هاوڕێکانت بکە' : 'Ji hevalan bipirse';
   String get captionCopied => _s ? 'نووسینەکە کۆپی کرا، دەتوانیت لە پۆستەکەتدا دایبنێیت' : 'Nivîs hat kopîkirin, tu dikarî di posta xwe de bi kar bînî';
-  String sharePlace(String place) => _s ? 'لە یاری پەیڤستاندا گەیشتمە $place 🌄 تۆش وەرە!' : 'Ez di lîstika Peyvistanê de gihîştim $place 🌄 Tu jî were!';
+  String sharePlace(String place) => _s ? 'لە یاری خەزێنەدا گەیشتمە $place 🌄 تۆش وەرە!' : 'Ez di lîstika Xezêneyê de gihîştim $place 🌄 Tu jî were!';
   String get tapToView => _s ? 'بۆ بینینی وێنەکە دەستی لێ بدە' : 'Ji bo dîtina wêneyê lê bixe';
-  String get shareBrand => _s ? 'پەیڤستان • یاری وشەی کوردی' : 'Peyvistan • Lîstika peyvên kurdî';
+  String get shareBrand => _s ? 'خەزێنە • یاری وشەی کوردی' : 'Xezêne • Lîstika peyvên kurdî';
   String shareStuckLevel(int level) => _s
-      ? 'لە ئاستی ${n(level)}ی یاریی پەیڤستان گیرم خواردووە! 🤔 دەتوانیت یارمەتیم بدەیت؟ کام وشەیە؟\n#پەیڤستان #کوردی #وشەی_کوردی'
-      : 'Ez di asta ${n(level)}an a lîstika Peyvistanê de asê mam! 🤔 Tu dikarî alîkariya min bikî? Kîjan peyv e?\n#Peyvistan #Kurdî #PeyvênKurdî';
+      ? 'لە ئاستی ${n(level)}ی یاریی خەزێنە گیرم خواردووە! 🤔 دەتوانیت یارمەتیم بدەیت؟ کام وشەیە؟\n#خەزێنە #کوردی #وشەی_کوردی'
+      : 'Ez di asta ${n(level)}an a lîstika Xezêneyê de asê mam! 🤔 Tu dikarî alîkariya min bikî? Kîjan peyv e?\n#Xezêne #Kurdî #PeyvênKurdî';
   String shareLevelDone(int level) => _s
-      ? 'ئاستی ${n(level)}ی پەیڤستانم تەواو کرد! 🎉 تۆش دەتوانیت؟\n#پەیڤستان #کوردی'
-      : 'Min asta ${n(level)}an a Peyvistanê qedand! 🎉 Tu jî dikarî?\n#Peyvistan #Kurdî';
+      ? 'ئاستی ${n(level)}ی خەزێنەم تەواو کرد! 🎉 تۆش دەتوانیت؟\n#خەزێنە #کوردی'
+      : 'Min asta ${n(level)}an a Xezêneyê qedand! 🎉 Tu jî dikarî?\n#Xezêne #Kurdî';
   String get shareStuckProverb => _s
-      ? 'ئەم پەندە کوردییە چییە؟ 🤔 یارمەتیم بدە بیدۆزمەوە!\n#پەندی_پێشینان #پەیڤستان #کوردی'
-      : 'Ev gotina pêşiyan çi ye? 🤔 Alîkariya min bike ku bibînim!\n#GotinênPêşiyan #Peyvistan #Kurdî';
+      ? 'ئەم پەندە کوردییە چییە؟ 🤔 یارمەتیم بدە بیدۆزمەوە!\n#پەندی_پێشینان #خەزێنە #کوردی'
+      : 'Ev gotina pêşiyan çi ye? 🤔 Alîkariya min bike ku bibînim!\n#GotinênPêşiyan #Xezêne #Kurdî';
   String shareSolvedProverb(String text) => _s
-      ? 'پەندی ئەمڕۆم دۆزییەوە: «$text» 🎉 تۆش تاقی بکەرەوە!\n#پەندی_پێشینان #پەیڤستان'
-      : 'Min gotina îro dît: «$text» 🎉 Tu jî biceribîne!\n#GotinênPêşiyan #Peyvistan';
+      ? 'پەندی ئەمڕۆم دۆزییەوە: «$text» 🎉 تۆش تاقی بکەرەوە!\n#پەندی_پێشینان #خەزێنە'
+      : 'Min gotina îro dît: «$text» 🎉 Tu jî biceribîne!\n#GotinênPêşiyan #Xezêne';
   String get play => _s ? 'یاری بکە' : 'Bilîze';
   String daysStreak(int d) => _s ? '${n(d)} ڕۆژ' : '${n(d)} roj';
   String get monthlyTrophies => _s ? 'خەڵاتەکانی مانگ' : 'Xelatên mehê';
@@ -426,7 +427,7 @@ class S {
   String get collectPrize => _s ? 'دەتوانیت خەڵاتەکەت وەربگریت!' : 'Tu dikarî xelata xwe bistînî!';
 
   // ---------------------------------------------------------------- rate
-  String get rateTitle => _s ? 'چێژ لە پەیڤستان دەبینیت؟' : 'Tu ji Peyvistanê hez dikî?';
+  String get rateTitle => _s ? 'چێژ لە خەزێنە دەبینیت؟' : 'Tu ji Xezêneyê hez dikî?';
   String get rate => _s ? 'هەڵسەنگاندن' : 'Binirxîne';
   String get later => _s ? 'دواتر' : 'Paşê';
   String get thanks => _s ? 'زۆر سوپاس!' : 'Gelek spas!';
@@ -445,8 +446,8 @@ class S {
   String get contactEmail => _s ? 'ناردنی ئیمەیڵ' : 'E-nameyê bişîne';
   String get skip => _s ? 'پەڕاندن' : 'Derbas bike';
   String get whatsappPrefill => _s
-      ? 'سڵاو، دەمەوێت زانیاری وەربگرم دەربارەی دانانی ڕیکلام لە یاری پەیڤستان.'
-      : 'Silav, ez dixwazim derbarê danîna reklamê di lîstika Peyvistanê de agahî bistînim.';
+      ? 'سڵاو، دەمەوێت زانیاری وەربگرم دەربارەی دانانی ڕیکلام لە یاری خەزێنە.'
+      : 'Silav, ez dixwazim derbarê danîna reklamê di lîstika Xezêneyê de agahî bistînim.';
   String get adBreak => _s ? 'ڕیکلام' : 'Reklam';
   String get adPlaceholder => _s ? 'ڕیکلامێکی تاقیکاری…' : 'Reklameke ceribandinê…';
 

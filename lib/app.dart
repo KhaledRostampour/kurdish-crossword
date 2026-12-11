@@ -49,7 +49,7 @@ class _PeyvistanAppState extends ConsumerState<PeyvistanApp> with WidgetsBinding
   Widget build(BuildContext context) {
     final d = ref.watch(dialectProvider);
     return MaterialApp(
-      title: 'Peyvistan',
+      title: 'Xezêne',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.of(d),
       builder: (context, child) => Directionality(textDirection: d.textDirection, child: child!),

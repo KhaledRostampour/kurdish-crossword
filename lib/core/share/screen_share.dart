@@ -12,7 +12,7 @@ class ShareCapture extends StatefulWidget {
   const ShareCapture({super.key, required this.child, required this.brand});
   final Widget child;
 
-  /// Text on the branded strip, e.g. "Peyvistan • Kurdish word game".
+  /// Text on the branded strip, e.g. "Xezêne • Kurdish word game".
   final String brand;
 
   @override

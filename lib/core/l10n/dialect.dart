@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 
-/// The two Kurdish dialects supported by Peyvistan.
+/// The two Kurdish dialects supported by Xezêne.
 enum Dialect {
   sorani,
   kurmanji;

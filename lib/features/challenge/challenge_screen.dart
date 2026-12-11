@@ -117,14 +117,53 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
 
   void _next() {
     audio.play(Sfx.tap);
+    _goto(_index + 1);
+  }
+
+  /// Opens step [i]. Steps already solved open read-only with their answer and facts.
+  void _goto(int i) {
+    final items = ref.read(challengeProvider(d)).value ?? const [];
+    final at = ref.read(userProvider).prog(d).challengeAt;
+    final target = i.clamp(0, math.min(at, items.isEmpty ? 0 : items.length - 1)).toInt();
     setState(() {
-      _index++;
-      _solved = false;
+      _index = target;
+      _solved = target < at;
       _shown.clear();
-      _preview = '';
+      _preview = _solved && target < items.length ? items[target].answer : '';
+      _mood = _solved ? PreviewMood.success : PreviewMood.typing;
       _earned = 0;
       _milestone = false;
     });
+  }
+
+  /// Pick any step already reached with a slider.
+  Future<void> _jump(S s, int total) async {
+    final at = ref.read(userProvider).prog(d).challengeAt;
+    final last = math.min(at, total - 1);
+    if (last <= 0) return;
+    var v = _index.toDouble();
+    final go = await showGamePopup<int>(
+      context,
+      (ctx) => StatefulBuilder(
+        builder: (ctx, set) => GamePopup(
+          title: s.challenge,
+          onClose: () => Navigator.pop(ctx),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(s.challengeStep(v.round() + 1, total), style: AppText.bodyStrong),
+              Directionality(
+                textDirection: d.textDirection,
+                child: Slider(value: v, min: 0, max: last.toDouble(), divisions: last, activeColor: accent, onChanged: (x) => set(() => v = x)),
+              ),
+              const SizedBox(height: 6),
+              GlossyButton(label: s.open, onTap: () => Navigator.pop(ctx, v.round()), kind: ButtonKind.primary, size: ButtonSize.small, width: 180),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (go != null) _goto(go);
   }
 
   Future<void> _share() async {
@@ -187,10 +226,39 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
                     Text(s.challenge, style: AppTheme.title(d, 22)),
                     if (total > 0) ...[
                       const SizedBox(height: 2),
-                      Text(
-                        s.challengeStep(math.min(_index + 1, total), total),
-                        style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w800, fontSize: 13),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _NavArrow(
+                            icon: d.isRtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded,
+                            onTap: _index > 0 ? () => _goto(_index - 1) : null,
+                          ),
+                          InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            onTap: () => _jump(s, total),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                              child: Text(
+                                s.challengeStep(math.min(_index + 1, total), total),
+                                style: const TextStyle(color: Colors.white70, fontWeight: FontWeight.w800, fontSize: 13),
+                              ),
+                            ),
+                          ),
+                          _NavArrow(
+                            icon: d.isRtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+                            onTap: _index < math.min(u.prog(d).challengeAt, total - 1) ? () => _goto(_index + 1) : null,
+                          ),
+                        ],
                       ),
+                      if (_index < u.prog(d).challengeAt && u.prog(d).challengeAt < total)
+                        TextButton(
+                          style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 10)),
+                          onPressed: () => _goto(u.prog(d).challengeAt),
+                          child: Text(
+                            s.backToCurrentStep,
+                            style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w800, fontSize: 13),
+                          ),
+                        ),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(40, 5, 40, 6),
                         child: ClipRRect(
@@ -360,14 +428,15 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
             child: Column(
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const StarIcon(size: 26),
-                    const SizedBox(width: 6),
-                    Text('+${KurdishText.number(_earned + (_milestone ? Economy.challengeMilestone : 0), d)}', style: AppTheme.title(d, 22)),
-                  ],
-                ),
+                if (_earned > 0 || _milestone)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const StarIcon(size: 26),
+                      const SizedBox(width: 6),
+                      Text('+${KurdishText.number(_earned + (_milestone ? Economy.challengeMilestone : 0), d)}', style: AppTheme.title(d, 22)),
+                    ],
+                  ),
                 if (_milestone) ...[const SizedBox(height: 4), Text(s.challengeMilestone(_index + 1), style: AppTheme.title(d, 16, color: AppColors.gold))],
                 if (it.fact.isNotEmpty) ...[
                   const SizedBox(height: 10),
@@ -595,5 +664,18 @@ class _PictureBackdrop extends StatelessWidget {
         ],
       ),
     ),
+  );
+}
+
+class _NavArrow extends StatelessWidget {
+  const _NavArrow({required this.icon, required this.onTap});
+  final IconData icon;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    visualDensity: VisualDensity.compact,
+    onPressed: onTap,
+    icon: Icon(icon, color: onTap == null ? Colors.white24 : Colors.white, size: 26),
   );
 }

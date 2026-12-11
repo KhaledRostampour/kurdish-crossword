@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/audio/audio_service.dart';
+import '../../core/l10n/dialect.dart';
 import '../../core/l10n/kurdish_text.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/game_icons.dart';
@@ -215,19 +216,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ],
                                 ),
                               ),
-                              const SizedBox(height: 14),
-                              FancyProgress(
+                              const SizedBox(height: 12),
+                              _SlimMeter(
                                 value: chest,
                                 max: Economy.chestEvery,
-                                trailing: const GiftBox(size: 46, color: AppColors.purple),
+                                color: AppColors.emerald,
+                                icon: const GiftBox(size: 26, color: AppColors.purple),
+                                d: d,
                               ),
-                              const SizedBox(height: 4),
-                              Text(phase.title, style: AppTheme.title(d, 15)),
-                              FancyProgress(
+                              const SizedBox(height: 8),
+                              _SlimMeter(
                                 value: phaseDone,
                                 max: phase.levelCount,
                                 color: phase.accent,
-                                trailing: _MiniPostcard(asset: phase.thumbAsset, color: phase.accent),
+                                icon: SizedBox(
+                                  width: 24,
+                                  height: 30,
+                                  child: FittedBox(
+                                    child: _MiniPostcard(asset: phase.thumbAsset, color: phase.accent),
+                                  ),
+                                ),
+                                title: phase.title,
+                                d: d,
                               ),
                               const SizedBox(height: 16),
                               GlossyButton(
@@ -580,6 +590,70 @@ class _WelcomeGift extends ConsumerWidget {
             },
             kind: ButtonKind.primary,
             size: ButtonSize.medium,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A quiet progress line for the home screen: small icon, thin bar, count.
+class _SlimMeter extends StatelessWidget {
+  const _SlimMeter({required this.value, required this.max, required this.color, required this.icon, required this.d, this.title});
+  final int value;
+  final int max;
+  final Color color;
+  final Widget icon;
+  final Dialect d;
+  final String? title;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = max == 0 ? 0.0 : (value / max).clamp(0.0, 1.0);
+    return SizedBox(
+      width: 210,
+      child: Row(
+        children: [
+          SizedBox(width: 30, height: 32, child: Center(child: icon)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (title != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 3),
+                    child: Text(
+                      title!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: d.fontFamily,
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        shadows: const [Shadow(blurRadius: 4)],
+                      ),
+                    ),
+                  ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween(end: f),
+                    duration: const Duration(milliseconds: 900),
+                    curve: Curves.easeOutCubic,
+                    builder: (_, v, _) =>
+                        LinearProgressIndicator(value: v, minHeight: 7, backgroundColor: const Color(0x66000000), valueColor: AlwaysStoppedAnimation(color)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Text(
+            '${KurdishText.number(value, d)}/${KurdishText.number(max, d)}',
+            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 4)]),
           ),
         ],
       ),

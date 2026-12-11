@@ -1,3 +1,5 @@
+import '../../core/l10n/strings.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -67,6 +69,46 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
       _moved = true;
     });
     ref.read(userProvider.notifier).update((u) => u.prog(d).gulcinAt[_filter.name] = items[i].id);
+  }
+
+  void _goPage(int i) {
+    ref.read(audioProvider).play(Sfx.tap);
+    _pages?.animateToPage(i, duration: const Duration(milliseconds: 320), curve: Curves.easeOutCubic);
+  }
+
+  /// Jump anywhere in the category with a slider.
+  Future<void> _jump(S s, int count) async {
+    if (count < 2) return;
+    var v = _page.clamp(0, count - 1).toDouble();
+    final go = await showGamePopup<int>(
+      context,
+      (ctx) => StatefulBuilder(
+        builder: (ctx, set) => GamePopup(
+          title: s.gulcin,
+          onClose: () => Navigator.pop(ctx),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('${s.n(v.round() + 1)} / ${s.n(count)}', style: AppText.bodyStrong),
+              Directionality(
+                textDirection: d.textDirection,
+                child: Slider(
+                  value: v,
+                  min: 0,
+                  max: (count - 1).toDouble(),
+                  divisions: count - 1,
+                  activeColor: AppColors.gold,
+                  onChanged: (x) => set(() => v = x),
+                ),
+              ),
+              const SizedBox(height: 6),
+              GlossyButton(label: s.open, onTap: () => Navigator.pop(ctx, v.round()), kind: ButtonKind.primary, size: ButtonSize.small, width: 180),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (go != null) _pages?.jumpToPage(go);
   }
 
   int _countOf(List<GulcinItem> all, _Filter f) {
@@ -140,6 +182,22 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                     child: _Page(item: items[i], dialect: d),
                   ),
                 ),
+              if (_chrome && items.length > 1)
+                PositionedDirectional(
+                  end: 10,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        RoundButton(icon: Icons.keyboard_arrow_up_rounded, size: 40, onTap: _page > 0 ? () => _goPage(_page - 1) : null),
+                        const SizedBox(height: 10),
+                        RoundButton(icon: Icons.keyboard_arrow_down_rounded, size: 40, onTap: _page < items.length - 1 ? () => _goPage(_page + 1) : null),
+                      ],
+                    ),
+                  ),
+                ),
               if (_chrome)
                 SafeArea(
                   child: Column(
@@ -168,16 +226,19 @@ class _GulcinScreenState extends ConsumerState<GulcinScreen> {
                             ),
                             if (items.isNotEmpty)
                               // where the reader is in this category, so they know they resumed
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                                decoration: BoxDecoration(
-                                  color: const Color(0x66000000),
-                                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                                  border: Border.all(color: Colors.white24),
-                                ),
-                                child: Text(
-                                  '${s.n(_page.clamp(0, items.length - 1) + 1)} / ${s.n(items.length)}',
-                                  style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900),
+                              Pressable(
+                                onTap: () => _jump(s, items.length),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0x66000000),
+                                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                                    border: Border.all(color: Colors.white24),
+                                  ),
+                                  child: Text(
+                                    '${s.n(_page.clamp(0, items.length - 1) + 1)} / ${s.n(items.length)}',
+                                    style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w900),
+                                  ),
                                 ),
                               ),
                           ],

@@ -105,12 +105,12 @@ class BrandLogo extends StatelessWidget {
   Widget build(BuildContext context) {
     const shadow = [Shadow(color: Color(0xAA000000), blurRadius: 12, offset: Offset(0, 3))];
     final sorani = Text(
-      'پەیڤستان',
+      'خەزێنە',
       textDirection: TextDirection.rtl,
       style: TextStyle(fontFamily: 'Vazirmatn', fontSize: 44 * size, height: 1.25, fontWeight: FontWeight.w900, color: Colors.white, shadows: shadow),
     );
     final latin = Text(
-      'Peyvistan',
+      'Xezêne',
       style: TextStyle(
         fontFamily: 'Nunito',
         fontSize: (only == null ? 24 : 44) * size,

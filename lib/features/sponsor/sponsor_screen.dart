@@ -177,7 +177,7 @@ class _SampleAd extends ConsumerWidget {
           icon: Icons.mail_rounded,
           kind: ButtonKind.secondary,
           size: ButtonSize.large,
-          onTap: () => launchUrl(Uri.parse('mailto:${config.email}?subject=${Uri.encodeComponent('Peyvistan ad inquiry')}')),
+          onTap: () => launchUrl(Uri.parse('mailto:${config.email}?subject=${Uri.encodeComponent('Xezêne ad inquiry')}')),
         ),
       ],
     );

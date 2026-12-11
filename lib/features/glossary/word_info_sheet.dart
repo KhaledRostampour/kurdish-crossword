@@ -272,7 +272,7 @@ Future<void> _sendSuggestion(WidgetRef ref, String word, WordInfo info) async {
     final uri = Uri(
       scheme: 'mailto',
       path: suggestionsEmail,
-      query: 'subject=${Uri.encodeComponent('Peyvistan: ${KurdishText.display(word, d)}')}&body=${Uri.encodeComponent(body)}',
+      query: 'subject=${Uri.encodeComponent('Xezêne: ${KurdishText.display(word, d)}')}&body=${Uri.encodeComponent(body)}',
     );
     if (await launchUrl(uri)) return;
   }

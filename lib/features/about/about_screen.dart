@@ -92,7 +92,7 @@ class AboutScreen extends ConsumerWidget {
                       const SizedBox(height: 4),
                       Center(
                         child: TextButton.icon(
-                          onPressed: () => showLicensePage(context: context, applicationName: so ? 'پەیڤستان' : 'Peyvistan', applicationVersion: appVersion),
+                          onPressed: () => showLicensePage(context: context, applicationName: so ? 'خەزێنە' : 'Xezêne', applicationVersion: appVersion),
                           icon: const Icon(Icons.description_rounded, color: Colors.white70, size: 18),
                           label: Text(t.licences, style: AppText.onDarkCaption),
                         ),
@@ -196,24 +196,26 @@ class _AboutText {
   String get team => so ? 'دروستکەران' : 'Çêkerên lîstikê';
   String get developer => so ? 'دیزاین و پەرەپێدان' : 'Sêwirandin û pêşxistin';
   String get reviewer => so ? 'پێداچوونەوەی زمانی کوردی' : 'Sererastkirina zimanê kurdî';
-  String get aboutUs => so ? 'بۆچی پەیڤستان؟' : 'Çima Peyvistan?';
+  String get aboutUs => so ? 'بۆچی خەزێنە؟' : 'Çima Xezêne?';
   String get aboutUsBody => so
-      ? 'پەیڤستان یارییەکی وشەیی کوردییە بۆ هەموو تەمەنێک. ئامانجمان ئەوەیە زمانی کوردی بە شێوەیەکی خۆش و جوان بژی و گەشە بکات: '
+      ? '«خەزێنە» واتە گەنجینە: گەنجینەیەکی وشە، پەندی پێشینان، شیعر، نووسەر، کتێب، شوێن و مێژووی کوردی، لە یارییەکی خۆشدا.\n'
+            'خەزێنە یارییەکی وشەیی کوردییە بۆ هەموو تەمەنێک. ئامانجمان ئەوەیە زمانی کوردی بە شێوەیەکی خۆش و جوان بژی و گەشە بکات: '
             'وشە بدۆزیتەوە، پەندی پێشینان فێر بیت، شیعر بخوێنیتەوە و بە ناو شوێنە جوانەکانی کوردستاندا گەشت بکەیت.\n'
-            'هەموو وێنە، دەنگ و مۆسیقاکانی یارییەکە تایبەت بۆ پەیڤستان دروست کراون.'
-      : 'Peyvistan lîstikeke peyvan a kurdî ye ji bo her temenî. Armanca me ew e ku zimanê kurdî bi awayekî xweş û delal bijî û geş bibe: '
+            'هەموو وێنە، دەنگ و مۆسیقاکانی یارییەکە تایبەت بۆ خەزێنە دروست کراون.'
+      : '«Xezêne» tê wateya gencîneyê: gencîneyeke peyv, gotinên pêşiyan, helbest, nivîskar, pirtûk, cih û dîroka kurdî, di lîstikeke xweş de.\n'
+            'Xezêne lîstikeke peyvan a kurdî ye ji bo her temenî. Armanca me ew e ku zimanê kurdî bi awayekî xweş û delal bijî û geş bibe: '
             'peyvan bibînî, gotinên pêşiyan hîn bibî, helbestan bixwînî û li cihên xweşik ên Kurdistanê bigerî.\n'
-            'Hemû wêne, deng û muzîkên lîstikê bi taybetî ji bo Peyvistanê hatine çêkirin.';
+            'Hemû wêne, deng û muzîkên lîstikê bi taybetî ji bo Xezêneyê hatine çêkirin.';
   String get privacy => so ? 'سیاسەتی تایبەتمەندی' : 'Polîtîkaya nepeniyê';
   String get privacyBody => so
-      ? '• پەیڤستان هیچ هەژمارێک داوا ناکات و ناو، ژمارە یان ئیمەیڵت کۆ ناکاتەوە.\n'
+      ? '• خەزێنە هیچ هەژمارێک داوا ناکات و ناو، ژمارە یان ئیمەیڵت کۆ ناکاتەوە.\n'
             '• پێشکەوتن، ئەستێرە و وشە پاشەکەوتکراوەکانت تەنها لەسەر ئامێرەکەت دەمێننەوە. ئەگەر یارییەکە بسڕیتەوە، ئەوانیش دەسڕێنەوە.\n'
             '• بیرخستنەوەکان لەسەر ئامێرەکەت خۆیان ڕێکدەخەن و هیچ زانیارییەک نانێرن. لە ڕێکخستنەکاندا دەتوانیت بیانکوژێنیتەوە.\n'
             '• کڕین لە ڕێگەی Google Playەوە دەکرێت؛ ئێمە زانیاریی پارەدانت نابینین.\n'
             '• ڕیکلامەکان لەلایەن Google AdMobەوە پیشان دەدرێن، کە لەوانەیە ناسنامەی ڕیکلامی ئامێرەکەت بەکاربهێنێت. پێش ڕیکلامی کەسیکراو ڕەزامەندیت لێ وەردەگیرێت و دەتوانیت ڕەتی بکەیتەوە.\n'
             '• کاتێک پێشنیاری واتایەک دەنێریت، خۆت دیاری دەکەیت کە بە کام ئەپ بینێریت.\n'
             '• یارییەکە بۆ منداڵانیش گونجاوە و وشە ناشیرینەکان لێی دەرهێنراون.'
-      : '• Peyvistan hesabekê naxwaze û nav, hejmar an e-maîla te berhev nake.\n'
+      : '• Xezêne hesabekê naxwaze û nav, hejmar an e-maîla te berhev nake.\n'
             '• Pêşketin, stêrk û peyvên te yên tomarkirî tenê li ser cîhaza te dimînin. Heke tu lîstikê jê bibî, ew jî tên jêbirin.\n'
             '• Bîranîn li ser cîhaza te bi xwe tên plankirin û tu agahî naşînin. Tu dikarî wan di mîhengan de vemirînî.\n'
             '• Kirîn bi riya Google Playê tên kirin; em agahiyên dayîna te nabînin.\n'
@@ -222,11 +224,11 @@ class _AboutText {
             '• Lîstik ji bo zarokan jî guncav e û peyvên nexweş jê hatine derxistin.';
   String get terms => so ? 'مەرجەکانی بەکارهێنان' : 'Mercên bikaranînê';
   String get termsBody => so
-      ? '• پەیڤستان بۆ کاتبەسەربردن و فێربوونە. هەوڵمان داوە زانیارییەکان ڕاست بن، بەڵام ئەگەر هەڵەیەکت بینی، پێمان بڵێ.\n'
+      ? '• خەزێنە بۆ کاتبەسەربردن و فێربوونە. هەوڵمان داوە زانیارییەکان ڕاست بن، بەڵام ئەگەر هەڵەیەکت بینی، پێمان بڵێ.\n'
             '• ئەستێرە و گەوهەرەکان تەنها لەناو یارییەکەدا بەکاردێن و بە پارە ناگۆڕدرێنەوە.\n'
             '• کڕینەکان بەپێی یاساکانی Google Play دەگەڕێنرێنەوە. «گەڕاندنەوەی کڕینەکان» لە ڕێکخستنەکاندا کڕینە کۆنەکانت دەگەڕێنێتەوە.\n'
             '• دەقی شیعر و وتەکان هی خاوەنەکانیانن و سەرچاوەکانیان لە «سەرچاوەکان»دا هاتووە.'
-      : '• Peyvistan ji bo kêf û fêrbûnê ye. Me hewl daye ku agahî rast bin, lê heke tu şaşiyekê bibînî, ji me re bibêje.\n'
+      : '• Xezêne ji bo kêf û fêrbûnê ye. Me hewl daye ku agahî rast bin, lê heke tu şaşiyekê bibînî, ji me re bibêje.\n'
             '• Stêrk û gewher tenê di nav lîstikê de tên bikaranîn û bi pereyan nayên guhertin.\n'
             '• Kirîn li gorî rêzikên Google Playê tên vegerandin. «Kirînan vegerîne» di mîhengan de kirînên te yên berê vedigerîne.\n'
             '• Helbest û gotin yên xwediyên wan in û çavkaniyên wan di «Çavkanî» de hatine nivîsîn.';
