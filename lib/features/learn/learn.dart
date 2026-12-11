@@ -81,6 +81,16 @@ class Lesson {
     'place' => Icons.place_rounded,
     'emoji_objects' => Icons.emoji_objects_rounded,
     'update' => Icons.update_rounded,
+    'checkroom' => Icons.checkroom_rounded,
+    'menu_book' => Icons.menu_book_rounded,
+    'directions_bus' => Icons.directions_bus_rounded,
+    'schedule' => Icons.schedule_rounded,
+    'medical_services' => Icons.medical_services_rounded,
+    'shopping_bag' => Icons.shopping_bag_rounded,
+    'explore' => Icons.explore_rounded,
+    'kitchen' => Icons.kitchen_rounded,
+    'sports_soccer' => Icons.sports_soccer_rounded,
+    'celebration' => Icons.celebration_rounded,
     _ => Icons.school_rounded,
   };
 }
