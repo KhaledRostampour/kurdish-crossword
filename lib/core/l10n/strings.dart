@@ -516,9 +516,12 @@ class S {
   String get pisheEducation => _s ? 'خوێندنی باو' : 'Xwendina asayî';
   String get pishePrep => _s ? 'ئامادەکاری' : 'Amadekarî';
   String get pisheFuture => _s ? 'داواکاری لە داهاتوودا' : 'Daxwaza pêşerojê';
-  String pisheGrowthNote(String pct) => _s
-      ? 'گۆڕانی ژمارەی کار ٢٠٢٤–٢٠٣٤: $pct (داتای ئەمریکا، وەک نیشانەیەکی جیهانی)'
-      : 'Guherîna hejmara karan 2024–2034: $pct (daneyên Amerîkayê, wek nîşaneyeke cîhanî)';
+  /// [pct] is the signed change; [abs] is its size already written in the
+  /// dialect's digits. Sorani says the direction in words, so no + or - sign
+  /// has to survive right-to-left layout.
+  String pisheGrowthNote(int pct, String abs) => _s
+      ? 'گۆڕانی ژمارەی کار ٢٠٢٤–٢٠٣٤: ${pct == 0 ? 'بێ گۆڕان' : '${pct > 0 ? 'زیادبوونی' : 'کەمبوونەوەی'} $abs٪'} (داتای ئەمریکا، وەک نیشانەیەکی جیهانی)'
+      : 'Guherîna hejmara karan 2024–2034: ${pct == 0 ? 'bê guherîn' : '${pct > 0 ? '+' : '−'}$abs%'} (daneyên Amerîkayê, wek nîşaneyeke cîhanî)';
   String growthLabel(int b) => switch (b) {
     1 => _s ? 'کەم دەبێتەوە' : 'Kêm dibe',
     2 => _s ? 'جێگیر' : 'Sabît',
