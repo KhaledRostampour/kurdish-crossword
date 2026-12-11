@@ -62,7 +62,7 @@ CAT_GUIDE = {
                   'Fakulteya bijîşkiyê û çend sal rahênana nexweşxaneyê (residency). Khan Academy Medicine û Osmosis alîkar in.'),
                  ('نەخۆشخانەی حکومی و تایبەت، کلینیک، ڕێکخراوە تەندروستییەکانی وەک WHO و MSF.',
                   'Nexweşxaneyên dewletê û taybet, klînîk, rêxistinên tenduristiyê yên wek WHO û MSF.')),
-    'health_pro': (('بەشی تایبەتی تەندروستی لە زانکۆ (دەرمانسازی، پەرستاری، چارەسەری سروشتی…) و ڕاهێنانی کلینیکی.',
+    'health_pro': (('بەشی تایبەتی تەندروستی لە زانکۆ (دەرمانسازی، پەرستاری، فیزیۆتێراپی…) و ڕاهێنانی کلینیکی.',
                     'Beşa taybet a tenduristiyê li zanîngehê (dermansazî, hemşîretî, fizyoterapî…) û rahênana klînîkî.'),
                    ('نەخۆشخانە، کلینیک، دەرمانخانە، سەنتەری چارەسەری و ڕێکخراوە مرۆییەکان.',
                     'Nexweşxane, klînîk, dermanxane, navendên dermankirinê û rêxistinên mirovî.')),

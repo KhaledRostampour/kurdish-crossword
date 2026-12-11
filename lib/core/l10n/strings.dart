@@ -532,7 +532,7 @@ class S {
   String get pishePro => _s ? 'چۆن پسپۆڕ ببم؟' : 'Ez çawa pispor bibim?';
   String get pisheFind => _s ? 'لە کوێ کار بدۆزمەوە؟' : 'Li ku kar bibînim?';
   String pisheStrengthen(String list) => _s ? 'ئەم توانایانە بەهێز بکە: $list.' : 'Van jêhatiyan xurt bike: $list.';
-  String pisheSearchTip(String en) => _s ? 'لە YouTube بگەڕێ بۆ: «$en course»' : 'Li YouTube bigere: «$en course»';
+  String pisheSearchTip(String en) => _s ? 'لە YouTube بگەڕێ بۆ: «\u2066$en course\u2069»' : 'Li YouTube bigere: «$en course»';
   String get pisheOtherTitles => _s ? 'ناوەکانی تری ئەم کارە' : 'Navên din ên vî karî';
   String get pisheOtherTitlesEn => _s ? 'ناوی تر بە ئینگلیزی' : 'Navên din bi îngilîzî';
   String pisheMoreTitles(int v) => _s ? '+ ${n(v)} ناوی تر' : '+ ${n(v)} navên din';

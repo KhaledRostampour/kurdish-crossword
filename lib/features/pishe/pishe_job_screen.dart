@@ -278,7 +278,7 @@ class _BodyState extends ConsumerState<_Body> {
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
                         child: Text(
-                          s.pisheGrowthNote('${k.growthPct! > 0 ? '+' : ''}${KurdishText.number(k.growthPct!.round(), d)}%'),
+                          s.pisheGrowthNote('\u2066${k.growthPct! > 0 ? '+' : ''}${KurdishText.number(k.growthPct!.round(), d)}${d.isRtl ? '٪' : '%'}\u2069'),
                           style: _small(d),
                         ),
                       ),

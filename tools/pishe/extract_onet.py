@@ -131,10 +131,14 @@ def growth_for(code):
     return None
 
 
+# family-friendly rule of the app: no gambling or alcohol work, and no job titles about them
+EXCLUDE = {'39-4012.00', '11-9071.00', '33-9031.00', '35-3011.00', '39-1013.00', '39-3011.00', '39-3012.00', '41-2012.00', '43-3041.00'}
+BAD_TITLE = re.compile(r'gambl|casino|gaming|bartend|barmaid|barman|bar back|barback|brewer|brewmaster|wine|winery|vintner|sommelier|liquor|distill|tobacco|cigar|bookmaker|bookie|lotter|betting|nightclub|cocktail|beer|tavern|pub manager|saloon|tattoo|lingerie|escort|dancer, exotic|exotic|stripper|erotic|adult entertain|bouncer|weapon|ammunition|firearm|gunsmith|sniper', re.I)
+
 out = []
 for r in occ:
     code, title = r['O*NET-SOC Code'], r['Title'].strip()
-    if code.startswith('55-') or 'All Other' in title:
+    if code.startswith('55-') or 'All Other' in title or code in EXCLUDE:
         continue  # military, and catch-all groups with no real description
     cat = category_for(code)
     t = [x for _, x in sorted(tasks.get(code, []), key=lambda p: p[0])][:6]
@@ -142,7 +146,7 @@ for r in occ:
     alts = []
     for a in rep.get(code, []) + alt.get(code, []):
         a = re.sub(r'\s+', ' ', a)
-        if a.lower() not in seen and len(a) <= 80:
+        if a.lower() not in seen and len(a) <= 80 and not BAD_TITLE.search(a):
             seen.add(a.lower())
             alts.append(a)
     out.append({
@@ -161,7 +165,7 @@ for r in occ:
         'styles': styles.get(code, []),
         'interests': interests.get(code, []),
         'tech': [n for _, n in sorted(tech.get(code, []), key=lambda p: -p[0])][:8],
-        'reported': [a for a in rep.get(code, []) if a.lower() != title.lower()],
+        'reported': [a for a in rep.get(code, []) if a.lower() != title.lower() and not BAD_TITLE.search(a)],
         'alt': alts,
         'bls': growth_for(code),
     })
