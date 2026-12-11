@@ -354,7 +354,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             builder: (context, box) {
               const btn = 50.0;
               // as big as fits while the corner buttons stay outside the circle
-              final size = fitWheelSize(box.biggest, btn: btn, max: 330);
+              final size = fitWheelSize(box.biggest, btn: btn, max: 290);
               return Stack(
                 alignment: Alignment.center,
                 children: [

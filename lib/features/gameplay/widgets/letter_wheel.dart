@@ -10,7 +10,7 @@ import '../../../core/theme/app_theme.dart';
 /// line, backtrack-to-undo, and animated shuffle (letters orbit to new slots).
 /// The largest wheel that fits [box] while keeping the four corner buttons (size [btn],
 /// [edge] from the sides, [vFrac] of the height from top and bottom) clear of the circle.
-double fitWheelSize(Size box, {double btn = 50, double edge = 4, double vFrac = 0.04, double max = 380}) {
+double fitWheelSize(Size box, {double btn = 50, double edge = 4, double vFrac = 0.04, double max = 320}) {
   var s = math.min(math.min(box.width - 16, box.height * 0.96), max);
   final c = Offset(box.width / 2, box.height / 2);
   final b = Offset(edge + 6 + btn / 2, box.height * vFrac + 4 + btn / 2); // RoundButton draws its circle 6 in and 4 down
