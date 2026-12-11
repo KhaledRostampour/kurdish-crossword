@@ -21,6 +21,18 @@ class WordInfo {
     draft: j['draft'] as bool? ?? false,
   );
 
+  /// This entry with the player's own meanings ([m] keys ku, alt, en) laid over it.
+  WordInfo withMine(Map<String, String>? m) => m == null
+      ? this
+      : WordInfo(
+          ku: (m['ku'] ?? '').isEmpty ? ku : m['ku'],
+          en: (m['en'] ?? '').isEmpty ? en : m['en'],
+          alt: (m['alt'] ?? '').isEmpty ? alt : m['alt'],
+          wikt: wikt,
+          wiki: wiki,
+          vejin: vejin,
+        );
+
   WordInfo withVejin(String url) => WordInfo(ku: ku, en: en, alt: alt, wikt: wikt, wiki: wiki, vejin: vejin ?? url, draft: draft);
 
   final String? ku;
@@ -39,6 +51,9 @@ class WordInfo {
 
   bool get hasMeaning => (ku?.isNotEmpty ?? false) || (en?.isNotEmpty ?? false) || (alt?.isNotEmpty ?? false);
 }
+
+/// Where "Send suggestion" mails a player's corrected meaning. Empty: the share menu opens instead.
+const suggestionsEmail = '';
 
 class Glossary {
   Glossary(this.dialect, this._entries);
