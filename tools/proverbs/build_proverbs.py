@@ -47,7 +47,7 @@ def read(path: Path, dialect: str, source: str):
 
 def build(dialect: str, folder: str):
     hand = read(HERE / f"{dialect}.tsv", dialect, "")
-    wikt = read(HERE / f"{dialect}_wiktionary.tsv", dialect, "wikt") + read(HERE / f"{dialect}_wikipedia.tsv", dialect, "wiki")
+    wikt = read(HERE / f"{dialect}_wiktionary.tsv", dialect, "wikt") + read(HERE / f"{dialect}_wikipedia.tsv", dialect, "wiki") + read(HERE / f"{dialect}_more.tsv", dialect, "wiki")
     have = {" ".join(p["words"]) for p in hand}
     wikt = [p for p in wikt if " ".join(p["words"]) not in have]
     random.Random(17).shuffle(hand)
