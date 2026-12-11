@@ -130,6 +130,11 @@ class UserData {
       ..tutorials = ((j['tutorials'] as List?) ?? []).cast<String>().toSet()
       ..skillsSeen = ((j['skillsSeen'] as List?) ?? []).cast<String>()
       ..learnWords = ((j['learnWords'] as List?) ?? []).cast<String>()
+      ..pisheFav = ((j['pisheFav'] as List?) ?? []).cast<String>()
+      ..pisheRecent = ((j['pisheRecent'] as List?) ?? []).cast<String>()
+      ..pisheOpened = j['pisheOpened'] as bool? ?? false
+      ..pisheNudges = j['pisheNudges'] as int? ?? 0
+      ..pisheNudgeDay = j['pisheNudgeDay'] as String?
       ..myMeanings = {for (final e in ((j['myMeanings'] as Map?) ?? {}).entries) e.key as String: (e.value as Map).cast<String, String>()}
       ..mysteryReadyAt = (j['mysteryReadyAt'] as List?)?.cast<int>() ?? []
       ..eventDate = j['eventDate'] as String?
@@ -182,6 +187,19 @@ class UserData {
   /// Words saved to learn later, as `dialect:WORD`, newest last.
   List<String> learnWords = [];
 
+  /// Pîşe (careers): saved careers as `careerId` or `careerId|English job title`, newest last.
+  List<String> pisheFav = [];
+
+  /// Pîşe: careers opened lately, newest last (at most 30).
+  List<String> pisheRecent = [];
+
+  /// Pîşe was opened at least once; until then the home screen keeps pointing at it.
+  bool pisheOpened = false;
+
+  /// How many times the home screen reminded the player of Pîşe, and on which day last.
+  int pisheNudges = 0;
+  String? pisheNudgeDay;
+
   /// Meanings the player wrote themselves ("dialect:WORD" -> {ku, alt, en}); shown instead of the bundled ones.
   Map<String, Map<String, String>> myMeanings = {};
 
@@ -230,6 +248,11 @@ class UserData {
     'skillsSeen': skillsSeen,
     'learnWords': learnWords,
     'myMeanings': myMeanings,
+    'pisheFav': pisheFav,
+    'pisheRecent': pisheRecent,
+    'pisheOpened': pisheOpened,
+    'pisheNudges': pisheNudges,
+    'pisheNudgeDay': pisheNudgeDay,
     'mysteryReadyAt': mysteryReadyAt,
     'eventDate': eventDate,
     'eventLevels': eventLevels,

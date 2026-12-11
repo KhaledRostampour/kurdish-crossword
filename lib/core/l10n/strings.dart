@@ -474,4 +474,90 @@ class S {
         return musicAuto;
     }
   }
+
+  // ---------------------------------------------------------------- Pîşe (careers)
+  String get pishe => _s ? 'پیشە' : 'Pîşe';
+  String get pisheSub => _s ? 'جیهانی کار و پیشەکان' : 'Cîhana kar û pîşeyan';
+  String get pisheIntro => _s
+      ? 'هەزاران پیشە لە هەموو جیهان: چی دەکەن، چی پێویستە، چۆن فێری دەبیت و لە کوێ کار دەدۆزیتەوە. هەموو پیشەیەک بۆ ژن و پیاوە.'
+      : 'Bi hezaran pîşe ji hemû cîhanê: çi dikin, çi pêwîst e, tu çawa hîn dibî û li ku kar dibînî. Her pîşe ji bo jin û mêran e.';
+  String get tourPisheT => _s ? 'پیشە: جیهانی کار' : 'Pîşe: cîhana kar';
+  String get tourPisheB => _s
+      ? 'هەزاران پیشەی جیهانی بە کوردی و ئینگلیزی، لەگەڵ ڕێگای فێربوون و دۆزینەوەی کار. ئەوانەی بەدڵتن پاشەکەوت بکە.'
+      : 'Bi hezaran pîşeyên cîhanî bi kurdî û îngilîzî, bi rêyên fêrbûn û dîtina kar. Yên ku tu hez dikî tomar bike.';
+  String get pisheNudge => _s ? 'نوێ! پیشەیەک بدۆزەرەوە کە کەس پێی نەگوتوویت 👀' : 'Nû! Pîşeyeke ku kesî ji te re negotiye bibîne 👀';
+  String get pisheNudge2 => _s ? 'دەزانیت هەزاران پیشەی نوێ لە جیهاندا هەن؟ لێرە ببینە' : 'Tu dizanî bi hezaran pîşeyên nû li cîhanê hene? Li vir binêre';
+  String get pisheSearch => _s ? 'گەڕان بە کوردی یان ئینگلیزی…' : 'Bi kurdî an îngilîzî bigere…';
+  String get pisheCategories => _s ? 'بەشەکان' : 'Beş';
+  String get pisheAll => _s ? 'هەموو' : 'Hemû';
+  String get pisheSaved => _s ? 'پاشەکەوتکراو' : 'Tomarkirî';
+  String get pisheRemote => _s ? 'ئۆنلاین' : 'Online';
+  String get pisheNew => _s ? 'دەرفەتی نوێ' : 'Derfeta nû';
+  String get pisheGrowing => _s ? 'گەشەی خێرا' : 'Mezinbûna bilez';
+  String get pisheRecent => _s ? 'دوایین بینراو' : 'Yên dawî';
+  String get pisheOutdoor => _s ? 'لە دەرەوە' : 'Li derve';
+  String careersN(int v) => _s ? '${n(v)} پیشە' : '${n(v)} pîşe';
+  String titlesN(int v) => _s ? '${n(v)} ناوی کار' : '${n(v)} navên kar';
+  String get pisheStatCareers => _s ? 'پیشەی سەرەکی' : 'Pîşeyên sereke';
+  String get pisheStatTitles => _s ? 'ناوی کار' : 'Navên kar';
+  String get pisheStatCats => _s ? 'بەش' : 'Beş';
+  String get pisheNoResults => _s ? 'هیچ نەدۆزرایەوە. وشەیەکی تر تاقی بکەرەوە، بە ئینگلیزیش.' : 'Tiştek nehat dîtin. Peyveke din biceribîne, bi îngilîzî jî.';
+  String get pisheSearching => _s ? 'گەڕان لە هەموو ناوەکاندا…' : 'Di hemû navan de tê gerîn…';
+  String get pisheNoSaved => _s
+      ? 'هێشتا هیچ پیشەیەکت پاشەکەوت نەکردووە. لە لاپەڕەی هەر پیشەیەک دڵەکە دابگرە.'
+      : 'Te hîn tu pîşe tomar nekiriye. Li rûpela her pîşeyekê li dil bixe.';
+  String get pisheWhat => _s ? 'ئەم کارە چییە؟' : 'Ev kar çi ye?';
+  String get pisheDuties => _s ? 'بەرپرسیارێتییە سەرەکییەکان' : 'Berpirsiyariyên sereke';
+  String get pisheTasksEn => _s ? 'ئەرکەکان بە ئینگلیزی' : 'Erk bi îngilîzî';
+  String get pisheSkills => _s ? 'تواناکانی پێویست' : 'Jêhatiyên pêwîst';
+  String get pisheKnowledge => _s ? 'زانیاری پێویست' : 'Zanîna pêwîst';
+  String get pisheStyles => _s ? 'سیفەتە کەسییەکان' : 'Taybetmendiyên kesane';
+  String get pisheSuits => _s ? 'گونجاوە بۆ' : 'Guncaw e ji bo';
+  String get pisheEducation => _s ? 'خوێندنی باو' : 'Xwendina asayî';
+  String get pishePrep => _s ? 'ئامادەکاری' : 'Amadekarî';
+  String get pisheFuture => _s ? 'داواکاری لە داهاتوودا' : 'Daxwaza pêşerojê';
+  String pisheGrowthNote(String pct) => _s
+      ? 'گۆڕانی ژمارەی کار ٢٠٢٤–٢٠٣٤: $pct (داتای ئەمریکا، وەک نیشانەیەکی جیهانی)'
+      : 'Guherîna hejmara karan 2024–2034: $pct (daneyên Amerîkayê, wek nîşaneyeke cîhanî)';
+  String growthLabel(int b) => switch (b) {
+    1 => _s ? 'کەم دەبێتەوە' : 'Kêm dibe',
+    2 => _s ? 'جێگیر' : 'Sabît',
+    3 => _s ? 'گەشەی ئاسایی' : 'Mezinbûna asayî',
+    4 => _s ? 'گەشەی خێرا' : 'Mezinbûna bilez',
+    5 => _s ? 'گەشەی زۆر خێرا' : 'Mezinbûna pir bilez',
+    _ => _s ? 'نەزانراو' : 'Nediyar',
+  };
+  String get pisheTech => _s ? 'ئامراز و بەرنامەکان (بە ئینگلیزی)' : 'Amûr û bername (bi îngilîzî)';
+  String get pisheLearn => _s ? 'چۆن فێری ببم؟' : 'Ez çawa hîn bibim?';
+  String get pishePro => _s ? 'چۆن پسپۆڕ ببم؟' : 'Ez çawa pispor bibim?';
+  String get pisheFind => _s ? 'لە کوێ کار بدۆزمەوە؟' : 'Li ku kar bibînim?';
+  String pisheStrengthen(String list) => _s ? 'ئەم توانایانە بەهێز بکە: $list.' : 'Van jêhatiyan xurt bike: $list.';
+  String pisheSearchTip(String en) => _s ? 'لە YouTube بگەڕێ بۆ: «$en course»' : 'Li YouTube bigere: «$en course»';
+  String get pisheOtherTitles => _s ? 'ناوەکانی تری ئەم کارە' : 'Navên din ên vî karî';
+  String get pisheOtherTitlesEn => _s ? 'ناوی تر بە ئینگلیزی' : 'Navên din bi îngilîzî';
+  String pisheMoreTitles(int v) => _s ? '+ ${n(v)} ناوی تر' : '+ ${n(v)} navên din';
+  String get pisheCopy => _s ? 'کۆپی' : 'Kopî';
+  String get pisheCopyKu => _s ? 'کۆپی کوردی' : 'Kurdî kopî bike';
+  String get pisheCopyEn => _s ? 'کۆپی ئینگلیزی' : 'Îngilîzî kopî bike';
+  String get pisheCopyBoth => _s ? 'کۆپی هەردووکیان' : 'Herduyan kopî bike';
+  String get pisheCopied => _s ? 'کۆپی کرا' : 'Hat kopîkirin';
+  String get pisheWebSearch => _s ? 'گەڕان لە ئینتەرنێت' : 'Li înternetê bigere';
+  String get pisheSavedToast => _s ? 'پاشەکەوت کرا' : 'Hat tomarkirin';
+  String get pisheRemovedToast => _s ? 'لابرا لە پاشەکەوتکراوەکان' : 'Ji tomarkiriyan hat rakirin';
+  String pisheCareerOf(String career) => _s ? 'بەشێکە لە: $career' : 'Beşek ji: $career';
+  String get pisheShowMore => _s ? 'زیاتر' : 'Zêdetir';
+  String get pisheShowLess => _s ? 'کەمتر' : 'Kêmtir';
+  String get pisheEnglishOnly => _s
+      ? 'وەرگێڕانی کوردی ئەم بەشە بەم زووانە دێت. وەسفی ئینگلیزی:'
+      : 'Wergera kurdî ya vê beşê di nêz de tê. Danasîna îngilîzî:';
+  String get pisheSource => _s
+      ? 'سەرچاوە: بنکەی داتای O*NET 30 (وەزارەتی کاری ئەمریکا، CC BY 4.0) و پێشبینییەکانی BLS؛ وەرگێڕان و کورتکردنەوە بە کوردی لەلایەن خەزێنە.'
+      : 'Çavkanî: Danegeha O*NET 30 (Wezareta Karê ya Amerîkayê, CC BY 4.0) û pêşbîniyên BLS; werger û kurtkirina kurdî ji aliyê Xezêneyê ve.';
+  String get pisheTagRemote => _s ? 'دەکرێت ئۆنلاین بکرێت' : 'Dikare online bibe';
+  String get pisheTagNew => _s ? 'دەرفەتی نوێ' : 'Derfeta nû';
+  String get pisheTagOutdoor => _s ? 'کار لە دەرەوە' : 'Karê li derve';
+  String get pisheShare => _s ? 'ناردن بۆ هاوڕێ' : 'Ji hevalan re bişîne';
+  String pisheShareText(String ku, String en) => _s
+      ? '$ku ($en)\nئەم پیشەیەم لە بەشی «پیشە»ی یاریی خەزێنە دۆزییەوە 💼\n#خەزێنە #پیشە'
+      : '$ku ($en)\nMin ev pîşe di beşa «Pîşe» ya lîstika Xezêneyê de dît 💼\n#Xezêne #Pîşe';
 }

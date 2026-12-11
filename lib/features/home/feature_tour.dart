@@ -164,3 +164,120 @@ class _HolePainter extends CustomPainter {
   @override
   bool shouldRepaint(_HolePainter old) => old.hole != hole;
 }
+
+/// A small speech bubble next to [target] that points at a feature the player has not opened
+/// yet. It floats gently, closes by itself after a few seconds, and a tap on it runs [onTap].
+void showNudgeBubble(BuildContext context, GlobalKey target, String text, Dialect d, {VoidCallback? onTap}) {
+  final box = target.currentContext?.findRenderObject() as RenderBox?;
+  final overlay = Overlay.maybeOf(context);
+  if (box == null || !box.hasSize || overlay == null) return;
+  final rect = box.localToGlobal(Offset.zero) & box.size;
+  final screen = MediaQuery.of(context).size;
+  final onRight = rect.center.dx > screen.width / 2;
+  late OverlayEntry e;
+  var removed = false;
+  void close() {
+    if (removed) return;
+    removed = true;
+    e.remove();
+  }
+
+  e = OverlayEntry(
+    builder: (ctx) => Positioned(
+      top: rect.top + 6,
+      right: onRight ? screen.width - rect.left + 2 : null,
+      left: onRight ? null : rect.right + 2,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 420),
+        curve: Curves.easeOutBack,
+        builder: (_, v, child) => Opacity(
+          opacity: v.clamp(0.0, 1.0),
+          child: Transform.scale(scale: 0.6 + 0.4 * v, alignment: onRight ? Alignment.centerRight : Alignment.centerLeft, child: child),
+        ),
+        child: _Floating(
+          child: GestureDetector(
+            onTap: () {
+              close();
+              onTap?.call();
+            },
+            child: Material(
+              color: Colors.transparent,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (!onRight) CustomPaint(size: const Size(10, 16), painter: _TailPainter(pointsLeft: true)),
+                  Container(
+                    constraints: BoxConstraints(maxWidth: screen.width * 0.52),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                    decoration: BoxDecoration(
+                      color: AppColors.gold,
+                      borderRadius: BorderRadius.circular(14),
+                      boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 10, offset: Offset(0, 3))],
+                    ),
+                    child: Text(
+                      text,
+                      textDirection: d.textDirection,
+                      style: TextStyle(fontFamily: d.fontFamily, color: AppColors.brown, fontSize: 13.5, fontWeight: FontWeight.w900, height: 1.35),
+                    ),
+                  ),
+                  if (onRight) CustomPaint(size: const Size(10, 16), painter: _TailPainter(pointsLeft: false)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  overlay.insert(e);
+  Future.delayed(const Duration(seconds: 7), close);
+}
+
+class _TailPainter extends CustomPainter {
+  _TailPainter({required this.pointsLeft});
+  final bool pointsLeft;
+  @override
+  void paint(Canvas canvas, Size s) {
+    final p = Path();
+    if (pointsLeft) {
+      p
+        ..moveTo(s.width, 0)
+        ..lineTo(0, s.height / 2)
+        ..lineTo(s.width, s.height);
+    } else {
+      p
+        ..moveTo(0, 0)
+        ..lineTo(s.width, s.height / 2)
+        ..lineTo(0, s.height);
+    }
+    canvas.drawPath(p..close(), Paint()..color = AppColors.gold);
+  }
+
+  @override
+  bool shouldRepaint(covariant _TailPainter old) => old.pointsLeft != pointsLeft;
+}
+
+/// Bobs its child up and down a little, to catch the eye.
+class _Floating extends StatefulWidget {
+  const _Floating({required this.child});
+  final Widget child;
+  @override
+  State<_Floating> createState() => _FloatingState();
+}
+
+class _FloatingState extends State<_Floating> with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100))..repeat(reverse: true);
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: _c,
+    builder: (_, child) => Transform.translate(offset: Offset(0, -4 * Curves.easeInOut.transform(_c.value)), child: child),
+    child: widget.child,
+  );
+}
