@@ -1,3 +1,5 @@
+import '../../state/reminder_context.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -79,7 +81,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final reminders = ref.read(reminderProvider);
     await reminders.requestPermission();
     final u = ref.read(userProvider);
-    await reminders.reschedule(enabled: u.reminder, dialect: ref.read(dialectProvider), playedToday: true);
+    await reminders.reschedule(enabled: u.reminder, dialect: ref.read(dialectProvider), ctx: reminderContext(ref, ref.read(dialectProvider)));
   }
 
   @override

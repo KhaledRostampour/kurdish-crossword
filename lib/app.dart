@@ -1,3 +1,5 @@
+import 'state/reminder_context.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,10 +21,11 @@ class _PeyvistanAppState extends ConsumerState<PeyvistanApp> with WidgetsBinding
     WidgetsBinding.instance.addPostFrameCallback((_) => _rearmReminders());
   }
 
-  /// Opening the app counts as playing today: the next reminder is tomorrow evening.
+  /// Re-arms the reminders with what they can mention (current place, next lesson, next gift).
   void _rearmReminders() {
     final u = ref.read(userProvider);
-    ref.read(reminderProvider).reschedule(enabled: u.reminder, dialect: ref.read(dialectProvider), playedToday: true);
+    final d = ref.read(dialectProvider);
+    ref.read(reminderProvider).reschedule(enabled: u.reminder, dialect: d, ctx: reminderContext(ref, d));
   }
 
   @override

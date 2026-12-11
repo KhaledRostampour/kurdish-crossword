@@ -185,6 +185,11 @@ class S {
   String get advertiseWithUs => _s ? 'ڕیکلام لەگەڵ ئێمە' : 'Bi me re reklam bike';
   String get credits => _s ? 'سەرچاوەکان و دەربارە' : 'Çavkanî û derbarê me';
   String get privacy => _s ? 'سیاسەتی تایبەتمەندی' : 'Polîtîkaya nepeniyê';
+  String get aboutUs => _s ? 'دەربارەی ئێمە و تایبەتمەندی' : 'Derbarê me û nepenî';
+  String get testReminder => _s ? 'تاقیکردنەوەی بیرخستنەوە' : 'Bîranînê biceribîne';
+  String get testReminderSent => _s ? 'نێردرا! سەیری ئاگادارکردنەوەکان بکە.' : 'Hat şandin! Li agahdariyan binêre.';
+  String get testReminderBlocked =>
+      _s ? 'ئاگادارکردنەوە ڕێگەپێنەدراوە. لە ڕێکخستنی مۆبایلەکەت ڕێگەی پێ بدە.' : 'Agahdarî ne destûrdar e. Di mîhengên telefonê de destûr bide.';
   String get rateUs => _s ? 'هەڵسەنگاندن' : 'Nirxandin';
   String get version => _s ? 'وەشان' : 'Guherto';
   String get resetProgress => _s ? 'سڕینەوەی پێشکەوتن' : 'Pêşketinê jê bibe';

@@ -1,3 +1,6 @@
+import '../about/about_screen.dart';
+import '../../state/reminder_context.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -156,8 +159,18 @@ class _Settings extends ConsumerWidget {
                   n.update((u) => u.reminder = v);
                   final r = ref.read(reminderProvider);
                   if (v) await r.requestPermission();
-                  await r.reschedule(enabled: v, dialect: ref.read(dialectProvider), playedToday: true);
+                  await r.reschedule(enabled: v, dialect: ref.read(dialectProvider), ctx: reminderContext(ref, ref.read(dialectProvider)));
                 }),
+                if (u.reminder)
+                  link(Icons.notification_add_rounded, s.testReminder, () async {
+                    final r = ref.read(reminderProvider);
+                    final allowed = await r.requestPermission();
+                    final dd = ref.read(dialectProvider);
+                    final ok = allowed && await r.sendTest(dd, reminderContext(ref, dd));
+                    if (context.mounted) {
+                      showToast(context, ok ? s.testReminderSent : s.testReminderBlocked, color: ok ? AppColors.emeraldDeep : AppColors.rubyDeep);
+                    }
+                  }),
                 const SizedBox(height: 8),
                 Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -235,31 +248,7 @@ class _Settings extends ConsumerWidget {
                 }),
                 link(Icons.campaign_rounded, s.advertiseWithUs, () => showAdvertiseSheet(context)),
                 link(Icons.star_rate_rounded, s.rateUs, () => showRatePopup(context, ref)),
-                link(Icons.info_outline_rounded, s.credits, () {
-                  showGamePopup(
-                    context,
-                    (ctx) => GamePopup(
-                      title: s.credits,
-                      onClose: () => Navigator.pop(ctx),
-                      child: Text(s.creditsBody, style: AppText.body),
-                    ),
-                  );
-                }),
-                link(Icons.privacy_tip_outlined, s.privacy, () {
-                  showGamePopup(
-                    context,
-                    (ctx) => GamePopup(
-                      title: s.privacy,
-                      onClose: () => Navigator.pop(ctx),
-                      child: Text(
-                        d.isRtl
-                            ? 'پەیڤستان هیچ هەژمار و زانیاریی کەسی کۆ ناکاتەوە. پێشکەوتنەکەت تەنها لەسەر ئامێرەکەت پاشەکەوت دەکرێت.'
-                            : 'Peyvistan tu hesab û agahiyên kesane berhev nake. Pêşketina te tenê li ser cîhaza te tê tomarkirin.',
-                        style: AppText.body,
-                      ),
-                    ),
-                  );
-                }),
+                link(Icons.info_outline_rounded, s.aboutUs, () => Navigator.of(context).push(FadeScaleRoute(child: const AboutScreen()))),
                 link(Icons.delete_forever_rounded, s.resetProgress, () async {
                   final ok = await showGamePopup<bool>(
                     context,
@@ -291,7 +280,7 @@ class _Settings extends ConsumerWidget {
                   }
                 }, color: AppColors.rubyDeep),
                 const SizedBox(height: 8),
-                Text('${s.version} 1.0.0', style: AppText.caption),
+                Text('${s.version} $appVersion', style: AppText.caption),
               ],
             ),
           ),
