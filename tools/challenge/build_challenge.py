@@ -10,6 +10,7 @@ phase picture id from assets/images/phases. Rows are played in file order (easy 
 """
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -19,6 +20,11 @@ from kurdish import normalize  # noqa: E402
 
 CATS = {"place", "history", "person", "author", "book", "science", "culture", "nature", "quote", "space", "body", "tech", "geo", "food", "mind"}
 PHASES = {p.stem for p in (ROOT / "assets/images/phases").glob("*.webp")}
+
+
+def _leak_key(t):
+    t = t.replace("ھ", "ه").replace("ي", "ی").replace("ك", "ک").replace("\u200c", "").lower()
+    return re.sub(r"[^\w]", "", t)
 
 
 def build(code, dialect):
@@ -52,6 +58,9 @@ def build(code, dialect):
             if why:
                 skipped.append((row.get("id"), raw, why))
                 continue
+            ak = _leak_key(raw)
+            if len(ak) >= 3 and ak in _leak_key(prompt):
+                print("  warning: answer appears in prompt", row.get("id"), raw)
             seen.add((prompt, ans))
             if dialect == "sorani":
                 prompt = prompt.replace("ھ", "ه")
