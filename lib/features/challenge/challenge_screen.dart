@@ -383,7 +383,7 @@ class _ChallengeScreenState extends ConsumerState<ChallengeScreen> {
           builder: (context, box) {
             const btn = 50.0;
             // as big as fits while the corner buttons stay outside the circle
-            final size = fitWheelSize(box.biggest, btn: btn, max: 340);
+            final size = fitWheelSize(box.biggest, btn: btn, max: 296);
             return Stack(
               alignment: Alignment.center,
               children: [

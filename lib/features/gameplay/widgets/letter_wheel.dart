@@ -80,7 +80,7 @@ class LetterWheelState extends State<LetterWheel> with TickerProviderStateMixin 
 
   int get n => widget.letters.length;
   // Letters sit close to the rim so that, with many letters, there is room between them.
-  double get _radius => widget.size * (n <= 4 ? 0.30 : (n <= 5 ? 0.33 : (n <= 7 ? 0.36 : 0.385)));
+  double get _radius => widget.size * (n <= 4 ? 0.32 : (n <= 5 ? 0.345 : (n <= 7 ? 0.37 : 0.39)));
   double get _node => math.min(widget.size * 0.24, (2 * math.pi * _radius / n) * 0.74);
 
   List<double> _angles() {
