@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/dialect.dart';
 import '../../core/theme/app_theme.dart';
@@ -8,10 +9,13 @@ import '../../state/providers.dart';
 import '../glossary/glossary.dart' show suggestionsEmail;
 import '../onboarding/splash_screen.dart' show BrandLogo;
 
-/// People behind the app. PLACEHOLDERS: Khaled will confirm the spelling of his name and
-/// give the reviewer's name; change them here only.
+/// People behind the app.
 const developerName = (ckb: 'خالید ڕۆستەمپوور', kmr: 'Khaled Rostampour');
-const reviewerName = (ckb: '[ناوی پێداچوونەوەکار]', kmr: '[Navê sererastker]');
+const developerBio = (ckb: 'ئەندازیاری باڵای نەرمەکاڵا لە Sojern', kmr: 'Endezyarê payebilind ê nermalavê li Sojern');
+const developerLinkedIn = 'https://www.linkedin.com/in/khaledrostampour/';
+const reviewerLinkedIn = 'https://www.linkedin.com/in/somayeh-karimi-720380255/';
+const reviewerName = (ckb: 'سومەیە کەریمی', kmr: 'Somayeh Karimi');
+const reviewerBio = (ckb: 'وەرگێڕ و پسپۆڕی خۆماڵیکردنی سەربەخۆ، ئینگلیزی ⇄ کوردی', kmr: 'Wergêr û pispora herêmîkirinê ya serbixwe, Îngilîzî ⇄ Kurdî');
 const appVersion = '1.0.0';
 
 /// Settings → About: who made the game, why, privacy policy, terms, sources, licences.
@@ -62,9 +66,21 @@ class AboutScreen extends ConsumerWidget {
                         title: t.team,
                         child: Column(
                           children: [
-                            _Person(role: t.developer, name: so ? developerName.ckb : developerName.kmr, icon: Icons.code_rounded),
-                            const SizedBox(height: 8),
-                            _Person(role: t.reviewer, name: so ? reviewerName.ckb : reviewerName.kmr, icon: Icons.spellcheck_rounded),
+                            _Person(
+                              role: t.developer,
+                              name: so ? developerName.ckb : developerName.kmr,
+                              bio: so ? developerBio.ckb : developerBio.kmr,
+                              icon: Icons.code_rounded,
+                              link: developerLinkedIn,
+                            ),
+                            const SizedBox(height: 12),
+                            _Person(
+                              role: t.reviewer,
+                              name: so ? reviewerName.ckb : reviewerName.kmr,
+                              bio: so ? reviewerBio.ckb : reviewerBio.kmr,
+                              icon: Icons.spellcheck_rounded,
+                              link: reviewerLinkedIn,
+                            ),
                           ],
                         ),
                       ),
@@ -127,8 +143,10 @@ class _Card extends StatelessWidget {
 }
 
 class _Person extends StatelessWidget {
-  const _Person({required this.role, required this.name, required this.icon});
+  const _Person({required this.role, required this.name, required this.bio, required this.icon, this.link});
+  final String? link;
   final String role;
+  final String bio;
   final String name;
   final IconData icon;
 
@@ -146,10 +164,26 @@ class _Person extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(name, style: AppText.bodyStrong),
-            Text(role, style: AppText.caption),
+            Text(role, style: AppText.bodyStrong.copyWith(fontSize: 13.5, color: AppColors.emeraldDeep)),
+            Text(bio, style: AppText.caption),
           ],
         ),
       ),
+      if (link != null)
+        IconButton(
+          tooltip: 'LinkedIn',
+          onPressed: () => launchUrl(Uri.parse(link!), mode: LaunchMode.externalApplication),
+          icon: Container(
+            width: 30,
+            height: 30,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: const Color(0xFF0A66C2), borderRadius: BorderRadius.circular(6)),
+            child: const Text(
+              'in',
+              style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 16, fontFamily: 'Nunito'),
+            ),
+          ),
+        ),
     ],
   );
 }
