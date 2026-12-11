@@ -1,0 +1,330 @@
+Meteorology Professor	پرۆفیسۆری کەشناسی	Profesorê meteorolojiyê
+Oceanography Professor	پرۆفیسۆری زەریاناسی	Profesorê okyanûsnasiyê
+Biochemistry Professor	پرۆفیسۆری بایۆکیمیا	Profesorê biyokîmyayê
+Chemistry Instructor	مامۆستای کیمیا	Mamosteyê kîmyayê
+Chemistry Professor	پرۆفیسۆری کیمیا	Profesorê kîmyayê
+Physics Instructor	مامۆستای فیزیا	Mamosteyê fîzîkê
+Physics Lecturer	وانەبێژی فیزیا	Mamosteyê fîzîkê yê zanîngehê
+Physics Professor	پرۆفیسۆری فیزیا	Profesorê fîzîkê
+Science Instructor	مامۆستای زانست	Mamosteyê zanistê
+Anthropology Lecturer	وانەبێژی مرۆڤناسی	Mamosteyê antropolojiyê
+Anthropology Professor	پرۆفیسۆری مرۆڤناسی	Profesorê antropolojiyê
+Archaeology Professor	پرۆفیسۆری شوێنەوارناسی	Profesorê arkeolojiyê
+Humanities Professor	پرۆفیسۆری زانستە مرۆییەکان	Profesorê zanistên mirovî
+Economics Instructor	مامۆستای ئابووری	Mamosteyê aboriyê
+Economics Lecturer	وانەبێژی ئابووری	Mamosteyê aboriyê yê zanîngehê
+Economics Professor	پرۆفیسۆری ئابووری	Profesorê aboriyê
+Finance Professor	پرۆفیسۆری دارایی	Profesorê darayiyê
+Geography Instructor	مامۆستای جوگرافیا	Mamosteyê erdnîgariyê
+Geography Professor	پرۆفیسۆری جوگرافیا	Profesorê erdnîgariyê
+Government Professor	پرۆفیسۆری زانستی سیاسی	Profesorê zanistên siyasî
+Psychology Instructor	مامۆستای دەروونناسی	Mamosteyê psîkolojiyê
+Psychology Professor	پرۆفیسۆری دەروونناسی	Profesorê psîkolojiyê
+Sociology Instructor	مامۆستای کۆمەڵناسی	Mamosteyê civaknasiyê
+Sociology Professor	پرۆفیسۆری کۆمەڵناسی	Profesorê civaknasiyê
+Clinical Professor	پرۆفیسۆری کلینیکی	Profesorê klînîkî
+Pharmacology Professor	پرۆفیسۆری دەرمانناسی	Profesorê farmakolojiyê
+Nurse Educator	فێرکاری پەرستاری	Perwerdekarê hemşîretiyê
+Nursing Instructor	مامۆستای پەرستاری	Mamosteyê hemşîretiyê
+Nursing Professor	پرۆفیسۆری پەرستاری	Profesorê hemşîretiyê
+Education Instructor	مامۆستای پەروەردە	Mamosteyê perwerdeyê
+Education Professor	پرۆفیسۆری پەروەردە	Profesorê perwerdeyê
+Classification Instructor	مامۆستای پۆلێنکردن	Mamosteyê dabeşkirinê
+Library Instructor	مامۆستای کتێبخانە	Mamosteyê pirtûkxaneyê
+Justice Professor	پرۆفیسۆری دادپەروەری	Profesorê dadê
+Law Instructor	مامۆستای یاسا	Mamosteyê hiqûqê
+Law Professor	پرۆفیسۆری یاسا	Profesorê hiqûqê
+Art Professor	پرۆفیسۆری هونەر	Profesorê hunerê
+Music Instructor	مامۆستای مۆسیقا	Mamosteyê mûzîkê
+Music Professor	پرۆفیسۆری مۆسیقا	Profesorê mûzîkê
+Theater Professor	پرۆفیسۆری شانۆ	Profesorê şanoyê
+Communication Instructor	مامۆستای ڕاگەیاندن	Mamosteyê ragihandinê
+Communication Professor	پرۆفیسۆری ڕاگەیاندن	Profesorê ragihandinê
+Speech Instructor	مامۆستای وتاربێژی	Mamosteyê axaftinê
+Speech Professor	پرۆفیسۆری وتاربێژی	Profesorê axaftinê
+English Instructor	مامۆستای زمانی ئینگلیزی	Mamosteyê zimanê Îngilîzî
+English Professor	پرۆفیسۆری ئینگلیزی	Profesorê Îngilîzî
+Literature Professor	پرۆفیسۆری ئەدەبیات	Profesorê wêjeyê
+French Professor	پرۆفیسۆری فەرەنسی	Profesorê Fransî
+German Professor	پرۆفیسۆری ئەڵمانی	Profesorê Almanî
+Spanish Instructor	مامۆستای ئیسپانی	Mamosteyê Spanî
+Spanish Professor	پرۆفیسۆری ئیسپانی	Profesorê Spanî
+History Instructor	مامۆستای مێژوو	Mamosteyê dîrokê
+History Professor	پرۆفیسۆری مێژوو	Profesorê dîrokê
+History Teacher	مامۆستای مێژوو	Mamosteyê dîrokê
+Philosophy Instructor	مامۆستای فەلسەفە	Mamosteyê felsefeyê
+Philosophy Professor	پرۆفیسۆری فەلسەفە	Profesorê felsefeyê
+Religion Professor	پرۆفیسۆری ئایین	Profesorê olan
+Theology Professor	پرۆفیسۆری خواناسی	Profesorê teolojiyê
+Dietetics Professor	پرۆفیسۆری خۆراکناسی	Profesorê diyetetîkê
+Kinesiology Professor	پرۆفیسۆری زانستی جووڵە	Profesorê kînezyolojiyê
+Cosmetology Instructor	مامۆستای جوانکاری	Mamosteyê kozmetolojiyê
+Flight Instructor	مامۆستای فڕین	Mamosteyê firînê
+Teacher	مامۆستا	Mamoste
+Welding Instructor	مامۆستای جۆشکاری	Mamosteyê qeynakê
+Group Teacher	مامۆستای گرووپ	Mamosteyê komê
+Infant Teacher	مامۆستای ساوایان	Mamosteyê pitikan
+Nursery Teacher	مامۆستای دایەنگە	Mamosteyê kreşê
+Toddler Teacher	مامۆستای منداڵی تازە ڕۆیشتوو	Mamosteyê zarokên piçûk
+Educator	پەروەردەکار	Perwerdekar
+Kinder Teacher	مامۆستای باخچەی ساوایان	Mamosteyê baxçeyê zarokan
+Elementary Teacher	مامۆستای سەرەتایی	Mamosteyê seretayî
+Music Teacher	مامۆستای مۆسیقا	Mamosteyê mûzîkê
+Primary Teacher	مامۆستای قۆناغی سەرەتایی	Mamosteyê qonaxa seretayî
+Reading Teacher	مامۆستای خوێندنەوە	Mamosteyê xwendinê
+Science Teacher	مامۆستای زانست	Mamosteyê zanistê
+Computer Teacher	مامۆستای کۆمپیوتەر	Mamosteyê kompîterê
+Technology Teacher	مامۆستای تەکنەلۆژیا	Mamosteyê teknolojiyê
+Secondary Teacher	مامۆستای ئامادەیی	Mamosteyê navîn
+Spanish Teacher	مامۆستای ئیسپانی	Mamosteyê Spanî
+Cosmetology Teacher	مامۆستای جوانکاری	Mamosteyê xemilandinê
+Vocational Teacher	مامۆستای پیشەیی	Mamosteyê pîşeyî
+Handicapped Teacher	مامۆستای کەمئەندامان	Mamosteyê kesên astengdar
+Resource Teacher	مامۆستای پاڵپشتی	Mamosteyê piştgiriyê
+Special Educator	مامۆستای پەروەردەی تایبەت	Perwerdekarê taybet
+Inclusion Teacher	مامۆستای پەروەردەی تێکەڵ	Mamosteyê perwerdeya tevlî
+Intervention Specialist	پسپۆڕی دەستێوەردان	Pisporê destwerdanê
+Dance Teacher	مامۆستای سەما	Mamosteyê dansê
+Driving Instructor	مامۆستای شۆفێری	Mamosteyê ajotinê
+Piano Teacher	مامۆستای پیانۆ	Mamosteyê piyanoyê
+Accounting Tutor	مامۆستای تایبەتی ژمێریاری	Mamosteyê taybet ê hesabgiriyê
+Finance Tutor	مامۆستای تایبەتی دارایی	Mamosteyê taybet ê darayiyê
+Private Tutor	مامۆستای تایبەت	Mamosteyê taybet
+Professional Tutor	مامۆستای تایبەتی پیشەیی	Mamosteyê taybet ê profesyonel
+Tutor	مامۆستای تایبەت (تیوتەر)	Dersdar
+Digital Archivist	ئەرشیفوانی دیجیتاڵ	Arşîvvanê dîjîtal
+Film Archivist	ئەرشیفوانی فیلم	Arşîvvanê fîlman
+Museum Archivist	ئەرشیفوانی مۆزەخانە	Arşîvvanê mûzeyê
+Reference Archivist	ئەرشیفوانی سەرچاوە	Arşîvvanê çavkaniyan
+State Archivist	ئەرشیفوانی حکومی	Arşîvvanê dewletê
+University Archivist	ئەرشیفوانی زانکۆ	Arşîvvanê zanîngehê
+Curator	بەرپرسی مۆزەخانە (کیوریتەر)	Kurator
+Education Curator	بەرپرسی پەروەردەی مۆزەخانە	Kuratorê perwerdeyê
+Exhibitions Curator	بەرپرسی پێشانگاکان	Kuratorê pêşangehan
+Exhibits Curator	بەرپرسی نمایشەکان	Kuratorê pêşandanan
+Museum Curator	بەرپرسی مۆزەخانە	Kuratorê mûzeyê
+Photography Curator	بەرپرسی کۆکراوەی وێنە	Kuratorê wêneyan
+Conservator	پارێزەری شوێنەوار	Restorator
+Exhibit Technician	تەکنیسیەنی پێشانگا	Teknîsyenê pêşangehê
+Museum Registrar	تۆمارکەری مۆزەخانە	Qeydkarê mûzeyê
+Museum Technician	تەکنیسیەنی مۆزەخانە	Teknîsyenê mûzeyê
+Objects Conservator	پارێزەری کەلوپەلی کۆن	Restoratorê tiştên kevn
+Paintings Conservator	نۆژەنکەرەوەی تابلۆ	Restoratorê tabloyan
+Paper Conservator	پارێزەری دەستنووس و کاغەز	Restoratorê kaxez û destnivîsan
+Preparator	ئامادەکەری پێشانگا	Amadekarê pêşangehê
+Librarian	کتێبدار	Pirtûkxanevan
+Media Specialist	پسپۆڕی میدیا	Pisporê medyayê
+Media Technician	تەکنیسیەنی میدیا	Teknîsyenê medyayê
+Reference Librarian	کتێبداری سەرچاوە	Pirtûkxanevanê çavkaniyan
+Library Assistant	یاریدەدەری کتێبخانە	Alîkarê pirtûkxaneyê
+Library Associate	کارمەندی کتێبخانە	Karmendê pirtûkxaneyê
+Library Clerk	کارمەندی کتێبخانە	Karmendê pirtûkxaneyê
+Library Specialist	پسپۆڕی کتێبخانە	Pisporê pirtûkxaneyê
+Library Technician	تەکنیسیەنی کتێبخانە	Teknîsyenê pirtûkxaneyê
+Page Technician	ڕێکخەری ڕەفەی کتێب	Rêzkerê refikên pirtûkan
+Community Educator	پەروەردەکاری کۆمەڵگا	Perwerdekarê civakê
+Extension Agent	ڕێنمایکاری کشتوکاڵی	Rêberê çandiniyê
+Extension Educator	فێرکاری پەرەپێدانی کشتوکاڵی	Perwerdekarê pêşxistina çandiniyê
+Extension Specialist	پسپۆڕی پەرەپێدانی کشتوکاڵی	Pisporê pêşxistina çandiniyê
+Curriculum Director	بەڕێوەبەری مەنهەج	Rêveberê mufredatê
+Curriculum Specialist	پسپۆڕی مەنهەج	Pisporê mufredatê
+Instructional Designer	دیزاینەری فێرکاری	Sêwiranerê perwerdeyê
+Instructional Technologist	تەکنەلۆجیستی فێرکاری	Teknolojîstê perwerdeyê
+Program Administrator	بەڕێوەبەری بەرنامە	Rêvebirê bernameyê
+Instructional Assistant	یاریدەدەری فێرکاری	Alîkarê hînkirinê
+Kindergarten Assistant	یاریدەدەری باخچەی ساوایان	Alîkarê baxçeyê zarokan
+Paraeducator	یاریدەدەری پەروەردەیی	Alîkarê perwerdeyê
+Paraprofessional	یاریدەدەری پسپۆڕ	Alîkarê profesyonel
+Preschool Aide	یاریدەدەری پێش قوتابخانە	Alîkarê pêşdibistanê
+Teacher Aide	یاریدەدەری مامۆستا	Alîkarê mamoste
+Teacher's Aide	یاریدەدەری مامۆستا	Alîkarê mamoste
+Graduate Student	خوێندکاری خوێندنی باڵا	Xwendekarê lîsansa bilind
+Teaching Fellow	هاوکاری وانەوتنەوە	Hevalê hînkirinê
+Creative Manager	بەڕێوەبەری داهێنان	Rêveberê afirîneriyê
+Presentation Director	بەڕێوەبەری پێشکەشکردن	Rêveberê pêşkêşkirinê
+Fiber Artist	هونەرمەندی ڕیشاڵ	Hunermendê lîfan
+Glass Artist	هونەرمەندی شووشە	Hunermendê camê
+Goldsmith	زێڕنگەر	Zêrker
+Hand-Weaver	چنەری دەستی	Çinkerê destî
+Tapestry Artist	هونەرمەندی تابلۆی چنراو	Hunermendê tapîseriyê
+Textile Artist	هونەرمەندی قوماش	Hunermendê tekstîlê
+Fine Artist	هونەرمەندی شێوەکار	Hunermendê wênesaz
+Ice Carver	پەیکەرتاشی سەهۆڵ	Peykersazê qeşayê
+Illustrator	وێنەکێش (ئیلەستریتەر)	Îlustrator
+Muralist	وێنەکێشی دیوار	Wênesazê dîwaran
+Painter	وێنەکێش	Wênesaz
+Portrait Artist	وێنەکێشی پۆرترێت	Wênesazê portreyan
+Sculptor	پەیکەرتاش	Peykersaz
+Animator	ئەنیمەیتەر	Anîmator
+Digital Artist	هونەرمەندی دیجیتاڵ	Hunermendê dîjîtal
+Graphic Artist	هونەرمەندی گرافیک	Hunermendê grafîkê
+Multimedia Producer	بەرهەمهێنەری مەڵتیمیدیا	Hilberînerê multîmedyayê
+Industrial Designer	دیزاینەری پیشەسازی	Sêwiranerê pîşesaziyê
+Mold Designer	دیزاینەری قاڵب	Sêwiranerê qaliban
+Sign Designer	دیزاینەری تابلۆ و نیشانە	Sêwiranerê tabelayan
+Costume Designer	دیزاینەری جلی نمایش	Sêwiranerê kostûman
+Fashion Designer	دیزاینەری مۆدە	Sêwiranerê modayê
+Fashion Stylist	ستایلیستی مۆدە	Stîlîstê modayê
+Handbag Designer	دیزاینەری جانتا	Sêwiranerê çenteyan
+Product Developer	گەشەپێدەری بەرهەم	Pêşdebirê berheman
+Floral Clerk	کارمەندی گوڵفرۆشی	Karmendê kulîlkfiroşiyê
+Floral Designer	دیزاینەری گوڵ	Sêwiranerê kulîlkan
+Florist	گوڵفرۆش	Kulîlkfiroş
+Wedding Decorator	ڕازێنەرەوەی ئاهەنگی هاوسەرگیری	Xemilkerê dawetan
+Graphic Designer	دیزاینەری گرافیک	Sêwiranerê grafîkê
+Online Producer	بەرهەمهێنەری ئۆنلاین	Hilberînerê online
+Production Artist	هونەرمەندی بەرهەمهێنان	Hunermendê hilberînê
+Publications Designer	دیزاینەری بڵاوکراوە	Sêwiranerê weşanan
+Technical Illustrator	وێنەکێشی تەکنیکی	Îlustratorê teknîkî
+Decorating Consultant	ڕاوێژکاری دیکۆر	Şêwirmendê dekorê
+Interior Decorator	دیکۆراتۆری ناوەوە	Dekoratorê hundir
+Interior Designer	دیزاینەری ناوەوە	Sêwiranerê hundir
+Display Decorator	ڕازێنەرەوەی ڤیترین	Xemilkerê vîtrînan
+Display Specialist	پسپۆڕی پیشاندان	Pisporê pêşandanê
+Merchandiser	ڕێکخەری کاڵا لە فرۆشگا	Rêzkerê berheman li firoşgehê
+Exhibit Coordinator	ڕێکخەری پێشانگا	Koordînatorê pêşangehê
+Exhibit Designer	دیزاینەری پێشانگا	Sêwiranerê pêşangehê
+Exhibit Preparator	ئامادەکەری پێشانگا	Amadekarê pêşangehê
+Installations Designer	دیزاینەری دامەزراندنی هونەری	Sêwiranerê enstalasyonan
+Projection Designer	دیزاینەری پرۆجێکشن	Sêwiranerê projeksiyonê
+Scenic Designer	دیزاینەری دیمەنی شانۆ	Sêwiranerê dekora şanoyê
+Set Designer	دیزاینەری دیکۆری فیلم و شانۆ	Sêwiranerê dekorê
+Comedian	کۆمیدیان	Komedyen
+Comic	کۆمیدی	Komîk
+Ensemble Member	ئەندامی تیپ	Endamê komê
+Narrator	گێڕەرەوە	Vebêjer
+Performer	نمایشکار	Pêşkêşvan
+Tour Actor	ئەکتەری گەڕۆک	Lîstikvanê gerok
+Voice-Over Artist	هونەرمەندی دەنگ (دۆبلاژ)	Hunermendê dublajê
+Executive Producer	بەرهەمهێنەری جێبەجێکار	Hilberînerê sereke
+News Producer	بەرهەمهێنەری هەواڵ	Hilberînerê nûçeyan
+Producer	بەرهەمهێنەر	Hilberîner
+Production Director	بەڕێوەبەری بەرهەمهێنان	Derhênerê hilberînê
+Radio Producer	بەرهەمهێنەری ڕادیۆ	Hilberînerê radyoyê
+Newscast Director	دەرهێنەری هەواڵ	Derhênerê weşana nûçeyan
+Program Coordinator	ڕێکخەری بەرنامە	Koordînatorê bernameyê
+Program Manager	بەڕێوەبەری بەرنامە	Rêveberê bernameyê
+Programming Director	بەڕێوەبەری بەرنامەکان	Rêveberê bernameyan
+Station Manager	بەڕێوەبەری وێستگە	Rêveberê stasyonê
+Casting Coordinator	ڕێکخەری هەڵبژاردنی ئەکتەر	Koordînatorê kastîngê
+Casting Director	بەڕێوەبەری هەڵبژاردنی ئەکتەر	Derhênerê kastîngê
+Model Booker	ڕێکخەری مۆدێلەکان	Rezervkerê modelan
+Talent Producer	بەرهەمهێنەری هونەرمەندان	Hilberînerê hunermendan
+Talent Scout	دۆزەرەوەی بەهرە	Lêgerê jêhatiyan
+Studio Director	بەڕێوەبەری ستۆدیۆ	Rêveberê stûdyoyê
+Technical Director	بەڕێوەبەری تەکنیکی	Derhênerê teknîkî
+Basketball Player	یاریزانی باسکە	Lîstikvanê basketbolê
+Golf Professional	یاریزانی پیشەیی گۆڵف	Profesyonelê golfê
+Hockey Player	یاریزانی هۆکی	Lîstikvanê hokeyê
+Professional Athlete	وەرزشوانی پیشەیی	Werzîşvanê profesyonel
+Coach	ڕاهێنەر	Rahêner
+Football Coach	ڕاهێنەری تۆپی پێ	Rahênerê futbolê
+Gymnastics Coach	ڕاهێنەری جیمناستیک	Rahênerê jîmnastîkê
+Soccer Coach	ڕاهێنەری تۆپی پێ	Rahênerê futbolê
+Softball Coach	ڕاهێنەری سۆفتبۆڵ	Rahênerê softbolê
+Volleyball Coach	ڕاهێنەری تۆپی باڵە	Rahênerê voleybolê
+Dressage Judge	دادوەری ئەسپسواری	Hakemê siwariyê
+Football Referee	دادوەری تۆپی پێ	Hakemê futbolê
+Referee	دادوەر (حەکەم)	Hakem
+Soccer Referee	حەکەمی تۆپی پێ	Hakemê futbolê
+Softball Umpire	دادوەری سۆفتبۆڵ	Hakemê softbolê
+Sports Official	بەرپرسی وەرزشی	Berpirsê werzîşê
+Ballet Dancer	سەماکاری باڵێ	Dansvanê baleyê
+Ballet Soloist	سەماکاری تاکی باڵێ	Dansvanê solo yê baleyê
+Belly Dancer	سەماکاری ڕۆژهەڵاتی	Dansvana rojhilatî
+Company Dancer	سەماکاری تیپ	Dansvanê komê
+Dancer	سەماکار	Dansvan (govendvan)
+Latin Dancer	سەماکاری لاتینی	Dansvanê latînî
+Performing Artist	هونەرمەندی نمایش	Hunermendê pêşandanê
+Soloist Dancer	سەماکاری تاک	Dansvanê solo
+Dance Director	بەڕێوەبەری سەما	Derhênerê dansê
+Dance Maker	دانەری سەما	Afirînerê dansê
+Musical Choreographer	دیزاینەری سەمای مۆسیقایی	Koreografê mûzîkalan
+Opera Choreographer	دیزاینەری سەمای ئۆپێرا	Koreografê operayê
+Composer	ئاوازدانەر	Besteker
+Music Composer	ئاوازدانەری مۆسیقا	Bestekarê mûzîkê
+Music Director	بەڕێوەبەری مۆسیقا	Derhênerê mûzîkê
+Music Producer	بەرهەمهێنەری مۆسیقا	Hilberînerê mûzîkê
+Orchestra Director	بەڕێوەبەری ئۆرکێسترا	Rêveberê orkestrayê
+Songwriter	گۆرانینووس	Stranivîs
+Gospel Singer	گۆرانیبێژی ئایینی	Stranbêjê olî
+Musician	مۆسیقاژەن	Muzîkjen
+Opera Singer	گۆرانیبێژی ئۆپێرا	Stranbêjê operayê
+Orchestra Musician	مۆسیقاژەنی ئۆرکێسترا	Muzîkjenê orkestrayê
+Percussionist	ژەنیاری ئامێری لێدان	Perkusyonîst (dahol û defjen)
+Singer	گۆرانیبێژ	Stranbêj
+Violinist	کەمانژەن	Kemançejen
+Vocalist	گۆرانیبێژ	Dengbêj (stranbêj)
+Host	پێشکەشکار	Pêşkêşkar
+On-Air Host	پێشکەشکاری ڕاستەوخۆ	Pêşkêşkarê zindî
+On-Air Personality	کەسایەتی ڕادیۆ و تەلەفزیۆن	Kesayetiya radyo û TV
+Radio Announcer	بێژەری ڕادیۆ	Spîkerê radyoyê
+Sports Anchor	پێشکەشکاری وەرزشی	Pêşkêşkarê werzîşê
+News Reporter	پەیامنێری هەواڵ	Nûçegihanê nûçeyan
+Reporter	پەیامنێر	Nûçegihan
+Staff Writer	نووسەری ستاف	Nivîskarê kadroyê
+Features Editor	سەرنووسەری بابەتەکان	Edîtorê babetan
+Legal Editor	سەرنووسەری یاسایی	Edîtorê hiqûqî
+News Editor	سەرنووسەری هەواڵ	Edîtorê nûçeyan
+Science Editor	سەرنووسەری زانست	Edîtorê zanistê
+Sports Editor	سەرنووسەری وەرزش	Edîtorê werzîşê
+Web Editor	سەرنووسەری وێب	Edîtorê webê
+Engineering Writer	نووسەری ئەندازیاری	Nivîskarê endezyariyê
+Information Developer	گەشەپێدەری زانیاری	Pêşdebirê agahiyan
+Medical Writer	نووسەری پزیشکی	Nivîskarê bijîşkî
+Narrative Writer	نووسەری چیرۆک	Nivîskarê vegotinê
+Requirements Analyst	شیکاری پێداویستییەکان	Analîstê pêdiviyan
+Technical Communicator	پەیوەندیکاری تەکنیکی	Ragihînerê teknîkî
+Technical Writer	نووسەری تەکنیکی	Nivîskarê teknîkî
+Advertising Copywriter	نووسەری دەقی ڕیکلام	Nivîskarê metnên reklamê
+Advertising Writer	نووسەری ڕیکلام	Nivîskarê reklamê
+Copywriter	نووسەری دەقی بازرگانی	Kopîrayter
+Freelance Copywriter	نووسەری سەربەخۆی دەق	Kopîrayterê serbixwe
+Promotion Writer	نووسەری بانگەشە	Nivîskarê promosyonê
+Fiction Writer	چیرۆکنووس	Çîroknivîs
+Freelance Writer	نووسەری سەربەخۆ	Nivîskarê serbixwe
+Librettist	نووسەری دەقی ئۆپێرا	Nivîskarê lîbretoyê
+Lyricist	شیعرنووسی گۆرانی	Gotinnivîsê stranan
+Nonfiction Writer	نووسەری ناچیرۆکی	Nivîskarê ne-çîrokî
+Novelist	ڕۆماننووس	Romannivîs
+Poet	شاعیر	Helbestvan
+Educational Interpreter	وەرگێڕی پەروەردەیی	Wergêrê perwerdeyî
+Interpreter	وەرگێڕی زارەکی	Wergêrê devkî
+Linguist	زمانناس	Zimannas
+Medical Interpreter	وەرگێڕی پزیشکی	Wergêrê bijîşkî
+Spanish Interpreter	وەرگێڕی ئیسپانی	Wergêrê Spanî
+Spanish Translator	وەرگێڕی نووسراوی ئیسپانی	Wergêrê nivîskî yê Spanî
+Translator	وەرگێڕ	Wergêr
+Court Reporter	تۆمارکەری دادگا	Qeydkarê dadgehê
+Court Stenographer	خێرانووسی دادگا	Stenografê dadgehê
+Deposition Reporter	تۆمارکەری شایەتی	Qeydkarê şahidiyan
+Stenographer	خێرانووس	Stenograf
+Stagehand	کرێکاری سەر شانۆ	Karkerê sehneyê
+Video Technician	تەکنیسیەنی ڤیدیۆ	Teknîsyenê vîdyoyê
+Broadcast Engineer	ئەندازیاری پەخش	Endezyarê weşanê
+Broadcast Technician	تەکنیسیەنی پەخش	Teknîsyenê weşanê
+Production Engineer	ئەندازیاری بەرهەمهێنان	Endezyarê hilberînê
+Mastering Engineer	ئەندازیاری ماستەرینگی دەنگ	Endezyarê masterkirina dengê
+Mixing Engineer	ئەندازیاری تێکەڵکردنی دەنگ	Endezyarê mîksê
+Recording Engineer	ئەندازیاری تۆمارکردنی دەنگ	Endezyarê tomarkirina dengê
+Sound Editor	مۆنتاژکاری دەنگ	Edîtorê dengê
+Sound Engineer	ئەندازیاری دەنگ	Endezyarê dengê
+Graduation Photographer	وێنەگری ئاهەنگی دەرچوون	Wênegirê mezûniyetê
+Newspaper Photographer	وێنەگری ڕۆژنامە	Wênegirê rojnameyê
+Photo Editor	ئێدیتۆری وێنە	Edîtorê wêneyan
+Photographer	وێنەگر	Wênegir
+Photojournalist	ڕۆژنامەنووسی وێنەگر	Foto-rojnamevan
+Portrait Photographer	وێنەگری پۆرترێت	Wênegirê portreyan
+Sports Photographer	وێنەگری وەرزشی	Wênegirê werzîşê
+Studio Photographer	وێنەگری ستۆدیۆ	Wênegirê stûdyoyê
+News Videographer	ڤیدیۆگری هەواڵ	Vîdyogirê nûçeyan
+Production Technician	تەکنیسیەنی بەرهەمهێنان	Teknîsyenê hilberînê
+Videographer	ڤیدیۆگر	Vîdyogir
+Non-Linear Editor	مۆنتاژکاری دیجیتاڵ	Edîtorê montaja dîjîtal
+Online Editor	ئێدیتۆری ئۆنلاین	Edîtorê online
+Tape Editor	مۆنتاژکاری تەیپ	Edîtorê kasetan
+Video Editor	مۆنتاژکاری ڤیدیۆ	Montajkerê vîdyoyan
+Chiropractic Physician	پزیشکی کایرۆپراکتیک	Bijîşkê kayropraktîkê
+Chiropractor	کایرۆپراکتیک (چارەسەرکاری بڕبڕە)	Kayropraktor
+Family Dentist	پزیشکی ددانی خێزان	Bijîşkê diranan ê malbatê
+General Dentist	پزیشکی ددانی گشتی	Bijîşkê diranan ê giştî

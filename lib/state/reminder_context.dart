@@ -4,6 +4,7 @@ import '../core/l10n/dialect.dart';
 import '../core/notify/reminder_service.dart';
 import '../features/gameplay/level_flow.dart';
 import '../features/learn/learn.dart';
+import '../features/pishe/pishe.dart';
 import '../features/proverbs/proverb.dart';
 import 'providers.dart';
 
@@ -33,11 +34,19 @@ ReminderContext reminderContext(WidgetRef r, Dialect d) {
   final now = DateTime.now().millisecondsSinceEpoch;
   final boxes = [...u.mysteryReadyAt.where((t) => t > now)]..sort();
   final today = dayKey(DateTime.now());
+  // careers worth knowing, in a fixed shuffled order so each reminder names another one
+  final careers = r.read(pisheIndexProvider).value ?? const <CareerEntry>[];
+  final picks = [
+    for (final e in careers)
+      if (e.tags.contains('new') && e.title.hasKu(d)) e.title.ku(d),
+  ];
+  final pisheTitles = [for (var i = 0; i < picks.length; i += 7) picks[i]];
   return ReminderContext(
     placeName: place,
     levelsLeft: left,
     nextLesson: lesson,
     nextGiftAt: boxes.isEmpty ? null : DateTime.fromMillisecondsSinceEpoch(boxes.first),
+    pisheTitles: pisheTitles,
     proverbsDoneToday: [for (var k = 0; k < proverbsPerDay; k++) proverbKey(today, k)].every(p.proverbsSolved.contains),
   );
 }

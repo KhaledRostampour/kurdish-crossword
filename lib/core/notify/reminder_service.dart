@@ -7,7 +7,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../l10n/dialect.dart';
 
 /// "Come back" reminders as local notifications, each about a different part of the game
-/// (proverbs, Gulçin, Learn, the challenge, the current place, gift boxes). Re-armed on every
+/// (proverbs, Gulçin, Learn, the challenge, Pîşe careers, the current place, gift boxes). Re-armed on every
 /// launch and when the app goes to the background. Nothing leaves the phone.
 class ReminderService {
   static const days = 7;
@@ -156,7 +156,13 @@ class ReminderService {
                 : ('Gulçina îro', 'Helbesteke xweş û gotineke bijare ji bo te hatine hilbijartin.'),
         };
       case 1:
-        if (day.isEven) {
+        if (day % 3 == 2) {
+          final t = c.pisheTitles.isEmpty ? null : c.pisheTitles[(day ~/ 3) % c.pisheTitles.length];
+          return so
+              ? ('پیشە: جیهانی کار', t == null ? 'پیشەیەکی نوێ بدۆزەرەوە کە کەس پێی نەگوتوویت. هەزاران پیشە چاوەڕێتن.' : 'دەزانیت «$t» چییە؟ لە بەشی پیشە بیخوێنەوە و ڕێگای فێربوونی ببینە.')
+              : ('Pîşe: cîhana kar', t == null ? 'Pîşeyeke nû bibîne ku kesî ji te re negotiye. Bi hezaran pîşe li benda te ne.' : 'Tu dizanî «$t» çi ye? Di beşa Pîşe de bixwîne û rêya fêrbûnê bibîne.');
+        }
+        if (day % 3 == 0) {
           final t = c.nextLesson;
           return so
               ? ('کاتی فێربوونە', t == null ? 'پێنج خولەک بەسە: وانەیەکی نوێی کوردی چاوەڕێتە.' : 'پێنج خولەک بەسە: وانەی «$t» چاوەڕێتە.')
@@ -180,10 +186,13 @@ class ReminderService {
 
 /// What the reminders can mention: the current place, the next lesson, the next gift box.
 class ReminderContext {
-  const ReminderContext({this.placeName, this.levelsLeft, this.nextLesson, this.nextGiftAt, this.proverbsDoneToday = false});
+  const ReminderContext({this.placeName, this.levelsLeft, this.nextLesson, this.nextGiftAt, this.proverbsDoneToday = false, this.pisheTitles = const []});
   final String? placeName;
   final int? levelsLeft;
   final String? nextLesson;
   final DateTime? nextGiftAt;
   final bool proverbsDoneToday;
+
+  /// Kurdish names of a few careers worth knowing, for the Pîşe reminder.
+  final List<String> pisheTitles;
 }

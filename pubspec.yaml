@@ -70,6 +70,8 @@ flutter:
     - assets/data/
     - assets/data/sorani/
     - assets/data/kurmanji/
+    - assets/data/pishe/
+    - assets/data/pishe/c/
     - assets/images/phases/
     - assets/images/phases/thumbs/
     - assets/images/ui/

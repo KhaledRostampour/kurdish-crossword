@@ -21,6 +21,8 @@ import '../gameplay/gameplay_screen.dart';
 import '../gameplay/level_flow.dart';
 import '../challenge/challenge_screen.dart';
 import '../gulcin/gulcin_screen.dart';
+import '../pishe/pishe.dart';
+import '../pishe/pishe_screen.dart';
 import '../learn/learn_screen.dart';
 import 'feature_tour.dart';
 import '../journey/cultural_info_sheet.dart';
@@ -40,7 +42,7 @@ class HomeScreen extends ConsumerStatefulWidget {
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   Timer? _tick;
-  final _kPlay = GlobalKey(), _kDaily = GlobalKey(), _kLearn = GlobalKey(), _kGulcin = GlobalKey(), _kEvent = GlobalKey(), _kChallenge = GlobalKey();
+  final _kPlay = GlobalKey(), _kDaily = GlobalKey(), _kLearn = GlobalKey(), _kGulcin = GlobalKey(), _kEvent = GlobalKey(), _kChallenge = GlobalKey(), _kPishe = GlobalKey();
   final _kJourney = GlobalKey(), _kProfile = GlobalKey(), _kStore = GlobalKey(), _kInfo = GlobalKey(), _kAlbum = GlobalKey();
   bool _touring = false;
 
@@ -51,6 +53,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       TourStep(id: 'daily', target: _kDaily, icon: Icons.calendar_month_rounded, title: s.tourDailyT, body: s.tourDailyB),
       TourStep(id: 'learn', target: _kLearn, icon: Icons.school_rounded, title: s.tourLearnT, body: s.tourLearnB),
       TourStep(id: 'gulcin', target: _kGulcin, icon: Icons.local_florist_rounded, title: s.tourGulcinT, body: s.tourGulcinB),
+      TourStep(id: 'pishe', target: _kPishe, icon: Icons.work_rounded, title: s.tourPisheT, body: s.tourPisheB),
       TourStep(id: 'challenge', target: _kChallenge, icon: Icons.emoji_events_rounded, title: s.tourChallengeT, body: s.tourChallengeB),
       TourStep(id: 'event', target: _kEvent, icon: Icons.celebration_rounded, title: s.tourEventT, body: s.tourEventB),
       TourStep(id: 'journey', target: _kJourney, icon: Icons.map_rounded, title: s.tourJourneyT, body: s.tourJourneyB),
@@ -75,6 +78,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     await _askNotificationsOnce();
   }
 
+  /// Until Pîşe is opened once, a bubble points at it each day the player comes back home
+  /// (not on the day the tour introduced it, and at most 12 times).
+  void _nudgePishe() {
+    if (!mounted || _touring) return;
+    final u = ref.read(userProvider);
+    final today = dayKey(DateTime.now());
+    if (u.pisheOpened || u.pisheNudges >= 12 || u.pisheNudgeDay == today) return;
+    final s = ref.read(stringsProvider);
+    ref.read(userProvider.notifier).update((u) {
+      u.pisheNudges++;
+      u.pisheNudgeDay = today;
+    });
+    showNudgeBubble(context, _kPishe, u.pisheNudges.isEven ? s.pisheNudge : s.pisheNudge2, ref.read(dialectProvider), onTap: _openPishe);
+  }
+
+  Future<void> _openPishe() async {
+    ref.read(audioProvider).play(Sfx.tap);
+    await Navigator.of(context).push(FadeScaleRoute(child: const PisheScreen()));
+  }
+
   /// After the first tour, ask once for permission to send the daily reminder (Android 13+).
   Future<void> _askNotificationsOnce() async {
     if (!mounted || ref.read(userProvider).notifAsked) return;
@@ -92,6 +115,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (mounted) setState(() {});
     });
     WidgetsBinding.instance.addPostFrameCallback((_) => _onEnter());
+    // the career list is small; loading it early lets the reminders name a career
+    ref.read(pisheIndexProvider);
   }
 
   @override
@@ -109,7 +134,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       await showGamePopup(context, (ctx) => const _WelcomeGift());
     }
     await Future.delayed(const Duration(milliseconds: 500));
+    final introduced = !ref.read(userProvider).toursSeen.contains('pishe');
     await _tour();
+    if (introduced) {
+      // the tour just showed Pîşe: count today as reminded
+      if (mounted) ref.read(userProvider.notifier).update((u) => u.pisheNudgeDay = dayKey(DateTime.now()));
+    } else {
+      await Future.delayed(const Duration(milliseconds: 900));
+      _nudgePishe();
+    }
   }
 
   Future<void> _play(Content content) async {
@@ -129,6 +162,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: GameplayScreen(content: content, levelNumber: level),
       ),
     );
+    _nudgePishe();
   }
 
   @override
@@ -301,6 +335,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 label: s.challenge,
                                 dot: p.challengeAt == 0,
                                 onTap: () => Navigator.of(context).push(FadeScaleRoute(child: const ChallengeScreen())),
+                              ),
+                              _SideBadge(
+                                key: _kPishe,
+                                icon: Icons.work_rounded,
+                                label: s.pishe,
+                                dot: !u.pisheOpened,
+                                onTap: _openPishe,
                               ),
                               _SideBadge(
                                 key: _kEvent,
