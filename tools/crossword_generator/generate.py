@@ -298,6 +298,33 @@ def cached_sub_sigs(letters: str) -> set:
     return s
 
 
+MEANING_REQUIRED = {"kurmanji"}
+
+
+def with_english(dialect: str) -> set:
+    """Words that have an English meaning in the open sources, a draft or a review."""
+    out = set()
+    for line in (HERE / "sources" / f"meanings_{dialect}.tsv").read_text(encoding="utf-8").splitlines():
+        c = line.split("\t")
+        if not line.startswith("#") and len(c) > 3 and c[3].strip():
+            out.add(c[0])
+    from verify import draft_rows
+
+    for w, en, _ku, flag in draft_rows(dialect):
+        k = normalize(w.strip().lower() if dialect == "kurmanji" else w.strip(), dialect)
+        if k and en.strip() and not flag.strip():
+            out.add(k)
+    rv = HERE / "wordlists" / f"reviewed_{dialect}.tsv"
+    if rv.exists():
+        for line in rv.read_text(encoding="utf-8").splitlines():
+            c = line.split("\t")
+            if not line.startswith("#") and len(c) > 1 and c[1].strip():
+                k = normalize(c[0].strip().lower() if dialect == "kurmanji" else c[0].strip(), dialect)
+                if k:
+                    out.add(k)
+    return out
+
+
 def generate(dialect: str, count: int | None = None, seed: int = 7, keep: list | None = None):
     """keep: the current levels. Levels whose grid uses no blocked word are kept exactly (blocked
     bonus words dropped), so players' puzzles stay stable; only the others are rebuilt."""
@@ -322,7 +349,14 @@ def generate(dialect: str, count: int | None = None, seed: int = 7, keep: list |
         before = len(main) + len(extra)
         main, extra = main & ok, extra & ok
         print(f"  {dialect}: {before - len(main) - len(extra)} unverified words kept bonus-only")
-    grid_rows =sorted((r for r in rows if r[0] in main or r[0] in extra), key=lambda r: (r[0] in extra, r[1]))
+    if dialect in MEANING_REQUIRED:
+        # Players tap grid words to see their meaning: words with no English meaning anywhere
+        # (mostly rare dictionary-only forms) stay bonus-only.
+        known = with_english(dialect)
+        before = len(main) + len(extra)
+        main, extra = main & known, extra & known
+        print(f"  {dialect}: {before - len(main) - len(extra)} words without an English meaning kept bonus-only")
+    grid_rows = sorted((r for r in rows if r[0] in main or r[0] in extra), key=lambda r: (r[0] in extra, r[1]))
     q = {r[0]: i / max(1, len(grid_rows) - 1) for i, r in enumerate(grid_rows)}  # 0 = easiest
     pos_of = {r[0]: r[4] for r in rows}
 
@@ -362,8 +396,9 @@ def generate(dialect: str, count: int | None = None, seed: int = 7, keep: list |
     kept_lv: dict = {}
     future: dict = {}  # word -> sorted levels where a kept level uses it
     if keep:
+        eligible = main | extra  # a kept level may only use words that are still grid words
         for lv in keep:
-            if lv["n"] <= total and not any(w["w"] in block for w in lv["words"]):
+            if lv["n"] <= total and all(w["w"] not in block and w["w"] in eligible for w in lv["words"]):
                 kept_lv[lv["n"]] = {**lv, "bonus": [b for b in lv["bonus"] if b not in block]}
                 for w in lv["words"]:
                     future.setdefault(w["w"], []).append(lv["n"])

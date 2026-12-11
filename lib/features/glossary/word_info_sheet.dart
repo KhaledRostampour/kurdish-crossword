@@ -286,51 +286,84 @@ Future<void> _editMeaning(BuildContext context, WidgetRef ref, String word, Word
   final ku = TextEditingController(text: current.ku ?? '');
   final alt = TextEditingController(text: current.alt ?? '');
   final en = TextEditingController(text: current.en ?? '');
+  // Explicit dark text on white: the app theme is dark, which made typed text white on white.
+  const fieldText = TextStyle(color: AppColors.brown, fontSize: 16, fontWeight: FontWeight.w600);
   InputDecoration deco(String label) => InputDecoration(
     labelText: label,
+    labelStyle: const TextStyle(color: AppColors.brownSoft),
+    floatingLabelStyle: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w700),
     filled: true,
     fillColor: Colors.white,
     border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.tile)),
   );
   final saved = await showDialog<bool>(
     context: context,
-    builder: (ctx) => Directionality(
-      textDirection: d.textDirection,
-      child: AlertDialog(
-        backgroundColor: AppColors.cream,
-        title: Text('${s.editMeaning}: ${KurdishText.titleCase(word, d)}', style: AppTheme.title(d, 20, color: AppColors.brown)),
-        content: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(s.editMeaningHint, style: AppText.caption),
-              const SizedBox(height: 10),
-              TextField(controller: ku, maxLines: 3, minLines: 1, decoration: deco(s.kurdishMeaning)),
-              const SizedBox(height: 8),
-              TextField(
-                controller: alt,
-                maxLines: 2,
-                minLines: 1,
-                textDirection: d == Dialect.sorani ? TextDirection.ltr : TextDirection.rtl,
-                decoration: deco(s.labelOtherDialect),
-              ),
-              const SizedBox(height: 8),
-              TextField(controller: en, maxLines: 3, minLines: 1, textDirection: TextDirection.ltr, decoration: deco(s.englishMeaning)),
-            ],
-          ),
+    builder: (ctx) => Theme(
+      data: Theme.of(ctx).copyWith(
+        textSelectionTheme: TextSelectionThemeData(
+          cursorColor: AppColors.brown,
+          selectionColor: AppColors.gold.withValues(alpha: 0.45),
+          selectionHandleColor: AppColors.emeraldDeep,
         ),
-        actions: [
-          if (ref.read(userProvider).myMeanings.containsKey(key))
-            TextButton(
-              onPressed: () {
-                ref.read(userProvider.notifier).update((u) => u.myMeanings.remove(key));
-                Navigator.of(ctx).pop(false);
-              },
-              child: Text(s.resetMeaning),
+      ),
+      child: Directionality(
+        textDirection: d.textDirection,
+        child: AlertDialog(
+          backgroundColor: AppColors.cream,
+          title: Text('${s.editMeaning}: ${KurdishText.titleCase(word, d)}', style: AppTheme.title(d, 20, color: AppColors.brown)),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(s.editMeaningHint, style: AppText.caption),
+                const SizedBox(height: 10),
+                TextField(controller: ku, maxLines: 3, minLines: 1, style: fieldText, cursorColor: AppColors.brown, decoration: deco(s.kurdishMeaning)),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: alt,
+                  style: fieldText,
+                  cursorColor: AppColors.brown,
+                  maxLines: 2,
+                  minLines: 1,
+                  textDirection: d == Dialect.sorani ? TextDirection.ltr : TextDirection.rtl,
+                  decoration: deco(s.labelOtherDialect),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: en,
+                  maxLines: 3,
+                  minLines: 1,
+                  style: fieldText,
+                  cursorColor: AppColors.brown,
+                  textDirection: TextDirection.ltr,
+                  decoration: deco(s.englishMeaning),
+                ),
+              ],
             ),
-          TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: Text(s.cancel)),
-          FilledButton(onPressed: () => Navigator.of(ctx).pop(true), child: Text(s.save)),
-        ],
+          ),
+          actions: [
+            if (ref.read(userProvider).myMeanings.containsKey(key))
+              TextButton(
+                onPressed: () {
+                  ref.read(userProvider.notifier).update((u) => u.myMeanings.remove(key));
+                  Navigator.of(ctx).pop(false);
+                },
+                child: Text(s.resetMeaning, style: const TextStyle(color: AppColors.rubyDeep)),
+              ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(
+                s.cancel,
+                style: const TextStyle(color: AppColors.brown, fontWeight: FontWeight.w700),
+              ),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: AppColors.emeraldDeep, foregroundColor: Colors.white),
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(s.save, style: const TextStyle(fontWeight: FontWeight.w800)),
+            ),
+          ],
+        ),
       ),
     ),
   );
