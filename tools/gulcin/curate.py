@@ -51,6 +51,7 @@ def ckb():
     out += translated("ckb_new_translated.tsv")
     seen = {x[0] for x in out}
     out += [x for x in translated("gulcin_more_ckb.tsv") if x[0] not in seen]  # sourced en.wikiquote sayings, translated
+    out += [x for x in translated("gulcin_more2_ckb.tsv") if x[0] not in seen]  # more of the same + Pîremêrd verse proverbs (ckb.wikipedia)
     out += [r_[:5] for r_ in (l.split("\t") for l in (HERE / "ckb_sayings_translated.tsv").read_text(encoding="utf-8").splitlines()[1:]) if r_[0]]
     write("ckb_gulcin.tsv", out)
 
@@ -313,6 +314,7 @@ def kmr():
     out += translated("kmr_new_translated.tsv")
     seen = {x[0] for x in out}
     out += [x for x in translated("gulcin_more_kmr.tsv") if x[0] not in seen]  # sourced en.wikiquote sayings, translated
+    out += [x for x in translated("gulcin_more2_kmr.tsv") if x[0] not in seen]
     out += proverbs("kurmanji.tsv", "kurmanji_wiktionary.tsv", "Gotina pêşiyan a kurdî", 80)
     out += [[r["text"], r["author"], r.get("work", ""), "copyright - permission needed", "poem"] for r in rows("kmr_poems_modern.tsv")]
     write("kmr_gulcin.tsv", out)
